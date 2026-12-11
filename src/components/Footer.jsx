@@ -26,8 +26,7 @@ export default function Footer() {
               </span>
             </a>
             <p className="mt-4 text-sm text-mi-gray max-w-md leading-relaxed">
-              The fastest, safest way to unlock your Xiaomi bootloader. Skip the 7-day wait
-              by renting a verified Mi account from us. Trusted by 25K+ users worldwide.
+              We offer instant bootloader unlock services for various Xiaomi devices worldwide, including supported Chinese variants. To ensure total device safety, we prioritize the official 3-day Xiaomi method—eliminating bricking risks and protecting your data.
             </p>
             <div className="mt-5 flex gap-3">
               {socials.map(({ Icon, href, label }) => (
