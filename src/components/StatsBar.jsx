@@ -1,8 +1,8 @@
 import { m } from "../lib/motion";
 
 const items = [
-  { v: "25K+", l: "Devices unlocked" },
-  { v: "120s", l: "Avg unlock time" },
+  { v: "700+", l: "Devices unlocked" },
+  { v: "15m", l: "Avg unlock time" },
   { v: "99.8%", l: "Success rate" },
   { v: "4.9★", l: "User rating" },
   { v: "24/7", l: "Live support" },
