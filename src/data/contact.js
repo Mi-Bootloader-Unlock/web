@@ -1,4 +1,4 @@
-export const WHATSAPP_NUMBER = "+91 97744 50197";
+export const WHATSAPP_NUMBER = "";
 export const WHATSAPP_URL =
   "https://t.me/Papi1232?text=Hi%2C%20I%20want%20to%20unlock%20my%20Mi%20bootloader.%20Please%20share%20the%20details.";
 
