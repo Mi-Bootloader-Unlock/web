@@ -6,7 +6,7 @@ const plans = [
   {
     name: "Account Rental",
     duration: "Self-service",
-    price: "2,499",
+    price: "1000",
     desc: "For users who already know how to unlock — just need a verified Mi account.",
     features: [
       "1 verified, eligible Mi account",
@@ -22,7 +22,7 @@ const plans = [
   {
     name: "Rental + Assistance",
     duration: "Done with you",
-    price: "3,499",
+    price: "1500",
     desc: "We rent the account AND walk you through the entire unlock — start to finish.",
     popular: true,
     features: [
