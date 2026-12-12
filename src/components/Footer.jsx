@@ -53,24 +53,22 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4 className="font-semibold text-white text-sm mb-4">Product</h4>
+            <h4 className="font-semibold text-white text-sm mb-4">Services</h4>
             <ul className="space-y-2.5 text-sm text-mi-gray">
-              {["How it works", "Features", "Supported devices"].map((l) => (
-                <li key={l}>
-                  <a href="#" className="hover:text-white transition">{l}</a>
-                </li>
-              ))}
+              <li><a href="/services/bootloader-unlock/" className="hover:text-white transition">Bootloader Unlock</a></li>
+              <li><a href="/services/custom-rom/" className="hover:text-white transition">Custom ROM</a></li>
+              <li><a href="/services/root/" className="hover:text-white transition">Root</a></li>
+              <li><a href="/supported-models/" className="hover:text-white transition">Phone models</a></li>
             </ul>
           </div>
 
           <div>
             <h4 className="font-semibold text-white text-sm mb-4">Support</h4>
             <ul className="space-y-2.5 text-sm text-mi-gray">
-              {["FAQ", "Contact us", "Refund policy", "Terms of service", "Privacy"].map((l) => (
-                <li key={l}>
-                  <a href="#" className="hover:text-white transition">{l}</a>
-                </li>
-              ))}
+              <li><a href="/#faq" className="hover:text-white transition">FAQ</a></li>
+              <li><a href="https://t.me/Papi1232" className="hover:text-white transition">Contact us</a></li>
+              <li><a href="/refund-policy/" className="hover:text-white transition">Refund policy</a></li>
+              <li><a href="/about/" className="hover:text-white transition">About</a></li>
             </ul>
           </div>
         </div>
