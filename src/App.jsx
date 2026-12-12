@@ -10,7 +10,6 @@ const HowItWorks = lazy(() => import("./components/HowItWorks"));
 const Features = lazy(() => import("./components/Features"));
 const Showcase = lazy(() => import("./components/Showcase"));
 const Pricing = lazy(() => import("./components/Pricing"));
-const Testimonials = lazy(() => import("./components/Testimonials"));
 const FAQ = lazy(() => import("./components/FAQ"));
 const CTA = lazy(() => import("./components/CTA"));
 const Footer = lazy(() => import("./components/Footer"));
@@ -34,7 +33,6 @@ export default function App() {
             <Features />
             <Showcase />
             <Pricing />
-            <Testimonials />
             <FAQ />
             <CTA />
           </Suspense>

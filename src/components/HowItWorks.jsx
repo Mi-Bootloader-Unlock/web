@@ -12,8 +12,8 @@ const steps = [
   {
     n: "02",
     icon: FaUserShield,
-    title: "Get account credentials",
-    desc: "We instantly share a fully unlocked, eligible Mi account that has already passed Xiaomi's 7-day waiting period.",
+    title: "Get your Mi account",
+    desc: "We provide a Mi account for your unlock. With the official method, the first unlock needs a 3-day wait.",
     color: "from-mi-purple to-pink-500",
   },
   {

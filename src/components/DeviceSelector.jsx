@@ -58,7 +58,7 @@ export default function DeviceSelector() {
   const [query, setQuery] = useState("");
   const [chosen, setChosen] = useState([]);
 
-  const finalModel = model === "other" ? otherModel.trim() : model;
+  const finalModel = model === "other" ? otherModel.trim() : model || query.trim();
   const ready = finalModel !== "" && chosen.length > 0;
 
   const q = query.trim().toLowerCase();
@@ -119,7 +119,7 @@ export default function DeviceSelector() {
         type="text"
         value={query}
         onChange={(e) => setQuery(e.target.value)}
-        placeholder="Search your model (e.g. Note 15, X8, K90)"
+        placeholder="Type your model manually"
         className="mt-2 w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-white placeholder:text-mi-gray"
       />
       <select
