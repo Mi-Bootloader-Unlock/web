@@ -44,7 +44,7 @@ export default function Hero() {
             </h1>
 
             <p className="mt-6 text-base sm:text-lg text-mi-gray max-w-xl mx-auto lg:mx-0 leading-relaxed">
-              We offer instant bootloader unlock services for various Xiaomi devices worldwide, including supported Chinese variants. To ensure total device safety, we prioritize the official 3-day Xiaomi method—eliminating bricking risks and protecting your data.
+              We offer instant bootloader unlock services for various Xiaomi devices worldwide, including supported Chinese variants. To ensure total device safety, we also offer the official 3-day Xiaomi method—eliminating bricking risks and protecting your data.
             </p>
 
             <div className="mt-8 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
