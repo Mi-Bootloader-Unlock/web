@@ -5,8 +5,8 @@ const steps = [
   {
     n: "01",
     icon: FaShoppingCart,
-    title: "Choose your plan",
-    desc: "Pick a rental window — 1, 3 or 7 days — based on how long you need access to a verified Mi account.",
+    title: "Choose your device",
+    desc: "Select your phone model and the services you need, then message us on Telegram or Email.",
     color: "from-mi-orange to-mi-orange-light",
   },
   {

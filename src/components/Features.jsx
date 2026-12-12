@@ -11,7 +11,7 @@ const features = [
   { icon: FaWallet, title: "Affordable Plans", desc: "Starting at just $20 — cheaper than waiting a week and risking a typo." },
   { icon: FaMobileAlt, title: "All Mi & Redmi", desc: "Works with every Xiaomi, Redmi, POCO model that supports Mi Unlock." },
   { icon: FaHeadset, title: "24/7 Live Support", desc: "Stuck mid-process? Our team is on Telegram & WhatsApp anytime." },
-  { icon: FaSyncAlt, title: "Reusable Sessions", desc: "Unlock multiple devices in one rental window — perfect for resellers." },
+  { icon: FaSyncAlt, title: "Unlock Again", desc: "Relock and unlock again using the same Mi account we provide." },
   { icon: FaUsers, title: "25K+ Customers", desc: "Trusted globally — from hobbyists to professional repair shops." },
 ];
 
