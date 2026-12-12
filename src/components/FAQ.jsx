@@ -38,11 +38,8 @@ export default function FAQ() {
         <m.div
           className=""
         >
-          <span className="text-mi-orange text-sm font-semibold uppercase">
-            FAQ
-          </span>
-          <h2 className="mt-4 text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight">
-            Got <span className="text-gradient-orange">questions?</span>
+          <h2 className="text-2xl font-bold">
+            Got questions?
           </h2>
           <p className="mt-4 text-mi-gray">Read this before you message.</p>
         </m.div>

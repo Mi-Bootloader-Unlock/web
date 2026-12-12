@@ -54,7 +54,7 @@ export default function Comparison() {
         <m.h2
           className="text-3xl sm:text-4xl font-extrabold mb-10"
         >
-          Read before <span className="text-gradient-orange">order</span>
+          Read before order
         </m.h2>
 
         <div className="space-y-4">

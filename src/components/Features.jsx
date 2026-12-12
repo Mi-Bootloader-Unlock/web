@@ -21,11 +21,8 @@ export default function Features() {
         <m.div
           className=""
         >
-          <span className="text-mi-orange text-sm font-semibold uppercase">
-            Why choose us
-          </span>
-          <h2 className="mt-4 text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight">
-            Know before <span className="text-gradient-orange">you pay</span>
+          <h2 className="text-2xl font-bold">
+            Know before you pay
           </h2>
           <p className="mt-4 text-mi-gray text-base sm:text-lg">
             Plain facts. Read them.

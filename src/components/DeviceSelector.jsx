@@ -124,7 +124,7 @@ export default function DeviceSelector() {
 
   return (
     <div id="order" className="mx-auto max-w-xl scroll-mt-4 text-left">
-      <h2 className="text-xl font-bold text-white sm:text-2xl">Select your device</h2>
+      <h2 className="text-2xl font-bold">Select your device</h2>
       <p className="mt-1 text-sm text-mi-gray">
         Pick your model and service. Send it. Done.
       </p>

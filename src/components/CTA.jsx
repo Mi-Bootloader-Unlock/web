@@ -22,9 +22,9 @@ export default function CTA() {
 
           <div className="relative px-6 sm:px-12 lg:px-16 py-14 sm:py-20 grid lg:grid-cols-2 gap-10 items-center">
             <div>
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">
+              <h2 className="text-2xl font-bold">
                 Ready to unlock your{" "}
-                <span className="text-gradient-orange">Mi device?</span>
+                Mi device?
               </h2>
               <p className="mt-4 text-mi-gray text-base sm:text-lg max-w-xl">
                 Pick your model. Message us. Follow the steps.

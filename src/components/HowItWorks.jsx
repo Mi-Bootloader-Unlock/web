@@ -31,11 +31,8 @@ export default function HowItWorks() {
         <m.div
           className=" max-w-2xl mx-auto"
         >
-          <span className="text-mi-orange text-sm font-semibold uppercase">
-            How it works
-          </span>
-          <h2 className="mt-4 text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight">
-            Unlock in <span className="text-gradient-orange">4 simple steps</span>
+          <h2 className="text-2xl font-bold">
+            Unlock in 4 simple steps
           </h2>
           <p className="mt-4 text-mi-gray text-base sm:text-lg">
             Four steps. Follow them exactly.
