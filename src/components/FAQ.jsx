@@ -5,27 +5,27 @@ import { FaPlus } from "react-icons/fa";
 const faqs = [
   {
     q: "Is renting a Mi account safe for my phone?",
-    a: "Yes — completely. We use the official Xiaomi Mi Unlock Tool. The rented account only signs you into the unlock service; it never touches your personal data, Google account, or files on the device.",
+    a: "With the official method we use Xiaomi's own Mi Unlock Tool, not an exploit. The account is only used for the unlock. Unlocking a bootloader usually erases the phone, so back up your data first.",
   },
   {
     q: "Why not just use my own Mi account?",
-    a: "Xiaomi forces a 7-day waiting period (sometimes 15+ days for newer devices) after binding your own account. Renting a pre-aged, eligible account skips that wait entirely.",
+    a: "You can, but a new account may have to meet Xiaomi's eligibility rules and waiting period. We provide a Mi account for your unlock. With the official method, the first unlock needs a 3-day wait.",
   },
   {
     q: "Which devices are supported?",
-    a: "All Mi, Redmi and POCO devices that officially support Mi Unlock — including HyperOS, MIUI 14, MIUI 13 and older. Just message us your model before buying if unsure.",
+    a: "Xiaomi, Redmi and POCO phones that support bootloader unlocking. Support depends on the model and region, so message us both before you pay.",
   },
   {
     q: "What happens if my unlock fails?",
-    a: "If the rented account doesn't work for any reason on a supported device, we either swap you to a fresh account immediately or issue a full refund — your choice.",
+    a: "If the account we provide does not work on a supported device, we give you another account or a refund.",
   },
   {
     q: "Will I get banned by Xiaomi?",
-    a: "No. The unlock is a normal, supported Xiaomi flow. Once you sign out of the rented account and back into yours, your phone behaves normally — including OTA updates.",
+    a: "The official method is Xiaomi's normal unlock process. We cannot control Xiaomi's rules, so we cannot promise how Xiaomi will treat any account or device.",
   },
   {
     q: "How fast is the delivery?",
-    a: "Account credentials are emailed within 60 seconds of payment, 24/7. Most users finish the entire bootloader unlock in under 5 minutes from purchase.",
+    a: "It depends on the service and your model. Message us on Telegram or Email and we will tell you the expected time before you pay.",
   },
 ];
 
