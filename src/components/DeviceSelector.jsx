@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { FaTelegramPlane, FaEnvelope } from "react-icons/fa";
+import { FaTelegramPlane, FaEnvelope, FaPaypal } from "react-icons/fa";
 
 const EMAIL = "nathchandratap595@gmail.com";
 const TELEGRAM_USER = "Papi1232";
@@ -196,7 +196,15 @@ export default function DeviceSelector() {
             />
             <span>
               {name}
-              <span className="block text-sm font-semibold text-mi-orange">{prices[name]}</span>
+              <span className="flex flex-wrap items-center gap-x-3 text-sm font-semibold">
+                <span className="text-mi-orange">{prices[name]}</span>
+                {name === "Bootloader Unlock" && !isChina && (
+                  <span className="flex items-center gap-1 text-sky-400">
+                    <FaPaypal aria-hidden="true" />
+                    PayPal $25
+                  </span>
+                )}
+              </span>
             </span>
           </label>
         ))}
