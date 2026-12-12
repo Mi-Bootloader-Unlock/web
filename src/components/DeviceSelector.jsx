@@ -129,22 +129,14 @@ export default function DeviceSelector() {
         Choose your model and the services you need, then message us in one tap.
       </p>
 
-      <label className="mt-5 block text-sm font-medium text-white" htmlFor="model-search">
+      <label className="mt-5 block text-sm font-medium text-white" htmlFor="model-select">
         1. Your Xiaomi model
       </label>
-      <input
-        id="model-search"
-        type="text"
-        value={query}
-        onChange={(e) => setQuery(e.target.value)}
-        placeholder="Type your model manually"
-        className="mt-2 w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-white placeholder:text-mi-gray"
-      />
       <select
         id="model-select"
         value={model}
         onChange={(e) => setModel(e.target.value)}
-        className="mt-3 w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-white"
+        className="mt-2 w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-white"
       >
         <option value="" className="text-black">Select a model</option>
         {groups.map((entry) => (
@@ -158,6 +150,14 @@ export default function DeviceSelector() {
         ))}
         <option value="other" className="text-black">Other (type your model)</option>
       </select>
+      <input
+        id="model-search"
+        type="text"
+        value={query}
+        onChange={(e) => setQuery(e.target.value)}
+        placeholder="Type your model manually"
+        className="mt-3 w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-white placeholder:text-mi-gray"
+      />
 
       {model === "other" && (
         <input
