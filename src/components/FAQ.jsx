@@ -36,9 +36,6 @@ export default function FAQ() {
     <section id="faq" className="relative py-20 sm:py-28 overflow-hidden">
       <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
         <m.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
           className="text-center"
         >
           <span className="inline-block px-3 py-1 rounded-full bg-mi-orange/10 text-mi-orange text-xs font-semibold tracking-wider uppercase">
@@ -54,10 +51,6 @@ export default function FAQ() {
           {faqs.map((f, i) => (
             <m.div
               key={f.q}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.05 }}
               className="glass rounded-2xl overflow-hidden"
             >
               <button

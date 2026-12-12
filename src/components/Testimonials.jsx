@@ -23,9 +23,6 @@ export default function Testimonials() {
     <section className="relative py-20 sm:py-28 overflow-hidden">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <m.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
           className="text-center max-w-2xl mx-auto"
         >
           <span className="inline-block px-3 py-1 rounded-full bg-mi-orange/10 text-mi-orange text-xs font-semibold tracking-wider uppercase">
@@ -43,11 +40,7 @@ export default function Testimonials() {
           {reviews.map((r, i) => (
             <m.div
               key={r.name}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.08 }}
-              className="glass rounded-2xl p-6 hover:border-mi-orange/40 transition-all hover:-translate-y-1 duration-300"
+              className="glass rounded-2xl p-6 hover:border-mi-orange/40 transition-all duration-300"
             >
               <FaQuoteLeft className="text-mi-orange/40 text-2xl mb-3" />
               <p className="text-sm sm:text-base text-white/90 leading-relaxed">"{r.text}"</p>

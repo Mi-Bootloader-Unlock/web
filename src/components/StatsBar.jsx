@@ -16,10 +16,6 @@ export default function StatsBar() {
           {items.map((s, i) => (
             <m.div
               key={s.l}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.08 }}
               className="text-center"
             >
               <div className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-gradient-orange">

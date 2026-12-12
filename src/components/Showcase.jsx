@@ -7,9 +7,6 @@ export default function Showcase() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
           <m.div
-            initial={{ opacity: 0, x: -40 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
           >
             <span className="inline-block px-3 py-1 rounded-full bg-mi-orange/10 text-mi-orange text-xs font-semibold tracking-wider uppercase">
               Live demo
@@ -38,9 +35,6 @@ export default function Showcase() {
           </m.div>
 
           <m.div
-            initial={{ opacity: 0, x: 40 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
             className="relative"
           >
             <div className="absolute -inset-2 bg-gradient-to-tr from-mi-orange/40 to-mi-purple/40 rounded-3xl blur-2xl opacity-50" />
@@ -69,10 +63,7 @@ export default function Showcase() {
 
                 <div className="mt-3 h-2 rounded-full bg-white/5 overflow-hidden">
                   <m.div
-                    initial={{ width: "0%" }}
-                    whileInView={{ width: "100%" }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 2.5 }}
+                    style={{ width: "100%" }}
                     className="h-full bg-gradient-to-r from-mi-orange to-mi-orange-light"
                   />
                 </div>

@@ -46,9 +46,6 @@ export default function Pricing() {
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <m.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
           className="text-center max-w-2xl mx-auto"
         >
           <span className="inline-block px-3 py-1 rounded-full bg-mi-orange/10 text-mi-orange text-xs font-semibold tracking-wider uppercase">
@@ -66,11 +63,7 @@ export default function Pricing() {
           {plans.map((p, i) => (
             <m.div
               key={p.name}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.1 }}
-              className={`relative ${p.popular ? "md:-translate-y-4" : ""}`}
+              className={`relative ${p.popular ? "" : ""}`}
             >
               {p.popular && (
                 <div className="absolute -top-3 left-1/2 -translate-x-1/2 z-10">
@@ -81,7 +74,7 @@ export default function Pricing() {
                 </div>
               )}
 
-              <div className={`relative h-full rounded-2xl p-6 sm:p-8 transition-all duration-300 hover:-translate-y-2 ${
+              <div className={`relative h-full rounded-2xl p-6 sm:p-8 transition-all duration-300 ${
                 p.popular
                   ? "glass-strong border-2 border-mi-orange/50 shadow-2xl shadow-mi-orange/20"
                   : "glass hover:border-white/20"

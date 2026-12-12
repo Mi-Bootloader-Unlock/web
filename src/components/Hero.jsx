@@ -15,18 +15,12 @@ export default function Hero() {
 
       <div className="relative mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
         <m.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7 }}
           className="text-center"
         >
           <m.a
             href={TELEGRAM_URL}
             target="_blank"
             rel="noopener noreferrer"
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ delay: 0.2 }}
             className="group mx-auto mb-6 flex w-full max-w-xl items-center justify-between gap-3 rounded-2xl glass border border-sky-400/40 px-4 py-3 transition hover:bg-white/10"
           >
             <span className="flex items-center gap-3">

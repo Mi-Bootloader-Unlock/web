@@ -20,9 +20,6 @@ export default function Features() {
     <section id="features" className="relative py-20 sm:py-28 overflow-hidden">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <m.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
           className="text-center max-w-2xl mx-auto"
         >
           <span className="inline-block px-3 py-1 rounded-full bg-mi-orange/10 text-mi-orange text-xs font-semibold tracking-wider uppercase">
@@ -40,10 +37,6 @@ export default function Features() {
           {features.map((f, i) => (
             <m.div
               key={f.title}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.06 }}
               className="group glass rounded-2xl p-6 hover:bg-white/5 hover:border-mi-orange/40 transition-all duration-300"
             >
               <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-mi-orange/20 to-mi-orange/5 flex items-center justify-center mb-4 group-hover:scale-110 transition">

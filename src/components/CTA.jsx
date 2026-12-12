@@ -9,9 +9,6 @@ export default function CTA() {
     <section id="contact" className="relative py-20 sm:py-28 overflow-hidden">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <m.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
           className="relative overflow-hidden rounded-3xl"
         >
           {/* Background image with overlay */}

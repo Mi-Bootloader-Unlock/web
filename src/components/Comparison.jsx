@@ -42,9 +42,6 @@ export default function Comparison() {
     <section id="how" className="relative py-16 sm:py-24">
       <div className="relative mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
         <m.h2
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
           className="text-3xl sm:text-4xl font-extrabold text-center mb-12"
         >
           Official 3-Day vs. <span className="text-gradient-orange">Instant Unlock</span>
@@ -54,9 +51,6 @@ export default function Comparison() {
           {points.map((p) => (
             <m.div
               key={p.title}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
               className="glass-strong rounded-2xl p-5 sm:p-6"
             >
               <div className="flex items-start gap-4">

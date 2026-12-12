@@ -1,48 +1,34 @@
 import { m } from "../lib/motion";
-import { FaShoppingCart, FaUserShield, FaUnlock, FaCheckDouble } from "react-icons/fa";
 
 const steps = [
   {
     n: "01",
-    icon: FaShoppingCart,
     title: "Choose your device",
     desc: "Select your phone model and the services you need, then message us on Telegram or Email.",
-    color: "from-mi-orange to-mi-orange",
   },
   {
     n: "02",
-    icon: FaUserShield,
     title: "Get your Mi account",
     desc: "We provide a Mi account for your unlock. With the official method, the first unlock needs a 3-day wait.",
-    color: "from-mi-orange to-mi-orange",
   },
   {
     n: "03",
-    icon: FaUnlock,
     title: "Run the unlock tool",
     desc: "Sign in to Mi Unlock on your PC, connect your phone in fastboot, and click unlock — done in under 3 minutes.",
-    color: "from-mi-orange to-mi-orange",
   },
   {
     n: "04",
-    icon: FaCheckDouble,
     title: "Sign out & enjoy",
     desc: "Logout from the Mi account, flash your custom ROM, root or recovery — your device, your rules.",
-    color: "from-mi-orange to-mi-orange",
   },
 ];
 
 export default function HowItWorks() {
   return (
     <section id="how" className="relative py-20 sm:py-28 overflow-hidden">
-      <div className="absolute top-1/2 left-0 w-72 h-72 bg-mi-orange/10 rounded-full blur-3xl" />
-      <div className="absolute bottom-0 right-0 w-72 h-72 bg-mi-purple/10 rounded-full blur-3xl" />
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <m.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
           className="text-center max-w-2xl mx-auto"
         >
           <span className="inline-block px-3 py-1 rounded-full bg-mi-orange/10 text-mi-orange text-xs font-semibold tracking-wider uppercase">
@@ -56,38 +42,17 @@ export default function HowItWorks() {
           </p>
         </m.div>
 
-        <div className="mt-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <ol className="mt-10 max-w-2xl mx-auto border-t border-white/10">
           {steps.map((s, i) => (
-            <m.div
-              key={s.n}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.12 }}
-              className="group relative"
-            >
-              <div className="relative h-full glass rounded-2xl p-6 hover:border-mi-orange/40 transition-all hover:-translate-y-2 duration-300 overflow-hidden">
-                <div className={`absolute -top-10 -right-10 w-32 h-32 rounded-full bg-gradient-to-br ${s.color} opacity-20 blur-2xl group-hover:opacity-40 transition`} />
-
-                <div className="relative">
-                  <div className="flex items-start justify-between mb-5">
-                    <div className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${s.color} flex items-center justify-center shadow-lg`}>
-                      <s.icon className="text-white text-xl" />
-                    </div>
-                    <span className="text-5xl font-black text-white/5">{s.n}</span>
-                  </div>
-
-                  <h3 className="text-lg font-bold text-white mb-2">{s.title}</h3>
-                  <p className="text-sm text-mi-gray leading-relaxed">{s.desc}</p>
-                </div>
+            <li key={s.n} className="flex gap-4 border-b border-white/10 py-5">
+              <span className="w-6 shrink-0 text-lg font-bold text-mi-orange">{i + 1}.</span>
+              <div>
+                <h3 className="text-lg font-bold text-white">{s.title}</h3>
+                <p className="mt-1 text-sm text-mi-gray leading-relaxed">{s.desc}</p>
               </div>
-
-              {i < steps.length - 1 && (
-                <div className="hidden lg:block absolute top-1/2 -right-3 w-6 h-px bg-gradient-to-r from-mi-orange/50 to-transparent" />
-              )}
-            </m.div>
+            </li>
           ))}
-        </div>
+        </ol>
       </div>
     </section>
   );
