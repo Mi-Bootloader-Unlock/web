@@ -10,7 +10,7 @@
   --color-mi-purple: #7c3aed;
   --color-mi-cyan: #06b6d4;
 
-  --font-display: "Bricolage Grotesque Variable", "Segoe UI", system-ui, sans-serif;
+  --font-display: "Open Sans Variable", "Segoe UI", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 
   --animate-blob: blob 7s infinite;
@@ -154,3 +154,21 @@ html:not(.light) :is(.glass, .glass-strong) {
   color: var(--color-mi-orange);
   animation: none;
 }
+
+/* Forum-style accents: warm orange, divider lines, short bar under headings */
+:root {
+  --color-mi-orange: #ee8b12;
+  --color-mi-orange-light: #ee8b12;
+}
+html.light { --color-mi-orange: #c96f04; --color-mi-orange-light: #c96f04; }
+main > section + section, main > div + section { border-top: 1px solid rgba(128,128,140,0.28); }
+h2::after {
+  content: "";
+  display: block;
+  width: 3rem;
+  height: 3px;
+  margin-top: 0.6rem;
+  background: var(--color-mi-orange);
+}
+.text-center h2::after, h2.text-center::after { margin-inline: auto; }
+nav, header { border-bottom: 2px solid var(--color-mi-orange); }
