@@ -10,7 +10,7 @@
   --color-mi-purple: #7c3aed;
   --color-mi-cyan: #06b6d4;
 
-  --font-display: "Onest Variable", "Segoe UI", system-ui, sans-serif;
+  --font-display: "Inter Variable", "Segoe UI", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 
   --animate-blob: blob 7s infinite;
@@ -159,17 +159,10 @@ main p, main li, footer p { font-weight: 400; }
 
 /* Thin, tall letters for normal text */
 main p, main li, main p.text-sm, footer p, footer li, footer a, footer div.text-xs, footer div.text-sm {
-  font-family: var(--font-display);
-  font-weight: 300;
   font-size: 1.22rem;
 }
 
 /* Tall letters, a little bolder */
 main p, main li, main p.text-sm, footer p, footer li, footer a, footer div.text-xs, footer div.text-sm { font-weight: 400; }
 
-/* IBM Plex Sans for small text; headings keep their font */
-body, button, input, select,
-main p, main li, main p.text-sm, footer p, footer li, footer a, footer div.text-xs, footer div.text-sm {
-  font-family: "IBM Plex Sans", var(--font-display);
-}
 main p, main li, main p.text-sm, footer p, footer li, footer a, footer div.text-xs, footer div.text-sm { font-size: 1.125rem; }
