@@ -6,7 +6,7 @@
   --color-mi-dark: #0a0a0f;
   --color-mi-dark-2: #14141c;
   --color-mi-dark-3: #1c1c28;
-  --color-mi-gray: #8b8b9a;
+  --color-mi-gray: #b0b0bf;
   --color-mi-purple: #7c3aed;
   --color-mi-cyan: #06b6d4;
 
@@ -87,7 +87,7 @@
     border: 1px solid rgba(255,255,255,0.08);
   }
   .glass-strong {
-    background: rgba(20, 20, 28, 0.85);
+    background: rgba(20, 20, 28, 0.97);
     backdrop-filter: blur(24px);
     -webkit-backdrop-filter: blur(24px);
     border: 1px solid rgba(255,255,255,0.1);
@@ -119,64 +119,6 @@ html.light .text-gradient-shine {
   background-image: linear-gradient(90deg, #16161f 0%, #ff6900 25%, #16161f 50%, #ff6900 75%, #16161f 100%);
 }
 
-/* Calm, flat look: softer contrast, one accent colour, no glow or moving blobs */
-:root {
-  --color-mi-orange: #e07434;
-  --color-mi-orange-light: #e07434;
-  --color-sky-400: #6aaed6;
-  --color-sky-500: #3a8fc4;
-}
-html:not(.light) {
-  --color-white: #e8e7e4;
-  --color-mi-dark: #18191d;
-  --color-mi-dark-2: #1e2025;
-  --color-mi-dark-3: #26282e;
-  --color-mi-gray: #a7a8ae;
-}
-html:not(.light) body { background: #18191d; color: #e8e7e4; }
-html:not(.light) :is([class*="bg-gradient-to"], .bg-mi-orange, .bg-sky-500) { --color-white: #ffffff; }
-html.light {
-  --color-white: #2a2b30;
-  --color-mi-dark: #f5f4f1;
-  --color-mi-dark-2: #edebe7;
-}
-html.light body { background: #f5f4f1; color: #2a2b30; }
-html:not(.light) :is(.glass, .glass-strong) {
-  background: #212328;
-  border-color: #32343b;
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-}
-.blur-3xl, .blur-2xl, .blur-md, .animate-ping, .grid-bg { display: none !important; }
-[class*="shadow-"] { box-shadow: none !important; }
-.text-gradient-orange, .text-gradient-shine, html.light .text-gradient-shine {
-  background: none;
-  color: var(--color-mi-orange);
-  animation: none;
-}
-
-/* Forum-style accents: warm orange, divider lines, short bar under headings */
-:root {
-  --color-mi-orange: #ee8b12;
-  --color-mi-orange-light: #ee8b12;
-}
-html.light { --color-mi-orange: #c96f04; --color-mi-orange-light: #c96f04; }
-main > section + section, main > div + section { border-top: 1px solid rgba(128,128,140,0.28); }
-h2::after {
-  content: "";
-  display: block;
-  width: 3rem;
-  height: 1px;
-  margin-top: 0.6rem;
-  background: rgba(160,160,170,0.55);
-}
-.text-center h2::after, h2.text-center::after { margin-inline: auto; }
-/* Line under the menu: part of the page, so it scrolls away instead of floating */
-body::before { content: ""; position: absolute; top: 6rem; left: 0; right: 0; height: 1px; background: rgba(160,160,170,0.45); }
-
-/* Article-style text: plain, left aligned, easy to read */
-main p { line-height: 1.7; }
-
 /* White day theme (default): pure white, dark text, clear colours */
 html.light {
   --color-white: #1f2937;
@@ -189,23 +131,10 @@ html.light {
 }
 html.light body { background: #ffffff; color: #1f2937; }
 
-/* Deeper, stronger text */
+/* Deeper, stronger text (day mode) */
 html.light { --color-white: #05070a; --color-mi-gray: #161c26; }
 html.light body { color: #05070a; }
-html:not(.light) { --color-white: #ffffff; --color-mi-gray: #e8e8ea; }
-main p, main li, footer p { font-weight: 500; }
 
-/* Styled headings */
-h1, h2, h3 { font-family: "Sora Variable", var(--font-display); }
-
-/* Old-style look: charcoal page, warm off-white text */
-html:not(.light) { --color-white: #f2f1ec; --color-mi-gray: #d6d5d0; --color-mi-dark: #1a1a1a; --color-mi-dark-2: #1a1a1a; }
-html:not(.light) body { background: #1a1a1a; color: #f2f1ec; }
-h1, h2, h3 { font-family: "Familjen Grotesk Variable", var(--font-display); letter-spacing: -0.01em; }
-h1 { font-size: 2.75rem; line-height: 1.08; }
-h2::after { display: none; }
-#order { background: #232323; border-radius: 1.5rem; padding: 1.5rem 1.25rem; }
-html.light #order { background: #f3f2ee; }
 h1 { font-size: clamp(1.9rem, 9vw, 2.75rem); line-height: 1.12; text-wrap: balance; }
 
 /* Slightly bigger small text */

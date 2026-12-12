@@ -1,5 +1,6 @@
-import { useState } from "react";
-import { m } from "../lib/motion";
+import { useEffect, useState } from "react";
+import { m, AnimatePresence } from "../lib/motion";
+import { HiMenu, HiX } from "react-icons/hi";
 import { FaSun, FaMoon } from "react-icons/fa";
 import Logo from "./Logo";
 import { WHATSAPP_URL } from "../data/contact";
@@ -14,6 +15,15 @@ export default function Navbar() {
   const [light, setLight] = useState(() =>
     document.documentElement.classList.contains("light")
   );
+
+  const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 20);
+    window.addEventListener("scroll", onScroll);
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   const toggleTheme = () => {
     const next = !light;
@@ -39,17 +49,19 @@ export default function Navbar() {
 
   return (
     <m.header
-      className="absolute top-0 inset-x-0 z-50 py-4"
+      className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${scrolled ? "py-2" : "py-4"}`}
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div
-          className="flex items-center justify-between px-4 sm:px-6 py-3"
+          className={`flex items-center justify-between rounded-2xl px-4 sm:px-6 py-3 transition-all duration-300 ${
+            scrolled || open ? "glass-strong shadow-2xl shadow-black/40" : "bg-transparent"
+          }`}
         >
           <div className="flex items-center gap-2">
           <a href="#" className="flex items-center gap-2 group">
             <Logo />
-            <span className="text-xl font-bold tracking-tight [font-family:'Sora_Variable']">
-              Mi<span className="text-[#fe8546]">Unlock</span>
+            <span className="text-xl font-bold tracking-tight">
+              Mi<span className="text-mi-orange">Unlock</span>
             </span>
           </a>
           </div>
@@ -81,9 +93,48 @@ export default function Navbar() {
 
           <div className="flex items-center gap-1 md:hidden">
             {themeButton}
+            <button
+              type="button"
+              onClick={() => setOpen((v) => !v)}
+              className="p-2 rounded-lg text-white hover:bg-white/10"
+              aria-label="Toggle menu"
+              aria-expanded={open}
+            >
+              {open ? <HiX size={24} /> : <HiMenu size={24} />}
+            </button>
           </div>
         </div>
 
+        <AnimatePresence>
+          {open && (
+            <m.div
+              initial={{ opacity: 0, y: -10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              className="md:hidden mt-2 rounded-2xl border border-white/10 bg-mi-dark-2 p-4 space-y-1"
+            >
+              {links.map((l) => (
+                <a
+                  key={l.href}
+                  href={l.href}
+                  onClick={() => setOpen(false)}
+                  className="block px-4 py-3 rounded-lg text-mi-gray hover:text-white hover:bg-white/5 transition"
+                >
+                  {l.label}
+                </a>
+              ))}
+              <a
+                href={WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setOpen(false)}
+                className="block text-center mt-2 px-5 py-3 rounded-xl bg-gradient-to-r from-mi-orange to-mi-orange-light text-white font-semibold"
+              >
+                Unlock Now
+              </a>
+            </m.div>
+          )}
+        </AnimatePresence>
       </div>
     </m.header>
   );

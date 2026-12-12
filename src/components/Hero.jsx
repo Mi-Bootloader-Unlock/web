@@ -18,7 +18,7 @@ export default function Hero() {
           className="text-center"
         >
           <h1 className="mx-auto mb-4 max-w-xl text-left text-2xl sm:text-3xl font-bold leading-snug">
-            Xiaomi Bootloader Unlock, Custom ROM &amp; Root Service
+            Xiaomi Bootloader Unlock, <span className="text-gradient-orange">Custom ROM &amp; Root Service</span>
           </h1>
 
           <m.a
