@@ -62,7 +62,7 @@ export default function Navbar() {
           <a href="#" className="flex items-center gap-2 group">
             <Logo />
             <span className="text-xl font-bold tracking-tight">
-              Mi<span className="text-mi-orange">Unlock</span>
+              Mi<span className="text-[#ff6900]">Unlock</span>
             </span>
           </a>
 
