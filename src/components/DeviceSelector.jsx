@@ -164,7 +164,12 @@ export default function DeviceSelector() {
               onChange={() => toggleService(name)}
               className="h-4 w-4 accent-orange-500"
             />
-            {name}
+            <span>
+              {name}
+              {name === "Bootloader Unlock" && (
+                <span className="block text-sm font-semibold text-mi-orange">20 USDT</span>
+              )}
+            </span>
           </label>
         ))}
       </div>
