@@ -72,6 +72,11 @@ export default function DeviceSelector() {
     "Custom ROM": "15 USDT",
     "Root": "10 USDT",
   };
+  const paypalPrices = {
+    "Bootloader Unlock": isChina ? "$50" : "$25",
+    "Custom ROM": "$20",
+    "Root": "$12",
+  };
 
   const q = query.trim().toLowerCase();
   const groups = Object.keys(MODELS)
@@ -198,12 +203,10 @@ export default function DeviceSelector() {
               {name}
               <span className="flex flex-wrap items-center gap-x-3 text-sm font-semibold">
                 <span className="text-mi-orange">{prices[name]}</span>
-                {name === "Bootloader Unlock" && !isChina && (
-                  <span className="flex items-center gap-1 text-sky-400">
-                    <FaPaypal aria-hidden="true" />
-                    PayPal $25
-                  </span>
-                )}
+                <span className="flex items-center gap-1 text-sky-400">
+                  <FaPaypal aria-hidden="true" />
+                  PayPal {paypalPrices[name]}
+                </span>
               </span>
             </span>
           </label>
