@@ -8,7 +8,7 @@ const features = [
   { icon: FaBolt, title: "Instant Access", desc: "No 7-day waiting — credentials delivered in under 60 seconds after payment." },
   { icon: FaLock, title: "Pre-Verified Accounts", desc: "Every Mi account is aged, eligible & tested daily for unlock readiness." },
   { icon: FaShieldAlt, title: "Safe for Your Phone", desc: "Standard Xiaomi flow — no exploits, no bricks, no warranty issues." },
-  { icon: FaWallet, title: "Affordable Plans", desc: "Starting at just $5 — cheaper than waiting a week and risking a typo." },
+  { icon: FaWallet, title: "Affordable Plans", desc: "Starting at just $20 — cheaper than waiting a week and risking a typo." },
   { icon: FaMobileAlt, title: "All Mi & Redmi", desc: "Works with every Xiaomi, Redmi, POCO model that supports Mi Unlock." },
   { icon: FaHeadset, title: "24/7 Live Support", desc: "Stuck mid-process? Our team is on Telegram & WhatsApp anytime." },
   { icon: FaSyncAlt, title: "Reusable Sessions", desc: "Unlock multiple devices in one rental window — perfect for resellers." },

@@ -6,7 +6,7 @@ const plans = [
   {
     name: "Account Rental",
     duration: "Self-service",
-    price: "1000",
+    price: "20",
     desc: "For users who already know how to unlock — just need a verified Mi account.",
     features: [
       "1 verified, eligible Mi account",
@@ -22,7 +22,7 @@ const plans = [
   {
     name: "Rental + Assistance",
     duration: "Done with you",
-    price: "1500",
+    price: "20",
     desc: "We rent the account AND walk you through the entire unlock — start to finish.",
     popular: true,
     features: [
@@ -97,7 +97,7 @@ export default function Pricing() {
                   <p className="mt-2 text-sm text-mi-gray">{p.desc}</p>
 
                   <div className="mt-6 flex items-baseline gap-1">
-                    <span className="text-5xl font-extrabold text-white">₹{p.price}</span>
+                    <span className="text-5xl font-extrabold text-white">${p.price}</span>
                     <span className="text-mi-gray text-sm">one-time</span>
                   </div>
 
