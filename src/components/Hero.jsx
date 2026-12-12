@@ -34,7 +34,7 @@ export default function Hero() {
                 <FaTelegramPlane className="text-white text-lg" />
               </span>
               <span className="text-left">
-                <span className="block font-bold text-white leading-tight">Proofs in Telegram</span>
+                <span className="block font-bold text-white leading-tight">Reviews in Telegram</span>
                 <span className="block text-xs text-mi-gray">700+ members</span>
               </span>
             </span>
