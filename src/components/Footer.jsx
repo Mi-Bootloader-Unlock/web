@@ -55,7 +55,7 @@ export default function Footer() {
           <div>
             <h4 className="font-semibold text-white text-sm mb-4">Product</h4>
             <ul className="space-y-2.5 text-sm text-mi-gray">
-              {["How it works", "Pricing", "Features", "Supported devices"].map((l) => (
+              {["How it works", "Features", "Supported devices"].map((l) => (
                 <li key={l}>
                   <a href="#" className="hover:text-white transition">{l}</a>
                 </li>
