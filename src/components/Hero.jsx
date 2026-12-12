@@ -29,7 +29,7 @@ export default function Hero() {
               <span className="relative inline-flex rounded-full h-2 w-2 bg-mi-orange" />
             </span>
             <span className="text-xs sm:text-sm font-medium text-mi-orange">
-              Trusted by 700+ Xiaomi users
+              Be a part of our Telegram community of 700+ members
             </span>
           </m.div>
 
