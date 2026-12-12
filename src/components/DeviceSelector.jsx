@@ -8,7 +8,7 @@ const SERVICES = ["Bootloader Unlock", "Custom ROM", "Root"];
 
 const REGIONS = [
   "Global", "China", "India", "EEA (Europe)", "Indonesia", "Russia",
-  "Turkey", "Taiwan", "Japan", "Korea", "Other / Not sure",
+  "Taiwan", "Other / Not sure",
 ];
 
 const MODELS = {
