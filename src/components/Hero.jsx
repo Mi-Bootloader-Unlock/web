@@ -41,14 +41,7 @@ export default function Hero() {
             <FaArrowRight className="text-sky-400 transition group-hover:translate-x-1" />
           </m.a>
 
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-extrabold leading-[1.05] tracking-tight">
-            Unlock Your{" "}
-            <span className="text-gradient-orange">Mi Bootloader</span>{" "}
-            <br className="hidden sm:block" />
-            in <span className="text-gradient-shine">Minutes</span>.
-          </h1>
-
-          <p className="mt-6 text-base sm:text-lg text-mi-gray max-w-2xl mx-auto leading-relaxed">
+          <p className="mt-2 text-base sm:text-lg text-mi-gray max-w-2xl mx-auto leading-relaxed">
             We offer instant bootloader unlock and the official 3-day Xiaomi method for Xiaomi, Redmi and Poco phones, including supported Chinese variants. Root and custom ROM support is also available. Choose your model below and message us.
           </p>
         </m.div>
