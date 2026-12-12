@@ -72,7 +72,12 @@ export default function FAQ() {
                     className="overflow-hidden"
                   >
                     <div className="pb-5 text-base text-mi-gray leading-relaxed">
-                      {f.a}
+                      {f.a.split("Mi Unlock Tool").map((part, n) => (
+                        <span key={n}>
+                          {n > 0 && (<a className="text-[#4ea1ff] underline underline-offset-4" href="https://en.miui.com/unlock/" target="_blank" rel="noopener noreferrer">Mi Unlock Tool</a>)}
+                          {part}
+                        </span>
+                      ))}
                     </div>
                   </m.div>
                 )}
