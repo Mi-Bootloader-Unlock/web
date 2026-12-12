@@ -1,6 +1,8 @@
 import { m } from "../lib/motion";
-import { FaArrowRight, FaCheckCircle, FaShieldAlt, FaBolt } from "react-icons/fa";
+import { FaArrowRight, FaCheckCircle, FaShieldAlt, FaBolt, FaTelegramPlane } from "react-icons/fa";
 import { WHATSAPP_URL } from "../data/contact";
+
+const TELEGRAM_URL = "https://t.me/XiaomiBootloaderUnlockService";
 
 export default function Hero() {
   return (
@@ -18,20 +20,26 @@ export default function Hero() {
           transition={{ duration: 0.7 }}
           className="text-center"
         >
-          <m.div
-            initial={{ opacity: 0, scale: 0.8 }}
+          <m.a
+            href={TELEGRAM_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ delay: 0.2 }}
-            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass border border-mi-orange/30 mb-6"
+            className="group mx-auto mb-6 flex w-full max-w-xl items-center justify-between gap-3 rounded-2xl glass border border-sky-400/40 px-4 py-3 transition hover:bg-white/10"
           >
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-mi-orange opacity-75" />
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-mi-orange" />
+            <span className="flex items-center gap-3">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-sky-500">
+                <FaTelegramPlane className="text-white text-lg" />
+              </span>
+              <span className="text-left">
+                <span className="block font-bold text-white leading-tight">Proofs in Telegram</span>
+                <span className="block text-xs text-mi-gray">700+ members</span>
+              </span>
             </span>
-            <span className="text-xs sm:text-sm font-medium text-mi-orange">
-              Proofs are in our Telegram Community of 700+ members
-            </span>
-          </m.div>
+            <FaArrowRight className="text-sky-400 transition group-hover:translate-x-1" />
+          </m.a>
 
           <h1 className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-extrabold leading-[1.05] tracking-tight">
             Unlock Your{" "}
