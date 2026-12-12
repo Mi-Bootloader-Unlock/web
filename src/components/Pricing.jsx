@@ -31,7 +31,6 @@ const plans = [
       "Live screen-share guidance",
       "Priority Telegram support",
       "Custom ROM flashing tips",
-      "100% success guarantee",
     ],
     accent: "from-mi-orange to-mi-orange-light",
     cta: "Get Full Help",

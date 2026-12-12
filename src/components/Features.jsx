@@ -1,7 +1,7 @@
 import { m } from "../lib/motion";
 import {
   FaBolt, FaLock, FaHeadset, FaWallet,
-  FaMobileAlt, FaSyncAlt, FaShieldAlt, FaUsers,
+  FaMobileAlt, FaSyncAlt, FaShieldAlt,
 } from "react-icons/fa";
 
 const features = [
@@ -12,7 +12,6 @@ const features = [
   { icon: FaMobileAlt, title: "All Mi & Redmi", desc: "Works with every Xiaomi, Redmi, POCO model that supports Mi Unlock." },
   { icon: FaHeadset, title: "24/7 Live Support", desc: "Stuck mid-process? Our team is on Telegram anytime." },
   { icon: FaSyncAlt, title: "Unlock Again", desc: "Relock and unlock again using the same Mi account we provide." },
-  { icon: FaUsers, title: "25K+ Customers", desc: "Trusted globally — from hobbyists to professional repair shops." },
 ];
 
 export default function Features() {
