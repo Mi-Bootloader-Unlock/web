@@ -19,7 +19,7 @@ export default function Footer() {
             <a href="#" className="flex items-center gap-2">
               <Logo />
               <span className="text-xl font-bold">
-                Mi<span className="text-[#ff6900]">Unlock</span>
+                Mi<span className="text-[#fe8546]">Unlock</span>
               </span>
             </a>
             <p className="mt-4 text-sm text-mi-gray max-w-md leading-relaxed">

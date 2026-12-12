@@ -4,7 +4,7 @@ import { FaBolt } from "react-icons/fa";
 export default function Logo({ className = "w-9 h-9" }) {
   return (
     <span
-      className={`${className} flex items-center justify-center rounded-xl bg-[#ff6900]`}
+      className={`${className} flex items-center justify-center rounded-xl bg-[#fe8546]`}
       aria-hidden="true"
     >
       <FaBolt className="text-lg text-[#fff]" />
