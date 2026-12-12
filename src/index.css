@@ -188,3 +188,18 @@ html.light {
   --color-mi-orange-light: #f26300;
 }
 html.light body { background: #ffffff; color: #1f2937; }
+
+/* Fancy look (night theme, default). The sun button still gives the white theme. */
+html:not(.light) { --color-white:#ffffff; --color-mi-dark:#0b0716; --color-mi-dark-2:#140d27; --color-mi-gray:#c9c3dd; --color-mi-dark-3:#1d1436; --color-mi-orange:#ff7a18; --color-mi-orange-light:#ff3d81; }
+html:not(.light) body { background: radial-gradient(700px 500px at 90% 0%, rgba(255,61,129,.45), transparent 60%), radial-gradient(600px 500px at 0% 25%, rgba(80,70,255,.45), transparent 60%), radial-gradient(700px 600px at 100% 65%, rgba(255,122,24,.30), transparent 60%), #0b0716 !important; color:#fff !important; }
+body::before, h2::after { background: linear-gradient(90deg,#ff7a18,#ff3d81) !important; height:3px !important; }
+.text-gradient-orange { background:linear-gradient(90deg,#ff9a3c,#ff3d81,#8f6bff); -webkit-background-clip:text; background-clip:text; color:transparent !important; }
+html:not(.light) main select, html:not(.light) main input:not([type=checkbox]) { background:rgba(255,255,255,.08) !important; border:1px solid rgba(255,255,255,.22) !important; color:#fff !important; box-shadow:0 0 22px rgba(143,107,255,.25); }
+html:not(.light) option { color:#000; }
+html:not(.light) #order { background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.18); border-radius:24px; padding:20px; box-shadow:0 20px 60px rgba(255,61,129,.25); }
+html:not(.light) #order a, html:not(.light) #order button { background-image:linear-gradient(90deg,#ff7a18,#ff3d81) !important; color:#fff !important; opacity:1 !important; box-shadow:0 8px 30px rgba(255,61,129,.45); }
+.fx-title { font-size:2.9rem; line-height:1.05; font-weight:900; margin:8px 0 4px; }
+.fx-phone { display:block; width:100%; border-radius:24px; margin:16px 0; box-shadow:0 0 50px rgba(255,122,24,.45); }
+html:not(.light) #features h3 { color:#ffb26b !important; }
+html:not(.light) #features .space-y-8 > div { background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.16); border-radius:18px; padding:16px 18px; }
+#order [aria-disabled="true"], #order button:disabled { opacity:.7 !important; }

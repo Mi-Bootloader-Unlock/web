@@ -34,6 +34,20 @@ export default function Hero() {
             </span>
           </m.a>
 
+          <div className="mx-auto max-w-xl text-left">
+            <h1 className="fx-title">Unlock your <span className="text-gradient-orange">Xiaomi</span></h1>
+            <svg viewBox="0 0 320 340" className="fx-phone" role="img" aria-label="Unlocked phone">
+              <defs><linearGradient id="fx" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#ff7a18"/><stop offset=".55" stopColor="#ff3d81"/><stop offset="1" stopColor="#6f5bff"/></linearGradient></defs>
+              <rect width="320" height="340" fill="#140d27"/>
+              <circle cx="160" cy="170" r="135" fill="url(#fx)" opacity=".28"/>
+              <rect x="92" y="24" width="136" height="292" rx="26" fill="#0b0716" stroke="url(#fx)" strokeWidth="5"/>
+              <rect x="104" y="36" width="112" height="268" rx="18" fill="url(#fx)"/>
+              <circle cx="160" cy="50" r="5" fill="#0b0716"/>
+              <path d="M140 160v-20a20 20 0 0 1 39-6" fill="none" stroke="#fff" strokeWidth="9" strokeLinecap="round"/>
+              <rect x="132" y="160" width="56" height="44" rx="9" fill="#fff"/>
+              <text x="160" y="240" textAnchor="middle" fill="#fff" fontSize="17" fontWeight="700">Unlocked</text>
+            </svg>
+          </div>
           <p className="mt-2 text-left text-base sm:text-lg text-mi-gray max-w-xl mx-auto leading-relaxed">
             Instant bootloader unlock and the official 3-day Xiaomi method. Xiaomi, Redmi and Poco, including supported Chinese variants. Root and custom ROM too. Pick your model. Send your request.
           </p>
