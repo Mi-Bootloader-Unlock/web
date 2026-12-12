@@ -44,7 +44,7 @@ export default function Comparison() {
         <m.h2
           className="text-3xl sm:text-4xl font-extrabold mb-10"
         >
-          Official 3-Day vs. <span className="text-gradient-orange">Instant Unlock</span>
+          Read before <span className="text-gradient-orange">you order</span>
         </m.h2>
 
         <div className="space-y-10">
