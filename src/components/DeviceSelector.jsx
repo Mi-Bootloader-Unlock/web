@@ -202,8 +202,8 @@ export default function DeviceSelector() {
             <span>
               {name}
               <span className="flex flex-wrap items-center gap-x-3 text-sm font-semibold">
-                <span className="text-mi-orange">{prices[name]}</span>
-                <span className="flex items-center gap-1 text-sky-400">
+                <span className="text-white">{prices[name]}</span>
+                <span className="flex items-center gap-1 text-white">
                   <FaPaypal aria-hidden="true" />
                   PayPal {paypalPrices[name]}
                 </span>
