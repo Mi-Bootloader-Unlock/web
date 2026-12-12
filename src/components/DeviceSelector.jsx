@@ -186,7 +186,7 @@ export default function DeviceSelector() {
         ))}
       </select>
 
-      <div className="mt-5 text-sm font-medium text-white">3. Services you need</div>
+      <div className="mt-5 text-sm font-medium text-white">3. Services you need <span className="text-mi-gray">(Price fixed, no negotiation)</span></div>
       <div className="mt-2 space-y-2">
         {SERVICES.map((name) => (
           <label
