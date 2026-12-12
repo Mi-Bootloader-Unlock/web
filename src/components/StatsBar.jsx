@@ -3,8 +3,6 @@ import { m } from "../lib/motion";
 const items = [
   { v: "450+", l: "Devices unlocked" },
   { v: "15m", l: "Avg unlock time" },
-  { v: "99.8%", l: "Success rate" },
-  { v: "4.9★", l: "User rating" },
   { v: "24/7", l: "Live support" },
 ];
 
@@ -12,7 +10,7 @@ export default function StatsBar() {
   return (
     <section className="relative py-10 border-y border-white/5 bg-mi-dark-2/40">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6 sm:gap-8">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-3 gap-6 sm:gap-8">
           {items.map((s, i) => (
             <m.div
               key={s.l}
