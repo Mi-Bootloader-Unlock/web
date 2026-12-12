@@ -197,3 +197,12 @@ main p, main li, footer p { font-weight: 500; }
 
 /* Styled headings */
 h1, h2, h3 { font-family: "Sora Variable", var(--font-display); }
+
+/* Old-style look: charcoal page, warm off-white text */
+html:not(.light) { --color-white: #f2f1ec; --color-mi-gray: #d6d5d0; --color-mi-dark: #1a1a1a; --color-mi-dark-2: #1a1a1a; }
+html:not(.light) body { background: #1a1a1a; color: #f2f1ec; }
+h1, h2, h3 { font-family: "Familjen Grotesk Variable", var(--font-display); letter-spacing: -0.01em; }
+h1 { font-size: 2.75rem; line-height: 1.08; }
+h2::after { display: none; }
+#order { background: #232323; border-radius: 1.5rem; padding: 1.5rem 1.25rem; }
+html.light #order { background: #f3f2ee; }
