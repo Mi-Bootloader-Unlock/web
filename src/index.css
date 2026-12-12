@@ -224,3 +224,6 @@ footer p, footer li, footer a, footer h4, footer div.text-xs, footer div.text-sm
 main p, main li, main p.text-sm { line-height: 1.4; }
 footer p, footer li, footer a, footer h4, footer div.text-xs, footer div.text-sm { line-height: 1.35; }
 footer ul > li { margin-block: 0.3rem !important; }
+
+/* Lighter normal text */
+main p, main li, footer p { font-weight: 400; }
