@@ -28,7 +28,7 @@ export default function Hero() {
                 <FaTelegramPlane className="text-white text-lg" />
               </span>
               <span className="text-left">
-                <span className="block font-bold leading-tight text-sky-500 underline underline-offset-4">Reviews in Telegram</span>
+                <span className="block font-bold leading-tight text-[#1a73e8] underline underline-offset-4">Reviews in Telegram</span>
                 <span className="mt-1 block text-xs text-mi-gray">700+ members · Tap to open</span>
               </span>
             </span>
