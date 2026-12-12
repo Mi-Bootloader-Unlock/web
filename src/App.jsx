@@ -27,6 +27,7 @@ export default function App() {
         <Navbar />
         <main>
           <Hero />
+          <Comparison />
           <StatsBar />
           <Suspense fallback={<Skeleton />}>
             <HowItWorks />
