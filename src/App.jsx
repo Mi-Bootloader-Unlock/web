@@ -9,7 +9,6 @@ import CookieBanner from "./components/CookieBanner";
 // Below-the-fold — load on demand
 const HowItWorks = lazy(() => import("./components/HowItWorks"));
 const Features = lazy(() => import("./components/Features"));
-const Pricing = lazy(() => import("./components/Pricing"));
 const FAQ = lazy(() => import("./components/FAQ"));
 const CTA = lazy(() => import("./components/CTA"));
 const Footer = lazy(() => import("./components/Footer"));
@@ -31,7 +30,6 @@ export default function App() {
           <Suspense fallback={<Skeleton />}>
             <HowItWorks />
             <Features />
-            <Pricing />
             <FAQ />
             <CTA />
           </Suspense>
