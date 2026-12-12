@@ -238,9 +238,9 @@ main p, main li, main p.text-sm, footer p, footer li, footer a, footer div.text-
 /* Tall letters, a little bolder */
 main p, main li, main p.text-sm, footer p, footer li, footer a, footer div.text-xs, footer div.text-sm { font-weight: 400; }
 
-/* Xiaomi's own font (MiSans) for small text; headings keep their font */
+/* Roboto for small text; headings keep their font */
 body, button, input, select,
 main p, main li, main p.text-sm, footer p, footer li, footer a, footer div.text-xs, footer div.text-sm {
-  font-family: MiSansLatin, var(--font-display);
+  font-family: "Roboto Variable", var(--font-display);
 }
 main p, main li, main p.text-sm, footer p, footer li, footer a, footer div.text-xs, footer div.text-sm { font-size: 1.125rem; }
