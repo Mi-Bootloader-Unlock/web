@@ -101,3 +101,20 @@
   .scrollbar-hide::-webkit-scrollbar { display: none; }
   .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
 }
+
+/* Day (light) theme */
+html.light {
+  --color-white: #16161f;
+  --color-mi-dark: #f7f7fa;
+  --color-mi-dark-2: #ececf2;
+  --color-mi-dark-3: #e2e2ea;
+  --color-mi-gray: #4f4f5e;
+}
+html.light body { background: #f7f7fa; color: #16161f; }
+/* Keep white text on coloured buttons and icons */
+html.light :is([class*="bg-gradient-to"], .bg-mi-orange, .bg-sky-500) { --color-white: #ffffff; }
+html.light .glass { background: rgba(255,255,255,0.75); border-color: rgba(0,0,0,0.08); }
+html.light .glass-strong { background: rgba(255,255,255,0.92); border-color: rgba(0,0,0,0.1); }
+html.light .text-gradient-shine {
+  background-image: linear-gradient(90deg, #16161f 0%, #ff6900 25%, #16161f 50%, #ff6900 75%, #16161f 100%);
+}

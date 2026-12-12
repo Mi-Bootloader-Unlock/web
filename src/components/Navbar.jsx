@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { m, AnimatePresence } from "../lib/motion";
 import { HiMenu, HiX } from "react-icons/hi";
-import { FaBolt } from "react-icons/fa";
+import { FaBolt, FaSun, FaMoon } from "react-icons/fa";
 import { WHATSAPP_URL } from "../data/contact";
 
 const links = [
@@ -14,6 +14,31 @@ const links = [
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const [light, setLight] = useState(() =>
+    document.documentElement.classList.contains("light")
+  );
+
+  const toggleTheme = () => {
+    const next = !light;
+    document.documentElement.classList.toggle("light", next);
+    try {
+      localStorage.setItem("theme", next ? "light" : "dark");
+    } catch {
+      // storage can be blocked; the button still works
+    }
+    setLight(next);
+  };
+
+  const themeButton = (
+    <button
+      type="button"
+      onClick={toggleTheme}
+      className="p-2 rounded-lg text-white hover:bg-white/10"
+      aria-label={light ? "Switch to night mode" : "Switch to day mode"}
+    >
+      {light ? <FaMoon size={20} /> : <FaSun size={20} />}
+    </button>
+  );
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
@@ -61,6 +86,7 @@ export default function Navbar() {
           </nav>
 
           <div className="hidden md:flex items-center gap-3">
+            {themeButton}
             <a
               href={WHATSAPP_URL}
               target="_blank"
@@ -72,13 +98,16 @@ export default function Navbar() {
             </a>
           </div>
 
-          <button
-            onClick={() => setOpen((v) => !v)}
-            className="md:hidden p-2 rounded-lg text-white hover:bg-white/10"
-            aria-label="Toggle menu"
-          >
-            {open ? <HiX size={24} /> : <HiMenu size={24} />}
-          </button>
+          <div className="md:hidden flex items-center gap-1">
+            {themeButton}
+            <button
+              onClick={() => setOpen((v) => !v)}
+              className="p-2 rounded-lg text-white hover:bg-white/10"
+              aria-label="Toggle menu"
+            >
+              {open ? <HiX size={24} /> : <HiMenu size={24} />}
+            </button>
+          </div>
         </div>
 
         <AnimatePresence>
