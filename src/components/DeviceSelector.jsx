@@ -110,7 +110,7 @@ export default function DeviceSelector() {
 
   const sendEmail = () => {
     if (!ready) return;
-    const subject = "Unlock request: " + finalModel;
+    const subject = "Service request: " + finalModel;
     window.location.href =
       "mailto:" + EMAIL +
       "?subject=" + encodeURIComponent(subject) +
