@@ -17,7 +17,7 @@ const faqs = [
   },
   {
     q: "What happens if my unlock fails?",
-    a: "If the account we provide does not work on a supported device, we give you another account or a refund.",
+    a: "If the account we provide does not work on a supported device, we give you another account or a refund. Refunds are made within 48 hours.",
   },
   {
     q: "Will I get banned by Xiaomi?",
