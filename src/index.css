@@ -188,3 +188,9 @@ html.light {
   --color-mi-orange-light: #f26300;
 }
 html.light body { background: #ffffff; color: #1f2937; }
+
+/* Deeper, stronger text */
+html.light { --color-white: #05070a; --color-mi-gray: #161c26; }
+html.light body { color: #05070a; }
+html:not(.light) { --color-white: #ffffff; --color-mi-gray: #e8e8ea; }
+main p, main li, footer p { font-weight: 500; }
