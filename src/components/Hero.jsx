@@ -17,6 +17,10 @@ export default function Hero() {
         <m.div
           className="text-center"
         >
+          <h1 className="mx-auto mb-4 max-w-xl text-left text-2xl sm:text-3xl font-bold leading-snug">
+            Xiaomi Bootloader Unlock, Custom ROM &amp; Root Service
+          </h1>
+
           <m.a
             href={TELEGRAM_URL}
             target="_blank"

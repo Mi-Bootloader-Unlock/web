@@ -83,7 +83,7 @@ export default function Navbar() {
             </button>
           <a href="#" className="flex items-center gap-2 group">
             <Logo />
-            <span className="text-xl font-bold tracking-tight">
+            <span className="text-xl font-bold tracking-tight [font-family:'Sora_Variable']">
               Mi<span className="text-[#fe8546]">Unlock</span>
             </span>
           </a>
