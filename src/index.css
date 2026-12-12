@@ -194,3 +194,6 @@ html.light { --color-white: #05070a; --color-mi-gray: #161c26; }
 html.light body { color: #05070a; }
 html:not(.light) { --color-white: #ffffff; --color-mi-gray: #e8e8ea; }
 main p, main li, footer p { font-weight: 500; }
+
+/* Styled headings */
+h1, h2, h3 { font-family: "Sora Variable", var(--font-display); }
