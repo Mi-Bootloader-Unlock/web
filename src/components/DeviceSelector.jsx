@@ -6,6 +6,11 @@ const TELEGRAM_USER = "Papi1232";
 
 const SERVICES = ["Bootloader Unlock", "Custom ROM", "Root"];
 
+const REGIONS = [
+  "Global", "China", "India", "EEA (Europe)", "Indonesia", "Russia",
+  "Turkey", "Taiwan", "Japan", "Korea", "Other / Not sure",
+];
+
 const MODELS = {
   "Xiaomi": [
     "Xiaomi 18 Pro Max", "Xiaomi 18 Pro", "Xiaomi 18",
@@ -57,9 +62,12 @@ export default function DeviceSelector() {
   const [otherModel, setOtherModel] = useState("");
   const [query, setQuery] = useState("");
   const [chosen, setChosen] = useState([]);
+  const [region, setRegion] = useState("");
 
   const finalModel = model === "other" ? otherModel.trim() : model || query.trim();
-  const ready = finalModel !== "" && chosen.length > 0;
+  const ready = finalModel !== "" && region !== "" && chosen.length > 0;
+  const isChina = region === "China" || MODELS["China models"].includes(finalModel);
+  const price = isChina ? "40 USDT" : "20 USDT";
 
   const q = query.trim().toLowerCase();
   const groups = Object.keys(MODELS)
@@ -72,6 +80,7 @@ export default function DeviceSelector() {
   const message =
     "Hello, I need help with my Xiaomi phone.\n" +
     "Model: " + finalModel + "\n" +
+    "Region: " + region + "\n" +
     "Services: " + chosen.join(", ") + "\n" +
     "Please share the details.";
 
@@ -151,7 +160,24 @@ export default function DeviceSelector() {
         />
       )}
 
-      <div className="mt-5 text-sm font-medium text-white">2. Services you need</div>
+      <label className="mt-5 block text-sm font-medium text-white" htmlFor="region-select">
+        2. Your region
+      </label>
+      <select
+        id="region-select"
+        value={region}
+        onChange={(e) => setRegion(e.target.value)}
+        className="mt-2 w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-white"
+      >
+        <option value="" className="text-black">Select a region</option>
+        {REGIONS.map((name) => (
+          <option key={name} value={name} className="text-black">
+            {name}
+          </option>
+        ))}
+      </select>
+
+      <div className="mt-5 text-sm font-medium text-white">3. Services you need</div>
       <div className="mt-2 space-y-2">
         {SERVICES.map((name) => (
           <label
@@ -167,14 +193,14 @@ export default function DeviceSelector() {
             <span>
               {name}
               {(name === "Bootloader Unlock" || name === "Custom ROM") && (
-                <span className="block text-sm font-semibold text-mi-orange">20 USDT</span>
+                <span className="block text-sm font-semibold text-mi-orange">{price}</span>
               )}
             </span>
           </label>
         ))}
       </div>
 
-      <div className="mt-5 text-sm font-medium text-white">3. Send us your request</div>
+      <div className="mt-5 text-sm font-medium text-white">4. Send us your request</div>
       <div className="mt-2 grid gap-3 sm:grid-cols-2">
         <button
           type="button"
