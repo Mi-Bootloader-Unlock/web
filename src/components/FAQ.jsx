@@ -17,7 +17,7 @@ const faqs = [
   },
   {
     q: "What happens if my unlock fails?",
-    a: "If the account we provide does not work on a supported device, we give you another account or a refund. Refunds are made within 48 hours.",
+    a: "If the account we provide does not work on a supported device, we give you another account or a refund. Refunds are made within 48 hours. No refund after a successful unlock.",
   },
   {
     q: "Will I get banned by Xiaomi?",
@@ -44,7 +44,7 @@ export default function FAQ() {
           <h2 className="mt-4 text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight">
             Got <span className="text-gradient-orange">questions?</span>
           </h2>
-          <p className="mt-4 text-mi-gray">Everything you need to know before renting.</p>
+          <p className="mt-4 text-mi-gray">Read this before you message.</p>
         </m.div>
 
         <div className="mt-10 border-t border-white/10">

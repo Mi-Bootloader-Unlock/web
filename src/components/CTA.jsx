@@ -27,8 +27,7 @@ export default function CTA() {
                 <span className="text-gradient-orange">Mi device?</span>
               </h2>
               <p className="mt-4 text-mi-gray text-base sm:text-lg max-w-xl">
-                Join thousands of users who skipped the wait. Pay once, get instant access,
-                unlock in minutes — and start customizing the way you want.
+                Pick your model. Message us. Follow the steps.
               </p>
 
               <div className="mt-8 flex flex-col sm:flex-row gap-3">

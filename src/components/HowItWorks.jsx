@@ -4,22 +4,22 @@ const steps = [
   {
     n: "01",
     title: "Choose your device",
-    desc: "Select your phone model and the services you need, then message us on Telegram or Email.",
+    desc: "Pick your model and service. Message us on Telegram or Email.",
   },
   {
     n: "02",
     title: "Get your Mi account",
-    desc: "We provide a Mi account for your unlock. With the official method, the first unlock needs a 3-day wait.",
+    desc: "We provide the Mi account. Official method: the first unlock takes 3 days. No shortcuts on that.",
   },
   {
     n: "03",
     title: "Run the unlock tool",
-    desc: "Sign in to Mi Unlock on your PC, connect your phone in fastboot, and click unlock — done in under 3 minutes.",
+    desc: "Sign in to Mi Unlock on your PC. Connect your phone in fastboot. Click unlock.",
   },
   {
     n: "04",
     title: "Sign out & enjoy",
-    desc: "Logout from the Mi account, flash your custom ROM, root or recovery — your device, your rules.",
+    desc: "Log out of the Mi account. Flash your ROM, root or recovery.",
   },
 ];
 
@@ -38,7 +38,7 @@ export default function HowItWorks() {
             Unlock in <span className="text-gradient-orange">4 simple steps</span>
           </h2>
           <p className="mt-4 text-mi-gray text-base sm:text-lg">
-            From payment to unlocked device — no waiting period, no risk to your own Mi account.
+            Four steps. Follow them exactly.
           </p>
         </m.div>
 

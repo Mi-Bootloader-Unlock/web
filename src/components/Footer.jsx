@@ -23,7 +23,7 @@ export default function Footer() {
               </span>
             </a>
             <p className="mt-4 text-sm text-mi-gray max-w-md leading-relaxed">
-              We offer instant bootloader unlock services for various Xiaomi devices worldwide, including supported Chinese variants. To ensure total device safety, we prioritize the official 3-day Xiaomi method—eliminating bricking risks and protecting your data.
+              Instant bootloader unlock and the official 3-day Xiaomi method, including supported Chinese variants. Back up your data first.
             </p>
             <div className="mt-5 flex gap-3">
               {socials.map(({ Icon, href, label }) => (

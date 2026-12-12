@@ -5,13 +5,13 @@ import {
 } from "react-icons/fa";
 
 const features = [
-  { icon: FaBolt, title: "Instant Access", desc: "No 7-day waiting — credentials delivered in under 60 seconds after payment." },
-  { icon: FaLock, title: "Pre-Verified Accounts", desc: "Every Mi account is aged, eligible & tested daily for unlock readiness." },
-  { icon: FaShieldAlt, title: "Safe for Your Phone", desc: "Standard Xiaomi flow — no exploits, no bricks, no warranty issues." },
-  { icon: FaWallet, title: "Affordable Plans", desc: "Starting at just $20 — cheaper than waiting a week and risking a typo." },
-  { icon: FaMobileAlt, title: "All Mi & Redmi", desc: "Works with every Xiaomi, Redmi, POCO model that supports Mi Unlock." },
-  { icon: FaHeadset, title: "24/7 Live Support", desc: "Stuck mid-process? Our team is on Telegram anytime." },
-  { icon: FaSyncAlt, title: "Unlock Again", desc: "Relock and unlock again using the same Mi account we provide." },
+  { icon: FaBolt, title: "Instant or Official", desc: "Instant unlock or the official 3-day method. You choose." },
+  { icon: FaLock, title: "Account Provided", desc: "We give you the Mi account. Use it only for your unlock." },
+  { icon: FaShieldAlt, title: "Back Up First", desc: "Unlocking erases your data and carries some risk. Back up before you start." },
+  { icon: FaWallet, title: "Clear Price", desc: "Bootloader unlock from 20 USDT. You see the price before you message." },
+  { icon: FaMobileAlt, title: "Check Your Model", desc: "Not every phone can be unlocked. Ask before you pay." },
+  { icon: FaHeadset, title: "24/7 Live Support", desc: "Stuck? Message us on Telegram." },
+  { icon: FaSyncAlt, title: "Unlock Again", desc: "Relocked? Use the same Mi account we provided." },
 ];
 
 export default function Features() {
@@ -25,10 +25,10 @@ export default function Features() {
             Why choose us
           </span>
           <h2 className="mt-4 text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight">
-            Built for <span className="text-gradient-orange">speed & safety</span>
+            Know before <span className="text-gradient-orange">you pay</span>
           </h2>
           <p className="mt-4 text-mi-gray text-base sm:text-lg">
-            Every detail engineered so your bootloader unlock journey is smooth, secure and stress-free.
+            Plain facts. Read them.
           </p>
         </m.div>
 
