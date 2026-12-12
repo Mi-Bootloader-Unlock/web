@@ -40,23 +40,20 @@ const points = [
 export default function Comparison() {
   return (
     <section id="how" className="relative py-16 sm:py-24">
-      <div className="relative mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+      <div className="relative mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
         <m.h2
-          className="text-3xl sm:text-4xl font-extrabold text-center mb-12"
+          className="text-3xl sm:text-4xl font-extrabold mb-10"
         >
           Official 3-Day vs. <span className="text-gradient-orange">Instant Unlock</span>
         </m.h2>
 
-        <div className="space-y-6">
+        <div className="space-y-10">
           {points.map((p) => (
             <m.div
               key={p.title}
-              className="glass-strong rounded-2xl p-5 sm:p-6"
+              
             >
-              <div className="flex items-start gap-4">
-                <div className="w-10 h-10 shrink-0 rounded-xl bg-mi-orange/20 flex items-center justify-center">
-                  <p.icon className="text-mi-orange" />
-                </div>
+              <div>
                 <div>
                   <h3 className="font-bold text-lg text-white">{p.title}</h3>
                   <p className="mt-1 text-mi-gray leading-relaxed">{p.text}</p>
@@ -65,8 +62,8 @@ export default function Comparison() {
 
               {p.compare && (
                 <div className="mt-5 grid sm:grid-cols-2 gap-4">
-                  <div className="rounded-xl border border-red-500/40 bg-red-500/5 p-3">
-                    <div className="mb-2 inline-block px-3 py-1 rounded-full bg-red-500/20 text-red-400 text-xs font-semibold">
+                  <div className="">
+                    <div className="mb-2 text-red-400 text-sm font-semibold">
                       Risky instant exploit
                     </div>
                     <img
@@ -81,8 +78,8 @@ export default function Comparison() {
                     </div>
                   </div>
 
-                  <div className="rounded-xl border border-green-500/40 bg-green-500/5 p-3">
-                    <div className="mb-2 inline-block px-3 py-1 rounded-full bg-green-500/20 text-green-400 text-xs font-semibold">
+                  <div className="">
+                    <div className="mb-2 text-green-500 text-sm font-semibold">
                       Official method
                     </div>
                     <img

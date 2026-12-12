@@ -8,7 +8,7 @@ export default function Showcase() {
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
           <m.div
           >
-            <span className="inline-block px-3 py-1 rounded-full bg-mi-orange/10 text-mi-orange text-xs font-semibold tracking-wider uppercase">
+            <span className="text-mi-orange text-sm font-semibold uppercase">
               Live demo
             </span>
             <h2 className="mt-4 text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight">

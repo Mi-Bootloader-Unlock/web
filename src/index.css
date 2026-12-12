@@ -10,7 +10,7 @@
   --color-mi-purple: #7c3aed;
   --color-mi-cyan: #06b6d4;
 
-  --font-display: "Open Sans Variable", "Segoe UI", system-ui, sans-serif;
+  --font-display: "Roboto Variable", "Segoe UI", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 
   --animate-blob: blob 7s infinite;
@@ -173,3 +173,6 @@ h2::after {
 .text-center h2::after, h2.text-center::after { margin-inline: auto; }
 /* Line under the menu: part of the page, so it scrolls away instead of floating */
 body::before { content: ""; position: absolute; top: 6rem; left: 0; right: 0; height: 1px; background: rgba(160,160,170,0.45); }
+
+/* Article-style text: plain, left aligned, easy to read */
+main p { line-height: 1.7; }

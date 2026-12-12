@@ -44,11 +44,11 @@ export default function Pricing() {
       <div className="absolute inset-0 grid-bg opacity-20 [mask-image:radial-gradient(ellipse_at_top,black_30%,transparent_70%)]" />
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[40rem] h-96 bg-mi-orange/10 rounded-full blur-3xl" />
 
-      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="relative mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
         <m.div
-          className="text-center max-w-2xl mx-auto"
+          className=""
         >
-          <span className="inline-block px-3 py-1 rounded-full bg-mi-orange/10 text-mi-orange text-xs font-semibold tracking-wider uppercase">
+          <span className="text-mi-orange text-sm font-semibold uppercase">
             Pricing
           </span>
           <h2 className="mt-4 text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight">
@@ -59,28 +59,16 @@ export default function Pricing() {
           </p>
         </m.div>
 
-        <div className="mt-14 grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+        <div className="mt-10 space-y-12">
           {plans.map((p, i) => (
             <m.div
               key={p.name}
               className={`relative ${p.popular ? "" : ""}`}
             >
-              {p.popular && (
-                <div className="absolute -top-3 left-1/2 -translate-x-1/2 z-10">
-                  <div className="flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-gradient-to-r from-mi-orange to-mi-orange-light text-white text-xs font-bold shadow-lg shadow-mi-orange/40">
-                    <FaCrown className="text-yellow-300" />
-                    RECOMMENDED
-                  </div>
-                </div>
-              )}
 
-              <div className={`relative h-full rounded-2xl p-6 sm:p-8 transition-all duration-300 ${
-                p.popular
-                  ? "glass-strong border-2 border-mi-orange/50 shadow-2xl shadow-mi-orange/20"
-                  : "glass hover:border-white/20"
-              }`}>
+              <div>
                 {p.popular && (
-                  <div className="absolute inset-0 rounded-2xl bg-gradient-to-b from-mi-orange/10 to-transparent pointer-events-none" />
+                  <div className="mb-1 text-sm font-semibold text-mi-orange">Recommended</div>
                 )}
                 <div className="relative">
                   <div className="text-xs font-bold uppercase tracking-wider text-mi-gray">
@@ -124,7 +112,7 @@ export default function Pricing() {
           ))}
         </div>
 
-        <p className="mt-10 text-center text-sm text-mi-gray">
+        <p className="mt-10 text-sm text-mi-gray">
           🔒 Secure checkout via UPI, PhonePe, Paytm, Net Banking or card — instant refund if your device isn't supported.
         </p>
       </div>

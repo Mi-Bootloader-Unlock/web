@@ -123,7 +123,7 @@ export default function DeviceSelector() {
   const disabled = "opacity-40 cursor-not-allowed";
 
   return (
-    <div className="glass-strong mx-auto max-w-xl rounded-2xl p-5 text-left sm:p-6">
+    <div className="mx-auto max-w-xl text-left">
       <h2 className="text-xl font-bold text-white sm:text-2xl">Select your device</h2>
       <p className="mt-1 text-sm text-mi-gray">
         Choose your model and the services you need, then message us in one tap.
@@ -191,7 +191,7 @@ export default function DeviceSelector() {
         {SERVICES.map((name) => (
           <label
             key={name}
-            className="flex cursor-pointer items-center gap-3 rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-white"
+            className="flex cursor-pointer items-center gap-3 py-1 text-white"
           >
             <input
               type="checkbox"

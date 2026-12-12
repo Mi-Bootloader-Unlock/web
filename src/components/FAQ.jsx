@@ -36,9 +36,9 @@ export default function FAQ() {
     <section id="faq" className="relative py-20 sm:py-28 overflow-hidden">
       <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
         <m.div
-          className="text-center"
+          className=""
         >
-          <span className="inline-block px-3 py-1 rounded-full bg-mi-orange/10 text-mi-orange text-xs font-semibold tracking-wider uppercase">
+          <span className="text-mi-orange text-sm font-semibold uppercase">
             FAQ
           </span>
           <h2 className="mt-4 text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight">
@@ -47,20 +47,20 @@ export default function FAQ() {
           <p className="mt-4 text-mi-gray">Everything you need to know before renting.</p>
         </m.div>
 
-        <div className="mt-12 space-y-3">
+        <div className="mt-10 border-t border-white/10">
           {faqs.map((f, i) => (
             <m.div
               key={f.q}
-              className="glass rounded-2xl overflow-hidden"
+              className="border-b border-white/10"
             >
               <button
                 onClick={() => setOpen(open === i ? -1 : i)}
-                className="w-full flex items-center justify-between gap-4 px-5 sm:px-6 py-4 sm:py-5 text-left hover:bg-white/5 transition"
+                className="w-full flex items-center justify-between gap-4 py-4 text-left"
               >
-                <span className="font-semibold text-white text-sm sm:text-base">{f.q}</span>
+                <span className="font-semibold text-white text-base">{f.q}</span>
                 <m.div
                   animate={{ rotate: open === i ? 45 : 0 }}
-                  className="shrink-0 w-8 h-8 rounded-full bg-mi-orange/10 flex items-center justify-center text-mi-orange"
+                  className="shrink-0 text-mi-orange"
                 >
                   <FaPlus className="text-xs" />
                 </m.div>
@@ -74,7 +74,7 @@ export default function FAQ() {
                     transition={{ duration: 0.25 }}
                     className="overflow-hidden"
                   >
-                    <div className="px-5 sm:px-6 pb-5 text-sm sm:text-base text-mi-gray leading-relaxed">
+                    <div className="pb-5 text-base text-mi-gray leading-relaxed">
                       {f.a}
                     </div>
                   </m.div>

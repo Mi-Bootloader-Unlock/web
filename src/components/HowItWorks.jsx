@@ -29,9 +29,9 @@ export default function HowItWorks() {
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <m.div
-          className="text-center max-w-2xl mx-auto"
+          className=" max-w-2xl mx-auto"
         >
-          <span className="inline-block px-3 py-1 rounded-full bg-mi-orange/10 text-mi-orange text-xs font-semibold tracking-wider uppercase">
+          <span className="text-mi-orange text-sm font-semibold uppercase">
             How it works
           </span>
           <h2 className="mt-4 text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight">

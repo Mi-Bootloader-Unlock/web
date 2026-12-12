@@ -21,7 +21,7 @@ export default function Hero() {
             href={TELEGRAM_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="group mx-auto mb-6 flex w-full max-w-xl items-center justify-between gap-3 rounded-2xl glass border border-sky-400/40 px-4 py-3 transition hover:bg-white/10"
+            className="group mx-auto mb-6 flex w-full max-w-xl items-center justify-between gap-3 py-2"
           >
             <span className="flex items-center gap-3">
               <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-sky-500">
@@ -35,7 +35,7 @@ export default function Hero() {
             <FaArrowRight className="text-sky-400 transition group-hover:translate-x-1" />
           </m.a>
 
-          <p className="mt-2 text-base sm:text-lg text-mi-gray max-w-2xl mx-auto leading-relaxed">
+          <p className="mt-2 text-left text-base sm:text-lg text-mi-gray max-w-xl mx-auto leading-relaxed">
             We offer instant bootloader unlock and the official 3-day Xiaomi method for Xiaomi, Redmi and Poco phones, including supported Chinese variants. Root and custom ROM support is also available. Choose your model below and message us.
           </p>
         </m.div>

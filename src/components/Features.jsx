@@ -18,11 +18,11 @@ const features = [
 export default function Features() {
   return (
     <section id="features" className="relative py-20 sm:py-28 overflow-hidden">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
         <m.div
-          className="text-center max-w-2xl mx-auto"
+          className=""
         >
-          <span className="inline-block px-3 py-1 rounded-full bg-mi-orange/10 text-mi-orange text-xs font-semibold tracking-wider uppercase">
+          <span className="text-mi-orange text-sm font-semibold uppercase">
             Why choose us
           </span>
           <h2 className="mt-4 text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight">
@@ -33,17 +33,14 @@ export default function Features() {
           </p>
         </m.div>
 
-        <div className="mt-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div className="mt-10 space-y-8">
           {features.map((f, i) => (
             <m.div
               key={f.title}
-              className="group glass rounded-2xl p-6 hover:bg-white/5 hover:border-mi-orange/40 transition-all duration-300"
+              className=""
             >
-              <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-mi-orange/20 to-mi-orange/5 flex items-center justify-center mb-4 group-hover:scale-110 transition">
-                <f.icon className="text-mi-orange text-xl" />
-              </div>
-              <h3 className="font-bold text-white mb-2">{f.title}</h3>
-              <p className="text-sm text-mi-gray leading-relaxed">{f.desc}</p>
+              <h3 className="font-bold text-lg text-white mb-1">{f.title}</h3>
+              <p className="text-mi-gray leading-relaxed">{f.desc}</p>
             </m.div>
           ))}
         </div>
