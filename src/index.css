@@ -166,10 +166,10 @@ h2::after {
   content: "";
   display: block;
   width: 3rem;
-  height: 3px;
+  height: 1px;
   margin-top: 0.6rem;
-  background: var(--color-mi-orange);
+  background: rgba(160,160,170,0.55);
 }
 .text-center h2::after, h2.text-center::after { margin-inline: auto; }
 /* Line under the menu: part of the page, so it scrolls away instead of floating */
-body::before { content: ""; position: absolute; top: 6rem; left: 0; right: 0; height: 2px; background: var(--color-mi-orange); }
+body::before { content: ""; position: absolute; top: 6rem; left: 0; right: 0; height: 1px; background: rgba(160,160,170,0.45); }
