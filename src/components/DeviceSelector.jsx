@@ -194,9 +194,9 @@ export default function DeviceSelector() {
               onChange={() => toggleService(name)}
               className="h-4 w-4 accent-orange-500"
             />
-            <span>
+            <span className="flex flex-1 items-center justify-between gap-3">
               {name}
-              <span className="block text-sm font-semibold text-white">{prices[name]}</span>
+              <span className="font-semibold text-white">{prices[name]}</span>
             </span>
           </label>
         ))}
