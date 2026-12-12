@@ -215,3 +215,7 @@ h1 { font-size: clamp(1.9rem, 9vw, 2.75rem); line-height: 1.12; text-wrap: balan
   --text-sm: 1rem;
   --text-sm--line-height: 1.55;
 }
+
+/* Easier to read on phones */
+main p, main li, main p.text-sm { font-size: 1.125rem; line-height: 1.7; }
+footer p, footer li, footer a, footer h4, footer div.text-xs, footer div.text-sm { font-size: 1.125rem; line-height: 1.7; }
