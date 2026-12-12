@@ -1,0 +1,186 @@
+import { useState } from "react";
+import { FaTelegramPlane, FaEnvelope } from "react-icons/fa";
+
+const EMAIL = "nathchandratap595@gmail.com";
+const TELEGRAM_URL = "https://t.me/XiaomiBootloaderUnlockService";
+
+const SERVICES = ["Bootloader Unlock", "Custom ROM", "Root"];
+
+const MODELS = {
+  "Xiaomi": [
+    "Xiaomi 15 Ultra", "Xiaomi 15", "Xiaomi 14T Pro", "Xiaomi 14T", "Xiaomi 14 Ultra", "Xiaomi 14",
+    "Xiaomi 13T Pro", "Xiaomi 13T", "Xiaomi 13 Ultra", "Xiaomi 13 Pro", "Xiaomi 13",
+    "Xiaomi 12T Pro", "Xiaomi 12T", "Xiaomi 12 Pro", "Xiaomi 12",
+    "Xiaomi 11T Pro", "Xiaomi 11T", "Mi 11 Ultra", "Mi 10T Pro", "Mi 10T", "Mi 10", "Mi 9T",
+  ],
+  "Redmi Note": [
+    "Redmi Note 14 Pro+ 5G", "Redmi Note 14 Pro 5G", "Redmi Note 14 5G",
+    "Redmi Note 13 Pro+ 5G", "Redmi Note 13 Pro 5G", "Redmi Note 13 Pro 4G", "Redmi Note 13 5G", "Redmi Note 13 4G",
+    "Redmi Note 12 Pro+ 5G", "Redmi Note 12 Pro 5G", "Redmi Note 12 Pro 4G", "Redmi Note 12 5G", "Redmi Note 12 4G",
+    "Redmi Note 11 Pro+ 5G", "Redmi Note 11 Pro 5G", "Redmi Note 11 Pro 4G", "Redmi Note 11S", "Redmi Note 11",
+    "Redmi Note 10 Pro Max", "Redmi Note 10 Pro", "Redmi Note 10S", "Redmi Note 10",
+    "Redmi Note 9 Pro", "Redmi Note 9S", "Redmi Note 9", "Redmi Note 8 Pro", "Redmi Note 8",
+  ],
+  "Redmi": [
+    "Redmi 14C", "Redmi 13C", "Redmi 13", "Redmi 12", "Redmi 12C", "Redmi 10", "Redmi 10C",
+    "Redmi 10 Prime", "Redmi 9T", "Redmi 9", "Redmi 9A", "Redmi 9C", "Redmi A3", "Redmi A2", "Redmi A1",
+  ],
+  "China models": [
+    "Redmi Turbo 4 Pro", "Redmi Turbo 4", "Redmi Turbo 3",
+    "Redmi K80 Pro", "Redmi K80", "Redmi K70 Ultra", "Redmi K70 Pro", "Redmi K70", "Redmi K70E",
+    "Redmi K60 Ultra", "Redmi K60 Pro", "Redmi K60", "Redmi K60E",
+    "Xiaomi Civi 4 Pro", "Xiaomi Civi 3", "Xiaomi Civi 2",
+    "Xiaomi Mix Flip", "Xiaomi Mix Fold 4", "Xiaomi Mix Fold 3",
+    "Xiaomi 15 Pro", "Xiaomi 14 Pro",
+  ],
+  "Poco": [
+    "Poco F7 Pro", "Poco F7", "Poco F6 Pro", "Poco F6", "Poco F5 Pro", "Poco F5", "Poco F4", "Poco F3",
+    "Poco X7 Pro", "Poco X7", "Poco X6 Pro", "Poco X6", "Poco X6 Neo", "Poco X5 Pro", "Poco X5",
+    "Poco X4 Pro 5G", "Poco X3 Pro", "Poco X3",
+    "Poco M7 Pro", "Poco M7", "Poco M6 Pro", "Poco M6", "Poco M5", "Poco M4 Pro",
+    "Poco C75", "Poco C65", "Poco C61", "Poco C55", "Poco C51",
+  ],
+};
+
+export default function DeviceSelector() {
+  const [model, setModel] = useState("");
+  const [otherModel, setOtherModel] = useState("");
+  const [chosen, setChosen] = useState([]);
+  const [copied, setCopied] = useState(false);
+
+  const finalModel = model === "other" ? otherModel.trim() : model;
+  const ready = finalModel !== "" && chosen.length > 0;
+
+  const message =
+    "Hello, I need help with my Xiaomi phone.\n" +
+    "Model: " + finalModel + "\n" +
+    "Services: " + chosen.join(", ") + "\n" +
+    "Please share the details.";
+
+  const toggleService = (name) => {
+    setCopied(false);
+    setChosen((prev) =>
+      prev.includes(name) ? prev.filter((s) => s !== name) : [...prev, name]
+    );
+  };
+
+  const sendTelegram = () => {
+    if (!ready) return;
+    try {
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(message).catch(() => {});
+      }
+    } catch (e) {
+      /* ignore */
+    }
+    setCopied(true);
+    window.open(TELEGRAM_URL, "_blank", "noopener,noreferrer");
+  };
+
+  const sendEmail = () => {
+    if (!ready) return;
+    const subject = "Unlock request: " + finalModel;
+    window.location.href =
+      "mailto:" + EMAIL +
+      "?subject=" + encodeURIComponent(subject) +
+      "&body=" + encodeURIComponent(message);
+  };
+
+  const buttonBase =
+    "flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3.5 font-semibold text-white transition";
+  const enabled = "hover:scale-[1.02]";
+  const disabled = "opacity-40 cursor-not-allowed";
+
+  return (
+    <div className="glass-strong mx-auto max-w-xl rounded-2xl p-5 text-left sm:p-6">
+      <h2 className="text-xl font-bold text-white sm:text-2xl">Select your device</h2>
+      <p className="mt-1 text-sm text-mi-gray">
+        Choose your model and the services you need, then message us in one tap.
+      </p>
+
+      <label className="mt-5 block text-sm font-medium text-white" htmlFor="model-select">
+        1. Your Xiaomi model
+      </label>
+      <select
+        id="model-select"
+        value={model}
+        onChange={(e) => {
+          setModel(e.target.value);
+          setCopied(false);
+        }}
+        className="mt-2 w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-white"
+      >
+        <option value="" className="text-black">Select a model</option>
+        {Object.keys(MODELS).map((group) => (
+          <optgroup key={group} label={group} className="text-black">
+            {MODELS[group].map((name) => (
+              <option key={name} value={name} className="text-black">
+                {name}
+              </option>
+            ))}
+          </optgroup>
+        ))}
+        <option value="other" className="text-black">Other (type your model)</option>
+      </select>
+
+      {model === "other" && (
+        <input
+          type="text"
+          value={otherModel}
+          onChange={(e) => {
+            setOtherModel(e.target.value);
+            setCopied(false);
+          }}
+          placeholder="Type your phone model"
+          className="mt-3 w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-white placeholder:text-mi-gray"
+        />
+      )}
+
+      <div className="mt-5 text-sm font-medium text-white">2. Services you need</div>
+      <div className="mt-2 space-y-2">
+        {SERVICES.map((name) => (
+          <label
+            key={name}
+            className="flex cursor-pointer items-center gap-3 rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-white"
+          >
+            <input
+              type="checkbox"
+              checked={chosen.includes(name)}
+              onChange={() => toggleService(name)}
+              className="h-4 w-4 accent-orange-500"
+            />
+            {name}
+          </label>
+        ))}
+      </div>
+
+      <div className="mt-5 text-sm font-medium text-white">3. Send us your request</div>
+      <div className="mt-2 grid gap-3 sm:grid-cols-2">
+        <button
+          type="button"
+          onClick={sendTelegram}
+          disabled={!ready}
+          className={buttonBase + " bg-sky-500 " + (ready ? enabled : disabled)}
+        >
+          <FaTelegramPlane />
+          Telegram
+        </button>
+        <button
+          type="button"
+          onClick={sendEmail}
+          disabled={!ready}
+          className={buttonBase + " bg-mi-orange " + (ready ? enabled : disabled)}
+        >
+          <FaEnvelope />
+          Email
+        </button>
+      </div>
+
+      {copied && (
+        <p className="mt-3 text-center text-sm text-green-400">
+          Message copied. Paste it in Telegram and send.
+        </p>
+      )}
+    </div>
+  );
+}
