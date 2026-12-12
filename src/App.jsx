@@ -1,3 +1,4 @@
+import Comparison from "./components/Comparison";
 import { lazy, Suspense } from "react";
 import { LazyMotion, domAnimation } from "./lib/motion";
 import Navbar from "./components/Navbar";
