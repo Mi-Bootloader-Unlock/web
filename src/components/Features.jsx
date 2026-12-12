@@ -8,7 +8,7 @@ const features = [
   { icon: FaBolt, title: "Instant or Official", desc: "Instant unlock or the official 3-day method. You choose." },
   { icon: FaLock, title: "Account Provided", desc: "We give you the Mi account. Use it only for your unlock." },
   { icon: FaShieldAlt, title: "Back Up First", desc: "Unlocking erases your data and carries some risk. Back up before you start." },
-  { icon: FaWallet, title: "Clear Price", desc: "Bootloader unlock from 20 USDT. You see the price before you message." },
+  { icon: FaWallet, title: "Clear Price", desc: "Bootloader unlock from $25. You see the price before you message." },
   { icon: FaMobileAlt, title: "Check Your Model", desc: "Not every phone can be unlocked. Ask before you pay." },
   { icon: FaHeadset, title: "24/7 Live Support", desc: "Stuck? Message us on Telegram." },
   { icon: FaSyncAlt, title: "Unlock Again", desc: "Relocked? Use the same Mi account we provided." },

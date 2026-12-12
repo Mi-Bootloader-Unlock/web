@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { FaTelegramPlane, FaEnvelope, FaPaypal } from "react-icons/fa";
+import { FaTelegramPlane, FaEnvelope } from "react-icons/fa";
 
 const EMAIL = "nathchandratap595@gmail.com";
 const TELEGRAM_USER = "Papi1232";
@@ -68,11 +68,6 @@ export default function DeviceSelector() {
   const ready = finalModel !== "" && region !== "" && chosen.length > 0;
   const isChina = region === "China" || MODELS["China models"].includes(finalModel);
   const prices = {
-    "Bootloader Unlock": isChina ? "40 USDT" : "20 USDT",
-    "Custom ROM": "15 USDT",
-    "Root": "10 USDT",
-  };
-  const paypalPrices = {
     "Bootloader Unlock": isChina ? "$50" : "$25",
     "Custom ROM": "$20",
     "Root": "$12",
@@ -201,16 +196,7 @@ export default function DeviceSelector() {
             />
             <span>
               {name}
-              <span className="flex flex-wrap items-center gap-x-3 text-sm font-semibold">
-                <span className="text-white">
-                  {prices[name].replace(" USDT", "")}
-                  <span className="ml-1 text-[10px] font-normal text-mi-gray">USDT</span>
-                </span>
-                <span className="flex items-center gap-1 text-white">
-                  <FaPaypal role="img" aria-label="PayPal" />
-                  {paypalPrices[name]}
-                </span>
-              </span>
+              <span className="block text-sm font-semibold text-white">{prices[name]}</span>
             </span>
           </label>
         ))}

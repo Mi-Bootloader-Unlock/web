@@ -42,7 +42,7 @@ const points = [
   {
     title: "Price",
     items: [
-      "Official method: starts at $20.",
+      "Official method: starts at $25.",
     ],
   },
 ];
