@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client'
 import '@fontsource-variable/onest'
 import '@fontsource-variable/sora'
 import '@fontsource-variable/familjen-grotesk'
+import '@fontsource-variable/roboto-condensed'
 import './index.css'
 import App from './App.jsx'
 

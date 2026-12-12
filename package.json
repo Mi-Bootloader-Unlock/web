@@ -12,6 +12,7 @@
   "dependencies": {
     "@fontsource-variable/familjen-grotesk": "^5.3.1",
     "@fontsource-variable/onest": "^5.3.2",
+    "@fontsource-variable/roboto-condensed": "^5.3.1",
     "@fontsource-variable/sora": "^5.3.1",
     "@tailwindcss/vite": "^4.2.4",
     "framer-motion": "^12.38.0",
