@@ -29,7 +29,7 @@ const plans = [
       "Everything in Account Rental",
       "1-on-1 unlock assistance",
       "Live screen-share guidance",
-      "Priority WhatsApp support",
+      "Priority Telegram support",
       "Custom ROM flashing tips",
       "100% success guarantee",
     ],

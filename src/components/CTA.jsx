@@ -1,6 +1,6 @@
 import { m } from "../lib/motion";
-import { FaArrowRight, FaWhatsapp, FaTelegram } from "react-icons/fa";
-import { WHATSAPP_URL, WHATSAPP_NUMBER, TELEGRAM_URL, TELEGRAM_HANDLE } from "../data/contact";
+import { FaArrowRight, FaTelegram } from "react-icons/fa";
+import { WHATSAPP_URL, TELEGRAM_URL, TELEGRAM_HANDLE } from "../data/contact";
 import ctaBg from "../assets/images/cta-background.webp";
 import ctaPhone from "../assets/images/cta-phone.webp";
 
@@ -41,7 +41,7 @@ export default function CTA() {
                   rel="noopener noreferrer"
                   className="group flex items-center justify-center gap-2 px-7 py-4 rounded-xl bg-gradient-to-r from-mi-orange to-mi-orange-light text-white font-semibold shadow-xl shadow-mi-orange/40 hover:scale-105 transition"
                 >
-                  <FaWhatsapp /> Chat on WhatsApp
+                  <FaTelegram /> Chat on Telegram
                   <FaArrowRight className="group-hover:translate-x-1 transition" />
                 </a>
                 <a
@@ -54,12 +54,6 @@ export default function CTA() {
                 </a>
               </div>
               <div className="mt-5 flex flex-col sm:flex-row gap-x-6 gap-y-2 text-sm text-mi-gray">
-                <span>
-                  <FaWhatsapp className="inline text-green-400 mr-1.5" />
-                  <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="text-white font-semibold hover:text-mi-orange transition">
-                    {WHATSAPP_NUMBER}
-                  </a>
-                </span>
                 <span>
                   <FaTelegram className="inline text-sky-400 mr-1.5" />
                   <a href={TELEGRAM_URL} target="_blank" rel="noopener noreferrer" className="text-white font-semibold hover:text-mi-orange transition">
@@ -89,10 +83,10 @@ export default function CTA() {
                 transition={{ duration: 4, repeat: Infinity }}
                 className="absolute -bottom-6 -left-6 glass-strong rounded-2xl p-4 flex items-center gap-3 shadow-xl hover:bg-white/10 transition"
               >
-                <FaWhatsapp className="text-3xl text-green-400" />
+                <FaTelegram className="text-3xl text-sky-400" />
                 <div>
                   <div className="text-xs text-mi-gray">Live support</div>
-                  <div className="font-bold text-white">+91 97744 50197</div>
+                  <div className="font-bold text-white">@Papi1232</div>
                 </div>
               </m.a>
             </div>

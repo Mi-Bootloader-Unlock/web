@@ -1,12 +1,10 @@
-import { FaBolt, FaTelegram, FaWhatsapp, FaInstagram } from "react-icons/fa6";
+import { FaBolt, FaTelegram, FaInstagram } from "react-icons/fa6";
 import {
-  WHATSAPP_URL, WHATSAPP_NUMBER,
   TELEGRAM_URL, TELEGRAM_HANDLE,
   INSTAGRAM_URL, INSTAGRAM_HANDLE,
 } from "../data/contact";
 
 const socials = [
-  { Icon: FaWhatsapp, href: WHATSAPP_URL, label: "WhatsApp" },
   { Icon: FaTelegram, href: TELEGRAM_URL, label: "Telegram" },
   { Icon: FaInstagram, href: INSTAGRAM_URL, label: "Instagram" },
 ];
@@ -44,10 +42,6 @@ export default function Footer() {
             </div>
 
             <div className="mt-5 space-y-1.5 text-sm">
-              <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-mi-gray hover:text-white transition">
-                <FaWhatsapp className="text-green-400" />
-                <span>{WHATSAPP_NUMBER}</span>
-              </a>
               <a href={TELEGRAM_URL} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-mi-gray hover:text-white transition">
                 <FaTelegram className="text-sky-400" />
                 <span>{TELEGRAM_HANDLE}</span>
