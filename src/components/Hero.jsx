@@ -1,6 +1,5 @@
 import { m } from "../lib/motion";
-import { FaArrowRight, FaCheckCircle, FaShieldAlt, FaBolt, FaTelegramPlane } from "react-icons/fa";
-import { WHATSAPP_URL } from "../data/contact";
+import { FaArrowRight, FaTelegramPlane } from "react-icons/fa";
 import DeviceSelector from "./DeviceSelector";
 
 const TELEGRAM_URL = "https://t.me/XiaomiBootloaderUnlockService";
@@ -50,46 +49,11 @@ export default function Hero() {
           </h1>
 
           <p className="mt-6 text-base sm:text-lg text-mi-gray max-w-2xl mx-auto leading-relaxed">
-            We offer instant bootloader unlock services for various Xiaomi devices worldwide, including supported Chinese variants. To ensure total device safety, we also offer the official 3-day Xiaomi method—eliminating bricking risks and protecting your data.
+            We offer instant bootloader unlock and the official 3-day Xiaomi method for Xiaomi, Redmi and Poco phones, including supported Chinese variants. Root and custom ROM support is also available. Choose your model below and message us.
           </p>
-
-          <p className="mt-4 text-base sm:text-lg text-mi-gray max-w-2xl mx-auto leading-relaxed">
-            Unlike instant workarounds that bypass official security, our process works in harmony with Xiaomi’s servers. This eliminates bricking risks, prevents lockouts, and ensures you continue receiving official OTA updates.
-          </p>
-
-          <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
-            <a
-              href={WHATSAPP_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group relative w-full sm:w-auto px-7 py-4 rounded-xl bg-gradient-to-r from-mi-orange to-mi-orange-light text-white font-semibold shadow-xl shadow-mi-orange/40 hover:shadow-mi-orange/60 transition-all hover:scale-105 flex items-center justify-center gap-2"
-            >
-              Start Unlocking
-              <FaArrowRight className="group-hover:translate-x-1 transition" />
-            </a>
-            <a
-              href="#how"
-              className="w-full sm:w-auto px-7 py-4 rounded-xl glass hover:bg-white/10 text-white font-semibold transition flex items-center justify-center gap-2"
-            >
-              See How It Works
-            </a>
-          </div>
-
-          <div className="mt-10 flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
-            {[
-              { icon: FaCheckCircle, text: "No 7-day wait" },
-              { icon: FaShieldAlt, text: "100% safe" },
-              { icon: FaBolt, text: "Instant access" },
-            ].map((b) => (
-              <div key={b.text} className="flex items-center gap-2 text-sm text-mi-gray">
-                <b.icon className="text-mi-orange" />
-                {b.text}
-              </div>
-            ))}
-          </div>
         </m.div>
 
-        <div className="mt-14">
+        <div className="mt-10">
           <DeviceSelector />
         </div>
       </div>
