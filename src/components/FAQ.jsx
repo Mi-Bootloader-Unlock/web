@@ -9,7 +9,7 @@ const faqs = [
   },
   {
     q: "Why not just use my own Mi account?",
-    a: "You can, but a new account may have to meet Xiaomi's eligibility rules and waiting period. We provide a Mi account for your unlock. With the official method, the first unlock needs a 3-day wait.",
+    a: "Yes, you can. We can give unlock permission on your own Mi account, or provide a Mi account for your unlock. With the official method, the first unlock needs a 3-day wait.",
   },
   {
     q: "Which devices are supported?",
