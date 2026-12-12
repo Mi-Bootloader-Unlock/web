@@ -8,12 +8,16 @@ const SERVICES = ["Bootloader Unlock", "Custom ROM", "Root"];
 
 const MODELS = {
   "Xiaomi": [
-    "Xiaomi 15 Ultra", "Xiaomi 15", "Xiaomi 14T Pro", "Xiaomi 14T", "Xiaomi 14 Ultra", "Xiaomi 14",
+    "Xiaomi 18 Pro Max", "Xiaomi 18 Pro", "Xiaomi 18",
+    "Xiaomi 17T Pro", "Xiaomi 17T", "Xiaomi 17 Ultra", "Xiaomi 17",
+    "Xiaomi 15T Pro", "Xiaomi 15T", "Xiaomi 15 Ultra", "Xiaomi 15",
+    "Xiaomi 14T Pro", "Xiaomi 14T", "Xiaomi 14 Ultra", "Xiaomi 14",
     "Xiaomi 13T Pro", "Xiaomi 13T", "Xiaomi 13 Ultra", "Xiaomi 13 Pro", "Xiaomi 13",
     "Xiaomi 12T Pro", "Xiaomi 12T", "Xiaomi 12 Pro", "Xiaomi 12",
     "Xiaomi 11T Pro", "Xiaomi 11T", "Mi 11 Ultra", "Mi 10T Pro", "Mi 10T", "Mi 10", "Mi 9T",
   ],
   "Redmi Note": [
+    "Redmi Note 15 Pro+ 5G", "Redmi Note 15 Pro 5G", "Redmi Note 15 Pro", "Redmi Note 15 5G", "Redmi Note 15",
     "Redmi Note 14 Pro+ 5G", "Redmi Note 14 Pro 5G", "Redmi Note 14 5G",
     "Redmi Note 13 Pro+ 5G", "Redmi Note 13 Pro 5G", "Redmi Note 13 Pro 4G", "Redmi Note 13 5G", "Redmi Note 13 4G",
     "Redmi Note 12 Pro+ 5G", "Redmi Note 12 Pro 5G", "Redmi Note 12 Pro 4G", "Redmi Note 12 5G", "Redmi Note 12 4G",
@@ -22,33 +26,48 @@ const MODELS = {
     "Redmi Note 9 Pro", "Redmi Note 9S", "Redmi Note 9", "Redmi Note 8 Pro", "Redmi Note 8",
   ],
   "Redmi": [
+    "Redmi 17C", "Redmi 15C 5G", "Redmi 15C", "Redmi 15 5G", "Redmi 15",
     "Redmi 14C", "Redmi 13C", "Redmi 13", "Redmi 12", "Redmi 12C", "Redmi 10", "Redmi 10C",
     "Redmi 10 Prime", "Redmi 9T", "Redmi 9", "Redmi 9A", "Redmi 9C", "Redmi A3", "Redmi A2", "Redmi A1",
   ],
   "China models": [
+    "Redmi K100 Pro Max", "Redmi K100 Pro",
+    "Redmi K90 Ultra", "Redmi K90 Pro Max", "Redmi K90",
+    "Redmi Turbo 5 Max", "Redmi Turbo 5",
     "Redmi Turbo 4 Pro", "Redmi Turbo 4", "Redmi Turbo 3",
-    "Redmi K80 Pro", "Redmi K80", "Redmi K70 Ultra", "Redmi K70 Pro", "Redmi K70", "Redmi K70E",
+    "Redmi K80 Ultra", "Redmi K80 Pro", "Redmi K80", "Redmi K70 Ultra", "Redmi K70 Pro", "Redmi K70", "Redmi K70E",
     "Redmi K60 Ultra", "Redmi K60 Pro", "Redmi K60", "Redmi K60E",
-    "Xiaomi Civi 4 Pro", "Xiaomi Civi 3", "Xiaomi Civi 2",
+    "Xiaomi 17 Pro Max", "Xiaomi 17 Pro", "Xiaomi 15 Pro", "Xiaomi 14 Pro",
+    "Xiaomi Civi 5 Pro", "Xiaomi Civi 4 Pro", "Xiaomi Civi 3", "Xiaomi Civi 2",
     "Xiaomi Mix Flip", "Xiaomi Mix Fold 4", "Xiaomi Mix Fold 3",
-    "Xiaomi 15 Pro", "Xiaomi 14 Pro",
   ],
   "Poco": [
+    "Poco F9 Ultra", "Poco F9 Pro", "Poco F8 Ultra", "Poco F8 Pro",
     "Poco F7 Pro", "Poco F7", "Poco F6 Pro", "Poco F6", "Poco F5 Pro", "Poco F5", "Poco F4", "Poco F3",
+    "Poco X8 Pro Max", "Poco X8 Pro",
     "Poco X7 Pro", "Poco X7", "Poco X6 Pro", "Poco X6", "Poco X6 Neo", "Poco X5 Pro", "Poco X5",
     "Poco X4 Pro 5G", "Poco X3 Pro", "Poco X3",
-    "Poco M7 Pro", "Poco M7", "Poco M6 Pro", "Poco M6", "Poco M5", "Poco M4 Pro",
-    "Poco C75", "Poco C65", "Poco C61", "Poco C55", "Poco C51",
+    "Poco M8 Pro", "Poco M8", "Poco M7 Pro", "Poco M7", "Poco M6 Pro", "Poco M6", "Poco M5", "Poco M4 Pro",
+    "Poco C85", "Poco C75", "Poco C65", "Poco C61", "Poco C55", "Poco C51",
   ],
 };
 
 export default function DeviceSelector() {
   const [model, setModel] = useState("");
   const [otherModel, setOtherModel] = useState("");
+  const [query, setQuery] = useState("");
   const [chosen, setChosen] = useState([]);
 
   const finalModel = model === "other" ? otherModel.trim() : model;
   const ready = finalModel !== "" && chosen.length > 0;
+
+  const q = query.trim().toLowerCase();
+  const groups = Object.keys(MODELS)
+    .map((group) => [
+      group,
+      MODELS[group].filter((name) => name.toLowerCase().includes(q) || name === model),
+    ])
+    .filter((entry) => entry[1].length > 0);
 
   const message =
     "Hello, I need help with my Xiaomi phone.\n" +
@@ -92,19 +111,27 @@ export default function DeviceSelector() {
         Choose your model and the services you need, then message us in one tap.
       </p>
 
-      <label className="mt-5 block text-sm font-medium text-white" htmlFor="model-select">
+      <label className="mt-5 block text-sm font-medium text-white" htmlFor="model-search">
         1. Your Xiaomi model
       </label>
+      <input
+        id="model-search"
+        type="text"
+        value={query}
+        onChange={(e) => setQuery(e.target.value)}
+        placeholder="Search your model (e.g. Note 15, X8, K90)"
+        className="mt-2 w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-white placeholder:text-mi-gray"
+      />
       <select
         id="model-select"
         value={model}
         onChange={(e) => setModel(e.target.value)}
-        className="mt-2 w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-white"
+        className="mt-3 w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-white"
       >
         <option value="" className="text-black">Select a model</option>
-        {Object.keys(MODELS).map((group) => (
-          <optgroup key={group} label={group} className="text-black">
-            {MODELS[group].map((name) => (
+        {groups.map((entry) => (
+          <optgroup key={entry[0]} label={entry[0]} className="text-black">
+            {entry[1].map((name) => (
               <option key={name} value={name} className="text-black">
                 {name}
               </option>
