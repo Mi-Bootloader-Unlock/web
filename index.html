@@ -1,14 +1,22 @@
 <!doctype html>
 <html lang="en">
-  <head> <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-X27JZ0HP00">
-</script>
+  <head> <!-- Google Analytics: loads only after the visitor accepts cookies -->
 <script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-X27JZ0HP00');
+  window.loadAnalytics = function () {
+    if (window.analyticsLoaded) return;
+    window.analyticsLoaded = true;
+    var s = document.createElement("script");
+    s.async = true;
+    s.src = "https://www.googletagmanager.com/gtag/js?id=G-X27JZ0HP00";
+    document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag("js", new Date());
+    window.gtag("config", "G-X27JZ0HP00");
+  };
+  try {
+    if (localStorage.getItem("cookie-consent") === "accepted") window.loadAnalytics();
+  } catch (e) {}
 </script>
     <meta charset="UTF-8" />
     <script>

@@ -4,6 +4,7 @@ import { LazyMotion, domAnimation } from "./lib/motion";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import StatsBar from "./components/StatsBar";
+import CookieBanner from "./components/CookieBanner";
 
 // Below-the-fold — load on demand
 const HowItWorks = lazy(() => import("./components/HowItWorks"));
@@ -40,6 +41,7 @@ export default function App() {
         <Suspense fallback={<Skeleton h="h-64" />}>
           <Footer />
         </Suspense>
+        <CookieBanner />
         <Suspense fallback={null}>
           <FloatingWhatsapp />
         </Suspense>
