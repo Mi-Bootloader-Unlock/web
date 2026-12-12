@@ -1,4 +1,5 @@
-import { FaBolt, FaTelegram, FaInstagram } from "react-icons/fa6";
+import { FaTelegram, FaInstagram } from "react-icons/fa6";
+import Logo from "./Logo";
 import {
   TELEGRAM_URL, TELEGRAM_HANDLE,
   INSTAGRAM_URL, INSTAGRAM_HANDLE,
@@ -16,9 +17,7 @@ export default function Footer() {
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-10">
           <div className="lg:col-span-2">
             <a href="#" className="flex items-center gap-2">
-              <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-mi-orange to-mi-orange-light flex items-center justify-center">
-                <FaBolt className="text-white" />
-              </div>
+              <Logo />
               <span className="text-xl font-bold">
                 Mi<span className="text-mi-orange">Unlock</span>
               </span>

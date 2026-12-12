@@ -16,7 +16,7 @@ const plans = [
       "Email & chat support",
       "Refund if account fails",
     ],
-    accent: "from-mi-cyan to-blue-500",
+    accent: "from-mi-orange to-mi-orange",
     cta: "Rent Account",
   },
   {

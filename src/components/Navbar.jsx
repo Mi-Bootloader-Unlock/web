@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { m, AnimatePresence } from "../lib/motion";
 import { HiMenu, HiX } from "react-icons/hi";
-import { FaBolt, FaSun, FaMoon } from "react-icons/fa";
+import { FaSun, FaMoon } from "react-icons/fa";
+import Logo from "./Logo";
 import { WHATSAPP_URL } from "../data/contact";
 
 const links = [
@@ -62,12 +63,7 @@ export default function Navbar() {
           }`}
         >
           <a href="#" className="flex items-center gap-2 group">
-            <div className="relative">
-              <div className="absolute inset-0 bg-mi-orange blur-md opacity-60 group-hover:opacity-100 transition" />
-              <div className="relative w-9 h-9 rounded-xl bg-gradient-to-br from-mi-orange to-mi-orange-light flex items-center justify-center">
-                <FaBolt className="text-white text-lg" />
-              </div>
-            </div>
+            <Logo />
             <span className="text-xl font-bold tracking-tight">
               Mi<span className="text-mi-orange">Unlock</span>
             </span>

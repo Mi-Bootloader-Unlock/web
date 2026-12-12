@@ -7,28 +7,28 @@ const steps = [
     icon: FaShoppingCart,
     title: "Choose your device",
     desc: "Select your phone model and the services you need, then message us on Telegram or Email.",
-    color: "from-mi-orange to-mi-orange-light",
+    color: "from-mi-orange to-mi-orange",
   },
   {
     n: "02",
     icon: FaUserShield,
     title: "Get your Mi account",
     desc: "We provide a Mi account for your unlock. With the official method, the first unlock needs a 3-day wait.",
-    color: "from-mi-purple to-pink-500",
+    color: "from-mi-orange to-mi-orange",
   },
   {
     n: "03",
     icon: FaUnlock,
     title: "Run the unlock tool",
     desc: "Sign in to Mi Unlock on your PC, connect your phone in fastboot, and click unlock — done in under 3 minutes.",
-    color: "from-mi-cyan to-blue-500",
+    color: "from-mi-orange to-mi-orange",
   },
   {
     n: "04",
     icon: FaCheckDouble,
     title: "Sign out & enjoy",
     desc: "Logout from the Mi account, flash your custom ROM, root or recovery — your device, your rules.",
-    color: "from-emerald-500 to-green-500",
+    color: "from-mi-orange to-mi-orange",
   },
 ];
 
