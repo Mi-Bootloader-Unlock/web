@@ -67,7 +67,11 @@ export default function DeviceSelector() {
   const finalModel = model === "other" ? otherModel.trim() : model || query.trim();
   const ready = finalModel !== "" && region !== "" && chosen.length > 0;
   const isChina = region === "China" || MODELS["China models"].includes(finalModel);
-  const price = isChina ? "40 USDT" : "20 USDT";
+  const prices = {
+    "Bootloader Unlock": isChina ? "40 USDT" : "20 USDT",
+    "Custom ROM": "15 USDT",
+    "Root": "10 USDT",
+  };
 
   const q = query.trim().toLowerCase();
   const groups = Object.keys(MODELS)
@@ -192,9 +196,7 @@ export default function DeviceSelector() {
             />
             <span>
               {name}
-              {(name === "Bootloader Unlock" || name === "Custom ROM") && (
-                <span className="block text-sm font-semibold text-mi-orange">{price}</span>
-              )}
+              <span className="block text-sm font-semibold text-mi-orange">{prices[name]}</span>
             </span>
           </label>
         ))}
