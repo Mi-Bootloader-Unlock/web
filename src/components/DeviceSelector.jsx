@@ -120,7 +120,7 @@ export default function DeviceSelector() {
   const buttonBase =
     "flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3.5 font-semibold text-white transition";
   const enabled = "hover:scale-[1.02]";
-  const disabled = "opacity-40 cursor-not-allowed";
+  const disabled = "opacity-75 cursor-not-allowed";
 
   return (
     <div className="mx-auto max-w-xl text-left">

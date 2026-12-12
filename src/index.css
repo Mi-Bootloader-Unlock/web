@@ -176,3 +176,15 @@ body::before { content: ""; position: absolute; top: 6rem; left: 0; right: 0; he
 
 /* Article-style text: plain, left aligned, easy to read */
 main p { line-height: 1.7; }
+
+/* White day theme (default): pure white, dark text, clear colours */
+html.light {
+  --color-white: #1f2937;
+  --color-mi-dark: #ffffff;
+  --color-mi-dark-2: #f6f7f9;
+  --color-mi-dark-3: #eceef2;
+  --color-mi-gray: #3f4a5c;
+  --color-mi-orange: #f26300;
+  --color-mi-orange-light: #f26300;
+}
+html.light body { background: #ffffff; color: #1f2937; }
