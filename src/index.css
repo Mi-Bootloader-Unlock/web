@@ -171,4 +171,5 @@ h2::after {
   background: var(--color-mi-orange);
 }
 .text-center h2::after, h2.text-center::after { margin-inline: auto; }
-nav, header { border-bottom: 2px solid var(--color-mi-orange); }
+/* Line under the menu: part of the page, so it scrolls away instead of floating */
+body::before { content: ""; position: absolute; top: 6rem; left: 0; right: 0; height: 2px; background: var(--color-mi-orange); }
