@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { m, AnimatePresence } from "../lib/motion";
 import { HiMenu, HiX } from "react-icons/hi";
-import { FaSun, FaMoon } from "react-icons/fa";
+import { FaSun, FaMoon, FaSearch, FaShoppingCart } from "react-icons/fa";
 import Logo from "./Logo";
 import { WHATSAPP_URL } from "../data/contact";
 
@@ -40,6 +40,32 @@ export default function Navbar() {
     </button>
   );
 
+  // Search jumps to the model box; the cart jumps to the order form
+  const searchButton = (
+    <button
+      type="button"
+      onClick={() => {
+        const box = document.getElementById("model-search");
+        box?.scrollIntoView({ block: "center" });
+        box?.focus({ preventScroll: true });
+      }}
+      className="p-2 rounded-lg text-white hover:bg-white/10"
+      aria-label="Search your model"
+    >
+      <FaSearch size={19} />
+    </button>
+  );
+
+  const cartButton = (
+    <a
+      href="#order"
+      className="p-2 rounded-lg text-white hover:bg-white/10"
+      aria-label="Your order"
+    >
+      <FaShoppingCart size={21} />
+    </a>
+  );
+
   return (
     <m.header
       className="absolute top-0 inset-x-0 z-50 py-4"
@@ -48,12 +74,21 @@ export default function Navbar() {
         <div
           className="flex items-center justify-between px-4 sm:px-6 py-3"
         >
+          <div className="flex items-center gap-2">
+            <button
+              onClick={() => setOpen((v) => !v)}
+              className="md:hidden p-2 -ml-2 rounded-lg text-white hover:bg-white/10"
+              aria-label="Toggle menu"
+            >
+              {open ? <HiX size={24} /> : <HiMenu size={24} />}
+            </button>
           <a href="#" className="flex items-center gap-2 group">
             <Logo />
             <span className="text-xl font-bold tracking-tight">
               Mi<span className="text-[#fe8546]">Unlock</span>
             </span>
           </a>
+          </div>
 
           <nav className="hidden md:flex items-center gap-1">
             {links.map((l) => (
@@ -68,7 +103,9 @@ export default function Navbar() {
           </nav>
 
           <div className="hidden md:flex items-center gap-3">
+            {searchButton}
             {themeButton}
+            {cartButton}
             <a
               href={WHATSAPP_URL}
               target="_blank"
@@ -80,15 +117,10 @@ export default function Navbar() {
             </a>
           </div>
 
-          <div className="md:hidden flex items-center gap-1">
+          <div className="flex items-center gap-1 md:hidden">
+            {searchButton}
             {themeButton}
-            <button
-              onClick={() => setOpen((v) => !v)}
-              className="p-2 rounded-lg text-white hover:bg-white/10"
-              aria-label="Toggle menu"
-            >
-              {open ? <HiX size={24} /> : <HiMenu size={24} />}
-            </button>
+            {cartButton}
           </div>
         </div>
 

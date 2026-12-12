@@ -123,7 +123,7 @@ export default function DeviceSelector() {
   const disabled = "opacity-75 cursor-not-allowed";
 
   return (
-    <div className="mx-auto max-w-xl text-left">
+    <div id="order" className="mx-auto max-w-xl scroll-mt-4 text-left">
       <h2 className="text-xl font-bold text-white sm:text-2xl">Select your device</h2>
       <p className="mt-1 text-sm text-mi-gray">
         Choose your model and the services you need, then message us in one tap.
