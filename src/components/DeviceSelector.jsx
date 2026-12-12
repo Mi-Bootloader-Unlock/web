@@ -2,7 +2,7 @@ import { useState } from "react";
 import { FaTelegramPlane, FaEnvelope } from "react-icons/fa";
 
 const EMAIL = "nathchandratap595@gmail.com";
-const TELEGRAM_URL = "https://t.me/XiaomiBootloaderUnlockService";
+const TELEGRAM_USER = "Papi1232";
 
 const SERVICES = ["Bootloader Unlock", "Custom ROM", "Root"];
 
@@ -46,7 +46,6 @@ export default function DeviceSelector() {
   const [model, setModel] = useState("");
   const [otherModel, setOtherModel] = useState("");
   const [chosen, setChosen] = useState([]);
-  const [copied, setCopied] = useState(false);
 
   const finalModel = model === "other" ? otherModel.trim() : model;
   const ready = finalModel !== "" && chosen.length > 0;
@@ -58,7 +57,6 @@ export default function DeviceSelector() {
     "Please share the details.";
 
   const toggleService = (name) => {
-    setCopied(false);
     setChosen((prev) =>
       prev.includes(name) ? prev.filter((s) => s !== name) : [...prev, name]
     );
@@ -66,15 +64,11 @@ export default function DeviceSelector() {
 
   const sendTelegram = () => {
     if (!ready) return;
-    try {
-      if (navigator.clipboard) {
-        navigator.clipboard.writeText(message).catch(() => {});
-      }
-    } catch (e) {
-      /* ignore */
-    }
-    setCopied(true);
-    window.open(TELEGRAM_URL, "_blank", "noopener,noreferrer");
+    window.open(
+      "https://t.me/" + TELEGRAM_USER + "?text=" + encodeURIComponent(message),
+      "_blank",
+      "noopener,noreferrer"
+    );
   };
 
   const sendEmail = () => {
@@ -104,10 +98,7 @@ export default function DeviceSelector() {
       <select
         id="model-select"
         value={model}
-        onChange={(e) => {
-          setModel(e.target.value);
-          setCopied(false);
-        }}
+        onChange={(e) => setModel(e.target.value)}
         className="mt-2 w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-white"
       >
         <option value="" className="text-black">Select a model</option>
@@ -127,10 +118,7 @@ export default function DeviceSelector() {
         <input
           type="text"
           value={otherModel}
-          onChange={(e) => {
-            setOtherModel(e.target.value);
-            setCopied(false);
-          }}
+          onChange={(e) => setOtherModel(e.target.value)}
           placeholder="Type your phone model"
           className="mt-3 w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-white placeholder:text-mi-gray"
         />
@@ -175,12 +163,6 @@ export default function DeviceSelector() {
           Email
         </button>
       </div>
-
-      {copied && (
-        <p className="mt-3 text-center text-sm text-green-400">
-          Message copied. Paste it in Telegram and send.
-        </p>
-      )}
     </div>
   );
 }
