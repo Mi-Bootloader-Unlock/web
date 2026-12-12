@@ -166,7 +166,7 @@ export default function DeviceSelector() {
             />
             <span>
               {name}
-              {name === "Bootloader Unlock" && (
+              {(name === "Bootloader Unlock" || name === "Custom ROM") && (
                 <span className="block text-sm font-semibold text-mi-orange">20 USDT</span>
               )}
             </span>
