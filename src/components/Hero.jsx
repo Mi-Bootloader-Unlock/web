@@ -1,6 +1,7 @@
 import { m } from "../lib/motion";
 import { FaArrowRight, FaCheckCircle, FaShieldAlt, FaBolt, FaTelegramPlane } from "react-icons/fa";
 import { WHATSAPP_URL } from "../data/contact";
+import DeviceSelector from "./DeviceSelector";
 
 const TELEGRAM_URL = "https://t.me/XiaomiBootloaderUnlockService";
 
@@ -87,6 +88,10 @@ export default function Hero() {
             ))}
           </div>
         </m.div>
+
+        <div className="mt-14">
+          <DeviceSelector />
+        </div>
       </div>
     </section>
   );
