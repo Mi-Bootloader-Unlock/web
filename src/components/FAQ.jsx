@@ -5,7 +5,7 @@ import { FaPlus } from "react-icons/fa";
 const faqs = [
   {
     q: "Is renting a Mi account safe for my phone?",
-    a: "With the official method we use Xiaomi's own Mi Unlock Tool, not an exploit. The account is only used for the unlock. Unlocking a bootloader usually erases the phone, so back up your data first.",
+    a: "With the official method we use Xiaomi's own Mi Unlock Tool. The account is only used for the unlock. Unlocking a bootloader usually erases the phone, so back up your data first.",
   },
   {
     q: "Why not just use my own Mi account?",
