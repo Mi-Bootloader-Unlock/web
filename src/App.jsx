@@ -1,3 +1,4 @@
+import About from "./components/About";
 import Comparison from "./components/Comparison";
 import { lazy, Suspense } from "react";
 import { LazyMotion, domAnimation } from "./lib/motion";
@@ -30,6 +31,7 @@ export default function App() {
           <Suspense fallback={<Skeleton />}>
             <HowItWorks />
             <Features />
+            <About />
             <FAQ />
             <CTA />
           </Suspense>
