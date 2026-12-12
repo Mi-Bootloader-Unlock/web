@@ -1,39 +1,54 @@
 import { m } from "../lib/motion";
-import { FaCheckCircle, FaShieldAlt, FaBolt, FaLock, FaInfinity, FaTag } from "react-icons/fa";
 import systemDestroyed from "../assets/images/system-destroyed.webp";
 import unlockSuccess from "../assets/images/unlock-success.webp";
 
 const points = [
   {
-    icon: FaCheckCircle,
     title: "Wait only once",
-    text: "The first unlock needs a 3-day wait. From the second time onwards, you can relock and unlock unlimited times without waiting.",
+    items: [
+      "First unlock: you wait 3 days.",
+      "Next time: relock and unlock with no waiting.",
+    ],
   },
   {
-    icon: FaShieldAlt,
     title: "Stability and safety",
-    text: "The official method works with Xiaomi's servers, so the bricking risk is very low and your OTA updates keep working. Instant exploits bypass official security, which may affect stability.",
+    items: [
+      "Official method works with Xiaomi's servers.",
+      "Bricking risk is very low.",
+      "OTA updates keep working.",
+      "Instant exploits bypass Xiaomi's security. This may affect stability.",
+    ],
     compare: true,
   },
   {
-    icon: FaLock,
-    title: "Complete privacy",
-    text: "The official method is self-service, and no one needs remote access to your PC. Instant unlock services often ask for remote desktop access, which exposes your PC to third parties.",
+    title: "Privacy",
+    items: [
+      "Official method: you do it yourself.",
+      "No one needs remote access to your PC.",
+      "Instant services often ask for remote desktop access.",
+    ],
   },
   {
-    icon: FaBolt,
-    title: "Faster than instant exploits",
-    text: "After the first unlock, every unlock using your bound Mi account takes under 3 minutes, while an exploit-based instant unlock takes around 15 minutes.",
+    title: "Speed",
+    items: [
+      "After the first unlock: under 3 minutes.",
+      "Instant exploit unlock: around 15 minutes.",
+    ],
   },
   {
-    icon: FaInfinity,
-    title: "Permanent unlock freedom",
-    text: "Once your account is bound, you can relock and unlock unlimited times using the same Mi account that we will provide, with no waiting and no extra payment. Instant services are usually one-time, so you may need to pay again if the device relocks.",
+    title: "Unlock again",
+    items: [
+      "Relock and unlock with the same Mi account we provide.",
+      "No waiting and no extra payment.",
+      "Instant services are usually one-time. You may pay again after a relock.",
+    ],
   },
   {
-    icon: FaTag,
-    title: "Cheaper price",
-    text: "Our official-method service starts at just $20, much cheaper than most instant exploit services, which cost around $80 to $120.",
+    title: "Price",
+    items: [
+      "Official method: starts at $20.",
+      "Most instant exploit services: around $80 to $120.",
+    ],
   },
 ];
 
@@ -44,10 +59,10 @@ export default function Comparison() {
         <m.h2
           className="text-3xl sm:text-4xl font-extrabold mb-10"
         >
-          Read before <span className="text-gradient-orange">you order</span>
+          Read before <span className="text-gradient-orange">order</span>
         </m.h2>
 
-        <div className="space-y-10">
+        <div className="space-y-4">
           {points.map((p) => (
             <m.div
               key={p.title}
@@ -56,7 +71,11 @@ export default function Comparison() {
               <div>
                 <div>
                   <h3 className="font-bold text-lg text-white">{p.title}</h3>
-                  <p className="mt-1 text-mi-gray leading-relaxed">{p.text}</p>
+                  <ul className="mt-1 list-disc space-y-0.5 pl-5 text-mi-gray leading-snug">
+                    {p.items.map((t) => (
+                      <li key={t}>{t}</li>
+                    ))}
+                  </ul>
                 </div>
               </div>
 
