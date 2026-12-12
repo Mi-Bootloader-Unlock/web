@@ -1,5 +1,5 @@
 import { m } from "../lib/motion";
-import { FaArrowRight, FaTelegramPlane } from "react-icons/fa";
+import { FaTelegramPlane } from "react-icons/fa";
 import DeviceSelector from "./DeviceSelector";
 
 const TELEGRAM_URL = "https://t.me/XiaomiBootloaderUnlockService";
@@ -28,11 +28,10 @@ export default function Hero() {
                 <FaTelegramPlane className="text-white text-lg" />
               </span>
               <span className="text-left">
-                <span className="block font-bold text-white leading-tight">Reviews in Telegram</span>
-                <span className="block text-xs text-mi-gray">700+ members</span>
+                <span className="block font-bold leading-tight text-sky-500 underline underline-offset-4">Reviews in Telegram</span>
+                <span className="mt-1 block text-xs text-mi-gray">700+ members · Tap to open</span>
               </span>
             </span>
-            <FaArrowRight className="text-sky-400 transition group-hover:translate-x-1" />
           </m.a>
 
           <p className="mt-2 text-left text-base sm:text-lg text-mi-gray max-w-xl mx-auto leading-relaxed">
