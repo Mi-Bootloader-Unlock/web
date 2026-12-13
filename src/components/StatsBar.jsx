@@ -3,7 +3,7 @@ import { m } from "../lib/motion";
 const items = [
   { v: "450+", l: "Devices unlocked" },
   { v: "15m", l: "Avg unlock time" },
-  { v: "24/7", l: "Live support" },
+  { v: "11AM–1AM", l: "Live support (IST)" },
 ];
 
 export default function StatsBar() {
