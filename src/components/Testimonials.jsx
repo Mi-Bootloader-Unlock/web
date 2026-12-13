@@ -42,6 +42,7 @@ function Viewer({ review, index, onClose, onChange }) {
   const photos = review.photos.map(toPhoto);
   const photo = photos[index];
   const [zoom, setZoom] = useState(false);
+  const touch = useRef(null);
 
   useEffect(() => {
     const prev = document.body.style.overflow;
@@ -55,7 +56,26 @@ function Viewer({ review, index, onClose, onChange }) {
   }, [onClose]);
 
   return (
-    <div className="fixed inset-0 z-[100] bg-black flex flex-col" role="dialog" aria-modal="true">
+    <div
+      className="fixed inset-0 z-[100] bg-black flex flex-col"
+      role="dialog"
+      aria-modal="true"
+      onTouchStart={(e) => {
+        const t = e.touches[0];
+        touch.current = { x: t.clientX, y: t.clientY };
+      }}
+      onTouchEnd={(e) => {
+        if (!touch.current) return;
+        const t = e.changedTouches[0];
+        const dx = t.clientX - touch.current.x;
+        const dy = t.clientY - touch.current.y;
+        touch.current = null;
+        if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+          if (dx < 0 && index < photos.length - 1) { setZoom(false); onChange(index + 1); }
+          if (dx > 0 && index > 0) { setZoom(false); onChange(index - 1); }
+        }
+      }}
+    >
       <div className="flex items-center justify-between gap-3 px-4 py-3 border-b border-white/10 bg-black">
         <div className="text-xs sm:text-sm text-white/80">
           {zoom ? "Scroll down to read ↓" : "Full screenshot"}
@@ -86,7 +106,15 @@ function Viewer({ review, index, onClose, onChange }) {
       )}
 
       {photos.length > 1 && (
-        <div className="flex gap-3 px-4 py-3 border-t border-white/10 bg-black">
+        <div className="flex items-center justify-center gap-2 pt-2 bg-black">
+          {photos.map((p, i) => (
+            <span key={p.src} className={`h-2 w-2 rounded-full ${i === index ? "bg-mi-orange" : "bg-white/35"}`} />
+          ))}
+          <span className="ml-2 text-xs text-mi-gray">Swipe left or right</span>
+        </div>
+      )}
+      {photos.length > 1 && (
+        <div className="flex gap-3 px-4 py-3 bg-black">
           <button
             onClick={() => { setZoom(false); onChange(index - 1); }}
             disabled={index === 0}
