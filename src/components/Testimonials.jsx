@@ -125,9 +125,9 @@ export default function Testimonials() {
           </p>
         </div>
 
-        <div className="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
           {reviews.map((r, ri) => (
-            <figure key={r.title} className="glass rounded-2xl p-4">
+            <figure key={r.title} className="glass rounded-2xl p-4 !border-2 !border-white/50">
               <div className={`grid gap-3 ${r.photos.length > 1 ? "grid-cols-2" : "grid-cols-1 w-1/2 mx-auto"}`}>
                 {r.photos.map(toPhoto).map((p, i) => (
                   <div key={p.src}>
