@@ -38,9 +38,33 @@ import { useEffect, useRef, useState } from "react";
 
 const toPhoto = (p) => (typeof p === "string" ? { src: p, label: null } : p);
 
+// Amazon-style dots: the current one grows, others shrink, smoothly while swiping
+function Dots({ count, pos, onDot }) {
+  return (
+    <div className="flex items-center justify-center gap-2 h-4">
+      {Array.from({ length: count }).map((_, i) => {
+        const t = Math.max(0, 1 - Math.abs(i - pos)); // 1 = current, 0 = far
+        const size = 6 + 5 * t;
+        const mix = (a, b) => Math.round(a + (b - a) * t);
+        const style = {
+          width: size,
+          height: size,
+          backgroundColor: `rgb(${mix(110, 255)}, ${mix(110, 105)}, ${mix(118, 0)})`,
+        };
+        return onDot ? (
+          <button key={i} type="button" onClick={() => onDot(i)} aria-label={`Photo ${i + 1}`} className="rounded-full p-0" style={style} />
+        ) : (
+          <span key={i} className="rounded-full" style={style} />
+        );
+      })}
+    </div>
+  );
+}
+
 function Viewer({ review, index, onClose, onChange }) {
   const photos = review.photos.map(toPhoto);
   const trackRef = useRef(null);
+  const [pos, setPos] = useState(index);
   const closeRef = useRef(onClose);
   closeRef.current = onClose;
 
@@ -74,7 +98,9 @@ function Viewer({ review, index, onClose, onChange }) {
         ref={trackRef}
         onScroll={(e) => {
           const el = e.currentTarget;
-          const i = Math.round(el.scrollLeft / el.clientWidth);
+          const f = el.scrollLeft / el.clientWidth;
+          setPos(f);
+          const i = Math.round(f);
           if (i !== index && i >= 0 && i < photos.length) onChange(i);
         }}
         className="flex-1 min-h-0 flex overflow-x-auto snap-x snap-mandatory overscroll-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
@@ -87,10 +113,8 @@ function Viewer({ review, index, onClose, onChange }) {
       </div>
 
       {photos.length > 1 && (
-        <div className="flex items-center justify-center gap-2 py-3 bg-black">
-          {photos.map((p, i) => (
-            <span key={p.src} className={`h-2 w-2 rounded-full transition-colors ${i === index ? "bg-mi-orange" : "bg-white/35"}`} />
-          ))}
+        <div className="py-3 bg-black">
+          <Dots count={photos.length} pos={pos} />
         </div>
       )}
     </div>
@@ -99,7 +123,8 @@ function Viewer({ review, index, onClose, onChange }) {
 
 function Slider({ review, onOpen }) {
   const photos = review.photos.map(toPhoto);
-  const [active, setActive] = useState(0);
+  const [pos, setPos] = useState(0);
+  const active = Math.round(pos);
   const trackRef = useRef(null);
 
   const goTo = (i) => {
@@ -113,7 +138,7 @@ function Slider({ review, onOpen }) {
         ref={trackRef}
         onScroll={(e) => {
           const el = e.currentTarget;
-          setActive(Math.round(el.scrollLeft / el.clientWidth));
+          setPos(el.scrollLeft / el.clientWidth);
         }}
         className="flex overflow-x-auto snap-x snap-mandatory rounded-lg [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
@@ -148,20 +173,12 @@ function Slider({ review, onOpen }) {
       {photos.length > 1 && (
         <div className="mt-3 flex items-center justify-center gap-3">
           <button type="button" onClick={() => goTo(Math.max(0, active - 1))} disabled={active === 0} aria-label="Previous photo" className="px-2 text-white text-lg disabled:opacity-25">‹</button>
-          {photos.map((p, i) => (
-            <button
-              key={p.src}
-              type="button"
-              onClick={() => goTo(i)}
-              aria-label={`Photo ${i + 1}`}
-              className={`h-2.5 w-2.5 rounded-full ${i === active ? "bg-mi-orange" : "bg-white/35"}`}
-            />
-          ))}
+          <Dots count={photos.length} pos={pos} onDot={goTo} />
           <button type="button" onClick={() => goTo(Math.min(photos.length - 1, active + 1))} disabled={active === photos.length - 1} aria-label="Next photo" className="px-2 text-white text-lg disabled:opacity-25">›</button>
         </div>
       )}
       {photos.length > 1 && (
-        <span className="block mt-1 text-center text-xs text-mi-gray">Swipe to see more · {active + 1} of {photos.length}</span>
+        <span className="block mt-1 text-center text-xs text-mi-gray">{active + 1} of {photos.length}</span>
       )}
     </div>
   );
