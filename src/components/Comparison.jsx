@@ -8,7 +8,8 @@ export default function Comparison() {
           Instant unlock is fast, but it costs more, and every time you relock your phone you have
           to pay again to unlock it. The official 3-day method is different: you pay once for the
           Mi account, and you can use that same account unlimited times to relock and unlock your
-          phone.
+          phone. We will give you complete access to the account, so you can change the password and
+          email and make it yours.
         </p>
       </div>
     </section>
