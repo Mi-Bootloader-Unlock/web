@@ -8,6 +8,10 @@ const reviews = [
     title: "Poco X7 Pro — Unlocked in 3 days using the official Xiaomi 3-day method",
     photos: ["/reviews/poco-x7-pro-1.jpg"],
   },
+  {
+    title: "Poco F5 (marble) — Instant Unlock Done",
+    photos: ["/reviews/poco-f5-2.jpg", "/reviews/poco-f5-1.jpg"],
+  },
 ];
 
 export default function Testimonials() {
@@ -36,7 +40,7 @@ export default function Testimonials() {
                       src={src}
                       alt={r.title}
                       loading="lazy"
-                      className="w-full aspect-[9/16] object-cover object-top rounded-lg border border-white/10"
+                      className="w-full aspect-[9/16] object-contain bg-black/40 rounded-lg border border-white/10"
                     />
                   </a>
                 ))}
