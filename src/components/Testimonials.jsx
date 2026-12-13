@@ -2,25 +2,25 @@
 const reviews = [
   {
     title: "Poco F6 (peridot) — Instant Unlock Done",
-    photos: ["/reviews/poco-f6-1.jpg", "/reviews/poco-f6-2.jpg"],
+    photos: ["/reviews/f6-chat.jpg", "/reviews/f6-phone.jpg"],
   },
   {
     title: "Poco X7 Pro — Unlocked in 3 days using the official Xiaomi 3-day method",
-    photos: ["/reviews/poco-x7-pro-1.jpg"],
+    photos: ["/reviews/x7pro-chat.jpg"],
   },
   {
-    title: "How Mi unlock works after payment (Poco F5 marblein)",
+    title: "How Mi unlock works after payment (Poco F5 marble)",
     subtitle: "Instant Unlock Done in 5 minutes",
     photos: [
-      "/reviews/poco-f5-whatsapp.jpg",
-      { src: "/reviews/poco-f5-telegram.jpg", label: "Same person, now on Telegram" },
-      { src: "/reviews/poco-f5-2.jpg", label: "Same person, now on Telegram" },
-      "/reviews/poco-f5-1.jpg",
+      "/reviews/f5-whatsapp.jpg",
+      { src: "/reviews/f5-telegram-1.jpg", label: "Same person, now on Telegram" },
+      { src: "/reviews/f5-telegram-2.jpg", label: "Same person, now on Telegram" },
+      "/reviews/f5-pc.jpg",
     ],
   },
   {
     title: "Poco M8 5G — Unlocked in 3 days using the official Xiaomi method",
-    photos: ["/reviews/poco-m8-1.jpg"],
+    photos: ["/reviews/m8-chat.jpg"],
   },
 ];
 
