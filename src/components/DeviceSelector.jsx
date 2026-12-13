@@ -121,7 +121,7 @@ export default function DeviceSelector() {
     <div id="order" className="mx-auto max-w-xl scroll-mt-4 text-left">
       <h2 className="text-2xl font-bold">Select your device</h2>
       <p className="mt-1 text-sm text-mi-gray">
-        Choose your model, region and the service you need, then send it to us.
+        Choose your model, region and the service you need, then send it to me.
       </p>
 
       <label className="mt-5 block text-sm font-medium text-white" htmlFor="model-select">
@@ -202,7 +202,7 @@ export default function DeviceSelector() {
         ))}
       </div>
 
-      <div className="mt-5 text-sm font-medium text-white">4. Send us your request</div>
+      <div className="mt-5 text-sm font-medium text-white">4. Send me your request</div>
       <div className="mt-2 grid gap-3 sm:grid-cols-2">
         <button
           type="button"

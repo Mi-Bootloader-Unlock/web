@@ -7,7 +7,7 @@ export default function CTA() {
       <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
         <h2 className="text-2xl font-bold">Want to order or ask something?</h2>
         <p className="mt-3 text-mi-gray text-base sm:text-lg">
-          Message us on Telegram with your phone model and region. We reply from 6:30 AM to 8:30 PM
+          Message me on Telegram with your phone model and region. I reply from 6:30 AM to 8:30 PM
           Central European Time.
         </p>
 

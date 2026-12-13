@@ -30,7 +30,7 @@ export default function Hero() {
           </m.a>
 
           <p className="mt-2 text-left text-base sm:text-lg text-mi-gray max-w-xl mx-auto leading-relaxed">
-            We unlock the bootloader on Xiaomi, Redmi and Poco phones, including supported China models. You can choose instant unlock or the official 3-day Xiaomi method. We also do root and custom ROM. Choose your phone below and send us your request.
+            I unlock the bootloader on Xiaomi, Redmi and Poco phones, including supported China models. You can choose instant unlock or the official 3-day Xiaomi method. I also do root and custom ROM. Choose your phone below and send me your request.
           </p>
         </m.div>
 

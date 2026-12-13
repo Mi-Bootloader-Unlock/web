@@ -66,7 +66,7 @@ export default function Footer() {
             <h4 className="font-semibold text-white text-sm mb-4">Support</h4>
             <ul className="space-y-2.5 text-sm text-mi-gray">
               <li><a href="/#faq" className="hover:text-white transition">FAQ</a></li>
-              <li><a href="https://t.me/Papi1232" className="hover:text-white transition">Contact us</a></li>
+              <li><a href="https://t.me/Papi1232" className="hover:text-white transition">Contact me</a></li>
               <li><a href="/refund-policy/" className="hover:text-white transition">Refund policy</a></li>
               <li><a href="/about/" className="hover:text-white transition">About</a></li>
             </ul>

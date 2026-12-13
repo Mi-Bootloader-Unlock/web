@@ -32,7 +32,7 @@ export default function CookieBanner() {
       className="glass-strong fixed inset-x-3 bottom-3 z-50 mx-auto max-w-xl rounded-2xl p-4"
     >
       <p className="text-sm text-white">
-        We use Google Analytics cookies to see how visitors use this site. Do you accept them?
+        I use Google Analytics cookies to see how visitors use this site. Do you accept them?
       </p>
       <div className="mt-3 grid grid-cols-2 gap-3">
         <button

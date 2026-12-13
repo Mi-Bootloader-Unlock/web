@@ -15,7 +15,7 @@ export default function FloatingWhatsapp() {
         <FaTelegramPlane className="text-2xl sm:text-3xl" />
       </span>
       <span className="absolute right-full top-1/2 -translate-y-1/2 mr-3 px-3 py-1.5 rounded-lg glass-strong text-xs font-semibold whitespace-nowrap opacity-0 group-hover:opacity-100 transition pointer-events-none hidden sm:block">
-        Chat with us
+        Chat with me
       </span>
     </m.a>
   );

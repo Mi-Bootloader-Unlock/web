@@ -5,27 +5,27 @@ import { FaPlus } from "react-icons/fa";
 const faqs = [
   {
     q: "Is renting a Mi account safe for my phone?",
-    a: "With the official method we use Xiaomi's own Mi Unlock Tool. The account is only used for the unlock. Unlocking a bootloader usually erases the phone, so back up your data first.",
+    a: "With the official method I use Xiaomi's own Mi Unlock Tool. The account is only used for the unlock. Unlocking a bootloader usually erases the phone, so back up your data first.",
   },
   {
     q: "Why not just use my own Mi account?",
-    a: "Yes, you can. We can give unlock permission on your own Mi account, or provide a Mi account for your unlock. With the official method, the first unlock needs a 3-day wait.",
+    a: "Yes, you can. I can give unlock permission on your own Mi account, or provide a Mi account for your unlock. With the official method, the first unlock needs a 3-day wait.",
   },
   {
     q: "Which devices are supported?",
-    a: "Xiaomi, Redmi and POCO phones that support bootloader unlocking. Support depends on the model and region, so message us both before you pay.",
+    a: "Xiaomi, Redmi and POCO phones that support bootloader unlocking. Support depends on the model and region, so message me both before you pay.",
   },
   {
     q: "What happens if my unlock fails?",
-    a: "If the account we provide does not work on a supported device, we give you another account or a refund. Refunds are made within 48 hours. No refund after a successful unlock.",
+    a: "If the account I provide does not work on a supported device, I give you another account or a refund. Refunds are made within 48 hours. No refund after a successful unlock.",
   },
   {
     q: "Will I get banned by Xiaomi?",
-    a: "The official method is Xiaomi's normal unlock process. We cannot control Xiaomi's rules, so we cannot promise how Xiaomi will treat any account or device.",
+    a: "The official method is Xiaomi's normal unlock process. I cannot control Xiaomi's rules, so I cannot promise how Xiaomi will treat any account or device.",
   },
   {
     q: "How fast is the delivery?",
-    a: "It depends on the service and your model. Message us on Telegram or Email and we will tell you the expected time before you pay.",
+    a: "It depends on the service and your model. Message me on Telegram or Email and I will tell you the expected time before you pay.",
   },
 ];
 
@@ -41,7 +41,7 @@ export default function FAQ() {
           <h2 className="text-2xl font-bold">
             Got questions?
           </h2>
-          <p className="mt-4 text-mi-gray">Questions customers often ask us.</p>
+          <p className="mt-4 text-mi-gray">Questions customers often ask me.</p>
         </m.div>
 
         <div className="mt-10 border-t border-white/10">

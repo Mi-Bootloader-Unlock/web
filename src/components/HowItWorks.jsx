@@ -4,12 +4,12 @@ const steps = [
   {
     n: "01",
     title: "Choose your device",
-    desc: "Choose your model and service at the top of this page, then message us on Telegram or email.",
+    desc: "Choose your model and service at the top of this page, then message me on Telegram or email.",
   },
   {
     n: "02",
     title: "Get your Mi account",
-    desc: "We give you a Mi account. With the official method the first unlock takes 3 days. Xiaomi sets this wait and nobody can skip it.",
+    desc: "I give you a Mi account. With the official method the first unlock takes 3 days. Xiaomi sets this wait and nobody can skip it.",
   },
   {
     n: "03",

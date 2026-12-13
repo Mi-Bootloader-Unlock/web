@@ -3,13 +3,13 @@
 @theme {
   --color-mi-orange: #d2692f;
   --color-mi-orange-light: #d2692f;
-  --color-white: #e9e9ec;
+  --color-white: #e8eaed;
   --color-sky-400: #5f98c2;
   --color-sky-500: #3f7fae;
-  --color-mi-dark: #0a0a0f;
-  --color-mi-dark-2: #14141c;
-  --color-mi-dark-3: #1c1c28;
-  --color-mi-gray: #a4a4ae;
+  --color-mi-dark: #202124;
+  --color-mi-dark-2: #303134;
+  --color-mi-dark-3: #3c4043;
+  --color-mi-gray: #9aa0a6;
   --color-mi-purple: #7c3aed;
   --color-mi-cyan: #06b6d4;
 
@@ -57,8 +57,8 @@
   }
   body {
     margin: 0;
-    background: #0f0f13;
-    color: #e9e9ec;
+    background: #202124;
+    color: #e8eaed;
     font-family: var(--font-display);
     -webkit-font-smoothing: antialiased;
     overflow-x: clip;
@@ -81,11 +81,11 @@
     animation: shine 3s linear infinite;
   }
   .glass {
-    background: #16161e;
+    background: #303134;
     border: 1px solid rgba(255,255,255,0.12);
   }
   .glass-strong {
-    background: #16161e;
+    background: #303134;
     border: 1px solid rgba(255,255,255,0.12);
   }
   .grid-bg {
