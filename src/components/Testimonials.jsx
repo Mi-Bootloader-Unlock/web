@@ -1,15 +1,19 @@
 // Real customer proof. To add more: put photos in public/reviews/ and add an entry below.
+// title = phone name (shown first), text = line shown below it.
 const reviews = [
   {
-    title: "Poco F6 (peridot) — Instant Unlock Done",
+    title: "Poco F6 (peridot)",
+    text: "Instant Unlock Done",
     photos: ["/reviews/f6-chat.jpg", "/reviews/f6-phone.jpg"],
   },
   {
-    title: "Poco X7 Pro — Unlocked in 3 days using the official Xiaomi 3-day method",
+    title: "Poco X7 Pro",
+    text: "Unlocked in 3 days using the official Xiaomi 3-day method",
     photos: ["/reviews/x7pro-chat.jpg"],
   },
   {
-    title: "How Mi unlock works after payment (Poco F5 marble)",
+    title: "Poco F5 (marble)",
+    text: "How Mi unlock works after payment",
     subtitle: "Instant Unlock Done in 5 minutes",
     photos: [
       "/reviews/f5-whatsapp.jpg",
@@ -19,7 +23,8 @@ const reviews = [
     ],
   },
   {
-    title: "Redmi 10C — Unlocked in 3 days using the official Xiaomi 3-day method",
+    title: "Redmi 10C",
+    text: "Unlocked in 3 days using the official Xiaomi 3-day method",
     photos: [
       "/reviews/redmi10c-1.jpg",
       "/reviews/redmi10c-2.jpg",
@@ -29,7 +34,8 @@ const reviews = [
     ],
   },
   {
-    title: "Poco M8 5G — Unlocked in 3 days using the official Xiaomi method",
+    title: "Poco M8 5G",
+    text: "Unlocked in 3 days using the official Xiaomi method",
     photos: ["/reviews/m8-chat.jpg"],
   },
 ];
@@ -203,8 +209,9 @@ export default function Testimonials() {
           {reviews.map((r, ri) => (
             <figure key={r.title}>
               <Slider review={r} onOpen={(i) => setOpen({ r: ri, i })} />
-              <figcaption className="mt-4 text-sm sm:text-base font-semibold text-white">
-                {r.title}
+              <figcaption className="mt-4 text-white">
+                <span className="block text-base sm:text-lg font-bold">{r.title}</span>
+                {r.text && <span className="block mt-1 text-sm sm:text-base text-white/85">{r.text}</span>}
                 {r.subtitle && <span className="block mt-1 text-sm font-normal text-mi-gray">{r.subtitle}</span>}
               </figcaption>
             </figure>
