@@ -9,7 +9,7 @@ const reviews = [
     photos: ["/reviews/poco-x7-pro-1.jpg"],
   },
   {
-    title: "Poco F5 (marble) — Instant Unlock Done",
+    title: "Poco F5 (marble) — Instant Unlock Done in 5 minutes",
     photos: ["/reviews/poco-f5-2.jpg", "/reviews/poco-f5-1.jpg"],
   },
 ];
