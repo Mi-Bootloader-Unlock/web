@@ -161,9 +161,6 @@ function Slider({ review, onOpen }) {
                 }}
                 className="w-full aspect-[4/5] object-contain bg-black/40 rounded-lg border border-white/10 data-[long]:object-cover data-[long]:object-top"
               />
-              <span className="absolute inset-x-0 bottom-0 rounded-b-lg bg-black/80 py-1.5 text-center text-xs font-semibold text-white">
-                Tap to view full screenshot
-              </span>
             </button>
             {p.label && <span className="block mt-1.5 text-xs text-mi-gray text-center">{p.label}</span>}
           </div>
