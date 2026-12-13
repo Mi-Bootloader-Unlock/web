@@ -10,7 +10,7 @@ const features = [
   { icon: FaShieldAlt, title: "Back Up First", desc: "Unlocking erases your data and carries some risk. Back up before you start." },
   { icon: FaWallet, title: "Clear Price", desc: "Bootloader unlock from $25. You see the price before you message." },
   { icon: FaMobileAlt, title: "Check Your Model", desc: "Not every phone can be unlocked. Ask before you pay." },
-  { icon: FaHeadset, title: "Live Support, 11 AM – 1 AM IST", desc: "Stuck? Message us on Telegram. We reply from 11 AM to 1 AM Indian time." },
+  { icon: FaHeadset, title: "Live Support, 6:30 AM – 8:30 PM CET", desc: "Stuck? Message us on Telegram. We reply from 6:30 AM to 8:30 PM Central European Time." },
   { icon: FaSyncAlt, title: "Unlock Again", desc: "Relocked? Use the same Mi account we provided." },
 ];
 
