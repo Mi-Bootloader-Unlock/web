@@ -34,7 +34,7 @@ const reviews = [
   },
 ];
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const toPhoto = (p) => (typeof p === "string" ? { src: p, label: null } : p);
 
@@ -107,6 +107,76 @@ function Viewer({ review, index, onClose, onChange }) {
   );
 }
 
+function Slider({ review, onOpen }) {
+  const photos = review.photos.map(toPhoto);
+  const [active, setActive] = useState(0);
+  const trackRef = useRef(null);
+
+  const goTo = (i) => {
+    const el = trackRef.current;
+    if (el) el.scrollTo({ left: i * el.clientWidth, behavior: "smooth" });
+  };
+
+  return (
+    <div>
+      <div
+        ref={trackRef}
+        onScroll={(e) => {
+          const el = e.currentTarget;
+          setActive(Math.round(el.scrollLeft / el.clientWidth));
+        }}
+        className="flex overflow-x-auto snap-x snap-mandatory rounded-lg [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+      >
+        {photos.map((p, i) => (
+          <div key={p.src} className="w-full shrink-0 snap-center">
+            <button
+              type="button"
+              onClick={() => onOpen(i)}
+              className="relative block w-full"
+              aria-label={`Open full screenshot ${i + 1}: ${review.title}`}
+            >
+              <img
+                src={p.src}
+                alt={review.title}
+                loading="lazy"
+                draggable="false"
+                onLoad={(e) => {
+                  const im = e.currentTarget;
+                  if (im.naturalHeight / im.naturalWidth > 2.2) im.dataset.long = "1";
+                }}
+                className="w-full aspect-[4/5] object-contain bg-black/40 rounded-lg border border-white/10 data-[long]:object-cover data-[long]:object-top"
+              />
+              <span className="absolute inset-x-0 bottom-0 rounded-b-lg bg-black/80 py-1.5 text-center text-xs font-semibold text-white">
+                Tap to view full screenshot
+              </span>
+            </button>
+            {p.label && <span className="block mt-1.5 text-xs text-mi-gray text-center">{p.label}</span>}
+          </div>
+        ))}
+      </div>
+
+      {photos.length > 1 && (
+        <div className="mt-3 flex items-center justify-center gap-3">
+          <button type="button" onClick={() => goTo(Math.max(0, active - 1))} disabled={active === 0} aria-label="Previous photo" className="px-2 text-white text-lg disabled:opacity-25">‹</button>
+          {photos.map((p, i) => (
+            <button
+              key={p.src}
+              type="button"
+              onClick={() => goTo(i)}
+              aria-label={`Photo ${i + 1}`}
+              className={`h-2.5 w-2.5 rounded-full ${i === active ? "bg-mi-orange" : "bg-white/35"}`}
+            />
+          ))}
+          <button type="button" onClick={() => goTo(Math.min(photos.length - 1, active + 1))} disabled={active === photos.length - 1} aria-label="Next photo" className="px-2 text-white text-lg disabled:opacity-25">›</button>
+        </div>
+      )}
+      {photos.length > 1 && (
+        <span className="block mt-1 text-center text-xs text-mi-gray">Swipe to see more · {active + 1} of {photos.length}</span>
+      )}
+    </div>
+  );
+}
+
 export default function Testimonials() {
   const [open, setOpen] = useState(null); // { r: reviewIndex, i: photoIndex }
 
@@ -128,33 +198,7 @@ export default function Testimonials() {
         <div className="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
           {reviews.map((r, ri) => (
             <figure key={r.title} className="glass rounded-2xl p-4 !border-2 !border-white/50">
-              <div className={`grid gap-3 ${r.photos.length > 1 ? "grid-cols-2" : "grid-cols-1 w-1/2 mx-auto"}`}>
-                {r.photos.map(toPhoto).map((p, i) => (
-                  <div key={p.src}>
-                    <button
-                      type="button"
-                      onClick={() => setOpen({ r: ri, i })}
-                      className="relative block w-full text-left"
-                      aria-label={`Open full screenshot: ${r.title}`}
-                    >
-                      <img
-                        src={p.src}
-                        alt={r.title}
-                        loading="lazy"
-                        onLoad={(e) => {
-                          const im = e.currentTarget;
-                          if (im.naturalHeight / im.naturalWidth > 2.6) im.dataset.long = "1";
-                        }}
-                        className="peer w-full aspect-[9/16] object-contain bg-black/40 rounded-lg border border-white/10 data-[long]:object-cover data-[long]:object-top"
-                      />
-                      <span className="absolute inset-x-0 bottom-0 rounded-b-lg bg-black/80 py-1.5 text-center text-[11px] font-semibold text-white">
-                        <span className="hidden peer-data-[long]:inline">Long chat · </span>Tap to view all
-                      </span>
-                    </button>
-                    {p.label && <span className="block mt-1.5 text-[11px] leading-tight text-mi-gray text-center">{p.label}</span>}
-                  </div>
-                ))}
-              </div>
+              <Slider review={r} onOpen={(i) => setOpen({ r: ri, i })} />
               <figcaption className="mt-4 text-sm sm:text-base font-semibold text-white">
                 {r.title}
                 {r.subtitle && <span className="block mt-1 text-sm font-normal text-mi-gray">{r.subtitle}</span>}
