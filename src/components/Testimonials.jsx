@@ -4,6 +4,10 @@ const reviews = [
     title: "Poco F6 (peridot) — Instant Unlock Done",
     photos: ["/reviews/poco-f6-1.jpg", "/reviews/poco-f6-2.jpg"],
   },
+  {
+    title: "Poco X7 Pro — Unlocked in 3 days using the official Xiaomi 3-day method",
+    photos: ["/reviews/poco-x7-pro-1.jpg"],
+  },
 ];
 
 export default function Testimonials() {
@@ -25,7 +29,7 @@ export default function Testimonials() {
         <div className="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {reviews.map((r) => (
             <figure key={r.title} className="glass rounded-2xl p-4">
-              <div className="grid grid-cols-2 gap-3">
+              <div className={`grid gap-3 ${r.photos.length > 1 ? "grid-cols-2" : "grid-cols-1 w-1/2 mx-auto"}`}>
                 {r.photos.map((src) => (
                   <a key={src} href={src} target="_blank" rel="noopener noreferrer">
                     <img
