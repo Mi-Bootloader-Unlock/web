@@ -12,6 +12,10 @@ const reviews = [
     title: "Poco F5 (marble) — Instant Unlock Done in 5 minutes",
     photos: ["/reviews/poco-f5-2.jpg", "/reviews/poco-f5-1.jpg"],
   },
+  {
+    title: "Poco M8 5G — Unlocked in 3 days using the official Xiaomi method",
+    photos: ["/reviews/poco-m8-1.jpg"],
+  },
 ];
 
 export default function Testimonials() {
