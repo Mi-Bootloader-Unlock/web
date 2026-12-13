@@ -135,10 +135,14 @@ export default function Testimonials() {
                         src={p.src}
                         alt={r.title}
                         loading="lazy"
-                        className="w-full aspect-[9/16] object-contain bg-black/40 rounded-lg border border-white/10"
+                        onLoad={(e) => {
+                          const im = e.currentTarget;
+                          if (im.naturalHeight / im.naturalWidth > 2.6) im.dataset.long = "1";
+                        }}
+                        className="peer w-full aspect-[9/16] object-contain bg-black/40 rounded-lg border border-white/10 data-[long]:object-cover data-[long]:object-top"
                       />
                       <span className="absolute inset-x-0 bottom-0 rounded-b-lg bg-black/80 py-1.5 text-center text-[11px] font-semibold text-white">
-                        Tap to view
+                        <span className="hidden peer-data-[long]:inline">Long chat · </span>Tap to view all
                       </span>
                     </button>
                     {p.label && <span className="block mt-1.5 text-[11px] leading-tight text-mi-gray text-center">{p.label}</span>}
