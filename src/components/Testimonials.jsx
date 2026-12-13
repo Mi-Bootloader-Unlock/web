@@ -159,7 +159,7 @@ function Slider({ review, onOpen }) {
                   const im = e.currentTarget;
                   if (im.naturalHeight / im.naturalWidth > 2.2) im.dataset.long = "1";
                 }}
-                className="w-full aspect-[4/5] object-contain bg-black/40 rounded-lg border border-white/10 data-[long]:object-cover data-[long]:object-top"
+                className="w-full aspect-[4/5] object-contain data-[long]:object-cover data-[long]:object-top"
               />
             </button>
             {p.label && <span className="block mt-1.5 text-xs text-mi-gray text-center">{p.label}</span>}
@@ -199,9 +199,9 @@ export default function Testimonials() {
           </p>
         </div>
 
-        <div className="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-8">
           {reviews.map((r, ri) => (
-            <figure key={r.title} className="glass rounded-2xl p-4 !border-2 !border-white/50">
+            <figure key={r.title} className="pb-8 border-b border-white/25">
               <Slider review={r} onOpen={(i) => setOpen({ r: ri, i })} />
               <figcaption className="mt-4 text-sm sm:text-base font-semibold text-white">
                 {r.title}
