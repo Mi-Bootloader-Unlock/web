@@ -40,9 +40,9 @@ const toPhoto = (p) => (typeof p === "string" ? { src: p, label: null } : p);
 
 function Viewer({ review, index, onClose, onChange }) {
   const photos = review.photos.map(toPhoto);
-  const photo = photos[index];
   const [zoom, setZoom] = useState(false);
-  const touch = useRef(null);
+  const trackRef = useRef(null);
+  const photo = photos[index];
 
   useEffect(() => {
     const prev = document.body.style.overflow;
@@ -55,80 +55,62 @@ function Viewer({ review, index, onClose, onChange }) {
     };
   }, [onClose]);
 
+  // Start on the photo that was tapped
+  useEffect(() => {
+    const el = trackRef.current;
+    if (el) el.scrollLeft = index * el.clientWidth;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   return (
-    <div
-      className="fixed inset-0 z-[100] bg-black flex flex-col"
-      role="dialog"
-      aria-modal="true"
-      onTouchStart={(e) => {
-        const t = e.touches[0];
-        touch.current = { x: t.clientX, y: t.clientY };
-      }}
-      onTouchEnd={(e) => {
-        if (!touch.current) return;
-        const t = e.changedTouches[0];
-        const dx = t.clientX - touch.current.x;
-        const dy = t.clientY - touch.current.y;
-        touch.current = null;
-        if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) {
-          if (dx < 0 && index < photos.length - 1) { setZoom(false); onChange(index + 1); }
-          if (dx > 0 && index > 0) { setZoom(false); onChange(index - 1); }
-        }
-      }}
-    >
+    <div className="fixed inset-0 z-[100] bg-black flex flex-col" role="dialog" aria-modal="true">
       <div className="flex items-center justify-between gap-3 px-4 py-3 border-b border-white/10 bg-black">
         <div className="text-xs sm:text-sm text-white/80">
           {zoom ? "Scroll down to read ↓" : "Full screenshot"}
           {photos.length > 1 && <span className="ml-2 text-mi-gray">({index + 1} of {photos.length})</span>}
         </div>
         <div className="flex gap-2 shrink-0">
-        <button onClick={() => setZoom(!zoom)} className="px-3 py-1.5 rounded-md bg-white/10 text-white text-sm font-semibold">
-          {zoom ? "Fit screen" : "Zoom in"}
-        </button>
-        <button onClick={onClose} className="shrink-0 px-3 py-1.5 rounded-md bg-white/10 text-white text-sm font-semibold">
-          Close ✕
-        </button>
+          <button onClick={() => setZoom(!zoom)} className="px-3 py-1.5 rounded-md bg-white/10 text-white text-sm font-semibold">
+            {zoom ? "Fit screen" : "Zoom in"}
+          </button>
+          <button onClick={onClose} className="px-3 py-1.5 rounded-md bg-white/10 text-white text-sm font-semibold">
+            Close ✕
+          </button>
         </div>
       </div>
 
-      {zoom ? (
-        <div key={photo.src + "z"} className="flex-1 overflow-y-auto">
-          <div className="max-w-md mx-auto px-3 py-4">
-            <img src={photo.src} alt={review.title} className="w-full h-auto rounded-md" />
-            <p className="mt-3 text-center text-xs text-mi-gray">End of screenshot</p>
+      <div
+        ref={trackRef}
+        onScroll={(e) => {
+          const el = e.currentTarget;
+          const i = Math.round(el.scrollLeft / el.clientWidth);
+          if (i !== index && i >= 0 && i < photos.length) onChange(i);
+        }}
+        className="flex-1 min-h-0 flex overflow-x-auto snap-x snap-mandatory overscroll-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+      >
+        {photos.map((p) => (
+          <div key={p.src} className="w-full h-full shrink-0 snap-center snap-always overflow-y-auto">
+            {zoom ? (
+              <div className="max-w-md mx-auto px-3 py-4">
+                {p.label && <p className="mb-2 text-center text-sm text-mi-gray">{p.label}</p>}
+                <img src={p.src} alt={review.title} draggable="false" className="w-full h-auto rounded-md" />
+                <p className="mt-3 text-center text-xs text-mi-gray">End of screenshot</p>
+              </div>
+            ) : (
+              <div className="h-full flex flex-col items-center justify-center p-3" onClick={() => setZoom(true)}>
+                {p.label && <p className="mb-2 text-center text-sm text-mi-gray">{p.label}</p>}
+                <img src={p.src} alt={review.title} draggable="false" className="max-w-full min-h-0 flex-1 object-contain rounded-md" />
+              </div>
+            )}
           </div>
-        </div>
-      ) : (
-        <div key={photo.src} className="flex-1 min-h-0 flex flex-col items-center justify-center p-3" onClick={() => setZoom(true)}>
-          {photo.label && <p className="mb-2 text-center text-sm text-mi-gray">{photo.label}</p>}
-          <img src={photo.src} alt={review.title} className="max-w-full min-h-0 flex-1 object-contain rounded-md" />
-        </div>
-      )}
+        ))}
+      </div>
 
       {photos.length > 1 && (
-        <div className="flex items-center justify-center gap-2 pt-2 bg-black">
+        <div className="flex items-center justify-center gap-2 py-3 bg-black">
           {photos.map((p, i) => (
-            <span key={p.src} className={`h-2 w-2 rounded-full ${i === index ? "bg-mi-orange" : "bg-white/35"}`} />
+            <span key={p.src} className={`h-2 w-2 rounded-full transition-colors ${i === index ? "bg-mi-orange" : "bg-white/35"}`} />
           ))}
-          <span className="ml-2 text-xs text-mi-gray">Swipe left or right</span>
-        </div>
-      )}
-      {photos.length > 1 && (
-        <div className="flex gap-3 px-4 py-3 bg-black">
-          <button
-            onClick={() => { setZoom(false); onChange(index - 1); }}
-            disabled={index === 0}
-            className="flex-1 py-2 rounded-md bg-white/10 text-white text-sm font-semibold disabled:opacity-30"
-          >
-            ← Previous
-          </button>
-          <button
-            onClick={() => { setZoom(false); onChange(index + 1); }}
-            disabled={index === photos.length - 1}
-            className="flex-1 py-2 rounded-md bg-mi-orange text-white text-sm font-semibold disabled:opacity-30"
-          >
-            Next photo →
-          </button>
         </div>
       )}
     </div>
