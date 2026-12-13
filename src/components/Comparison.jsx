@@ -1,5 +1,4 @@
 import { m } from "../lib/motion";
-import unlockSuccess from "../assets/images/unlock-success.webp";
 
 const points = [
   {
@@ -74,25 +73,6 @@ export default function Comparison() {
                 </div>
               </div>
 
-              {p.compare && (
-                <div className="mt-5 max-w-md">
-                  <div className="">
-                    <div className="mb-2 text-green-500 text-sm font-semibold">
-                      Official method
-                    </div>
-                    <img
-                      src={unlockSuccess}
-                      alt="Example of a successful unlock using the official Xiaomi method"
-                      className="w-full max-h-96 object-contain rounded-lg"
-                      loading="lazy"
-                      decoding="async"
-                    />
-                    <div className="mt-2 text-xs text-center text-mi-gray">
-                      Example image: unlocked successfully with the official method.
-                    </div>
-                  </div>
-                </div>
-              )}
             </m.div>
           ))}
         </div>
