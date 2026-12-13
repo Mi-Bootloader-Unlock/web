@@ -199,9 +199,9 @@ export default function Testimonials() {
           </p>
         </div>
 
-        <div className="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-8">
+        <div className="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-14">
           {reviews.map((r, ri) => (
-            <figure key={r.title} className="pb-8 border-b border-white/25">
+            <figure key={r.title}>
               <Slider review={r} onOpen={(i) => setOpen({ r: ri, i })} />
               <figcaption className="mt-4 text-sm sm:text-base font-semibold text-white">
                 {r.title}
