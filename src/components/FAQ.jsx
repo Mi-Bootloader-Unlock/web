@@ -41,7 +41,7 @@ export default function FAQ() {
           <h2 className="text-2xl font-bold">
             Got questions?
           </h2>
-          <p className="mt-4 text-mi-gray">Read this before you message.</p>
+          <p className="mt-4 text-mi-gray">Questions customers often ask us.</p>
         </m.div>
 
         <div className="mt-10 border-t border-white/10">

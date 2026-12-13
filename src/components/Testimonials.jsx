@@ -66,7 +66,9 @@ function Viewer({ review, index, onClose, onChange }) {
   const trackRef = useRef(null);
   const [pos, setPos] = useState(index);
   const closeRef = useRef(onClose);
-  closeRef.current = onClose;
+  useEffect(() => {
+    closeRef.current = onClose;
+  }, [onClose]);
 
   useEffect(() => {
     const prev = document.body.style.overflow;

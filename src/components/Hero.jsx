@@ -7,11 +7,6 @@ const TELEGRAM_URL = "https://t.me/XiaomiBootloaderUnlockService";
 export default function Hero() {
   return (
     <section className="relative pt-32 sm:pt-36 lg:pt-44 pb-16 sm:pb-24 overflow-hidden">
-      {/* Background blobs */}
-      <div className="absolute inset-0 grid-bg opacity-40 [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_70%)]" />
-      <div className="absolute top-20 -left-32 w-96 h-96 bg-mi-orange/30 rounded-full blur-3xl animate-blob" />
-      <div className="absolute top-40 -right-32 w-96 h-96 bg-mi-purple/20 rounded-full blur-3xl animate-blob [animation-delay:2s]" />
-      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[40rem] h-96 bg-mi-cyan/10 rounded-full blur-3xl animate-blob [animation-delay:4s]" />
 
       <div className="relative mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
         <m.div
@@ -39,7 +34,7 @@ export default function Hero() {
           </m.a>
 
           <p className="mt-2 text-left text-base sm:text-lg text-mi-gray max-w-xl mx-auto leading-relaxed">
-            Instant bootloader unlock and the official 3-day Xiaomi method. Xiaomi, Redmi and Poco, including supported Chinese variants. Root and custom ROM too. Pick your model. Send your request.
+            We unlock the bootloader on Xiaomi, Redmi and Poco phones, including supported China models. You can choose instant unlock or the official 3-day Xiaomi method. We also do root and custom ROM. Choose your phone below and send us your request.
           </p>
         </m.div>
 

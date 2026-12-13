@@ -54,7 +54,7 @@ export default function Navbar() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div
           className={`flex items-center justify-between rounded-2xl px-4 sm:px-6 py-3 transition-all duration-300 ${
-            scrolled || open ? "glass-strong shadow-2xl shadow-black/40" : "bg-transparent"
+            scrolled || open ? "glass-strong" : "bg-transparent"
           }`}
         >
           <div className="flex items-center gap-2">
@@ -84,10 +84,9 @@ export default function Navbar() {
               href={WHATSAPP_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="relative group px-5 py-2.5 rounded-xl bg-gradient-to-r from-mi-orange to-mi-orange-light text-white font-semibold text-sm shadow-lg shadow-mi-orange/30 hover:shadow-mi-orange/50 transition-all hover:scale-105"
+              className="relative group px-5 py-2.5 rounded-xl bg-mi-orange text-white font-semibold text-sm"
             >
               <span className="relative z-10">Unlock Now</span>
-              <div className="absolute inset-0 rounded-xl bg-white opacity-0 group-hover:opacity-20 transition" />
             </a>
           </div>
 
@@ -128,7 +127,7 @@ export default function Navbar() {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setOpen(false)}
-                className="block text-center mt-2 px-5 py-3 rounded-xl bg-gradient-to-r from-mi-orange to-mi-orange-light text-white font-semibold"
+                className="block text-center mt-2 px-5 py-3 rounded-xl bg-mi-orange text-white font-semibold"
               >
                 Unlock Now
               </a>

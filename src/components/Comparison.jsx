@@ -4,15 +4,15 @@ const points = [
   {
     title: "Wait only once",
     items: [
-      "First unlock: you wait 3 days.",
-      "Next time: relock and unlock with no waiting.",
+      "The first unlock needs a 3-day wait.",
+      "After that you can relock and unlock again without waiting.",
     ],
   },
   {
     title: "Stability and safety",
     items: [
-      "Official method works with Xiaomi's servers.",
-      "Bricking risk is very low.",
+      "The official method goes through Xiaomi's own servers.",
+      "The risk of bricking is very low.",
       "OTA updates keep working.",
     ],
     compare: true,
@@ -20,28 +20,28 @@ const points = [
   {
     title: "Privacy",
     items: [
-      "Official method: you do it yourself.",
-      "No one needs remote access to your PC.",
+      "With the official method you do the unlock yourself.",
+      "Nobody needs remote access to your PC.",
     ],
   },
   {
     title: "Speed",
     items: [
-      "After your first unlock, from the second time on, unlocking is instant: it takes under 3 minutes, with no 3-day wait.",
-      "Instant unlock: around 15 minutes.",
+      "After the first unlock, every next unlock takes under 3 minutes, with no 3-day wait.",
+      "Instant unlock takes around 15 minutes.",
     ],
   },
   {
     title: "Unlock again",
     items: [
-      "Relock and unlock with the same Mi account we provide.",
+      "You can relock and unlock again with the same Mi account we give you.",
       "No waiting and no extra payment.",
     ],
   },
   {
     title: "Price",
     items: [
-      "Official method: starts at $25.",
+      "The official method starts at $25.",
     ],
   },
 ];

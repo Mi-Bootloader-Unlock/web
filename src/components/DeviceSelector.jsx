@@ -114,14 +114,14 @@ export default function DeviceSelector() {
 
   const buttonBase =
     "flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3.5 font-semibold text-white transition";
-  const enabled = "hover:scale-[1.02]";
+  const enabled = "";
   const disabled = "opacity-75 cursor-not-allowed";
 
   return (
     <div id="order" className="mx-auto max-w-xl scroll-mt-4 text-left">
       <h2 className="text-2xl font-bold">Select your device</h2>
       <p className="mt-1 text-sm text-mi-gray">
-        Pick your model and service. Send it. Done.
+        Choose your model, region and the service you need, then send it to us.
       </p>
 
       <label className="mt-5 block text-sm font-medium text-white" htmlFor="model-select">

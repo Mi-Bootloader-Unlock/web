@@ -67,10 +67,7 @@
 
 @layer utilities {
   .text-gradient-orange {
-    background: linear-gradient(135deg, #ff6900 0%, #ff8a3d 50%, #ffb273 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+    color: var(--color-mi-orange);
   }
   .text-gradient-shine {
     background: linear-gradient(90deg, #fff 0%, #ff8a3d 25%, #fff 50%, #ff8a3d 75%, #fff 100%);
@@ -81,16 +78,12 @@
     animation: shine 3s linear infinite;
   }
   .glass {
-    background: rgba(28, 28, 40, 0.6);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border: 1px solid rgba(255,255,255,0.08);
+    background: #16161e;
+    border: 1px solid rgba(255,255,255,0.12);
   }
   .glass-strong {
-    background: rgba(20, 20, 28, 0.97);
-    backdrop-filter: blur(24px);
-    -webkit-backdrop-filter: blur(24px);
-    border: 1px solid rgba(255,255,255,0.1);
+    background: #16161e;
+    border: 1px solid rgba(255,255,255,0.12);
   }
   .grid-bg {
     background-image:

@@ -2,8 +2,8 @@ import { m } from "../lib/motion";
 
 const items = [
   { v: "450+", l: "Devices unlocked" },
-  { v: "15m", l: "Avg unlock time" },
-  { v: "6:30AM–8:30PM", l: "Live support (CET)" },
+  { v: "15 min", l: "Average unlock time" },
+  { v: "6:30–20:30", l: "Support hours (CET)" },
 ];
 
 export default function StatsBar() {
@@ -19,7 +19,7 @@ export default function StatsBar() {
               <div className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-gradient-orange">
                 {s.v}
               </div>
-              <div className="mt-1 text-xs sm:text-sm text-mi-gray uppercase tracking-wider">
+              <div className="mt-1 text-sm text-mi-gray">
                 {s.l}
               </div>
             </m.div>

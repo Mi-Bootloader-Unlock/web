@@ -5,13 +5,13 @@ import {
 } from "react-icons/fa";
 
 const features = [
-  { icon: FaBolt, title: "Instant or Official", desc: "Instant unlock or the official 3-day method. You choose." },
-  { icon: FaLock, title: "Account Provided", desc: "We give you the Mi account. Use it only for your unlock." },
-  { icon: FaShieldAlt, title: "Back Up First", desc: "Unlocking erases your data and carries some risk. Back up before you start." },
-  { icon: FaWallet, title: "Clear Price", desc: "Bootloader unlock from $25. You see the price before you message." },
-  { icon: FaMobileAlt, title: "Check Your Model", desc: "Not every phone can be unlocked. Ask before you pay." },
-  { icon: FaHeadset, title: "Live Support, 6:30 AM – 8:30 PM CET", desc: "Stuck? Message us on Telegram. We reply from 6:30 AM to 8:30 PM Central European Time." },
-  { icon: FaSyncAlt, title: "Unlock Again", desc: "Relocked? Use the same Mi account we provided." },
+  { icon: FaBolt, title: "Instant or official", desc: "You can choose instant unlock or the official 3-day method." },
+  { icon: FaLock, title: "Mi account", desc: "We give you the Mi account. Use it only for your own unlock." },
+  { icon: FaShieldAlt, title: "Back up first", desc: "Unlocking erases your data and carries some risk, so back up your phone before you start." },
+  { icon: FaWallet, title: "Price", desc: "Bootloader unlock starts at $25. The price is shown above before you message us." },
+  { icon: FaMobileAlt, title: "Check your model", desc: "Not every phone can be unlocked. Ask us before you pay." },
+  { icon: FaHeadset, title: "Live Support, 6:30 AM – 8:30 PM CET", desc: "If you get stuck, message us on Telegram. We reply from 6:30 AM to 8:30 PM Central European Time." },
+  { icon: FaSyncAlt, title: "Unlock again", desc: "If your phone gets relocked, you can unlock it again with the same Mi account." },
 ];
 
 export default function Features() {
@@ -25,7 +25,7 @@ export default function Features() {
             Know before you pay
           </h2>
           <p className="mt-4 text-mi-gray text-base sm:text-lg">
-            Plain facts. Read them.
+            Please read this before you pay.
           </p>
         </m.div>
 
