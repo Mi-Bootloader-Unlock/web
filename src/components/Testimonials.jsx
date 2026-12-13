@@ -19,6 +19,10 @@ const reviews = [
     ],
   },
   {
+    title: "Redmi 10C — Unlocked in 3 days using the official Xiaomi 3-day method",
+    photos: ["/reviews/redmi10c-1.jpg", "/reviews/redmi10c-2.jpg", "/reviews/redmi10c-3.jpg"],
+  },
+  {
     title: "Poco M8 5G — Unlocked in 3 days using the official Xiaomi method",
     photos: ["/reviews/m8-chat.jpg"],
   },
