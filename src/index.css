@@ -1,12 +1,15 @@
 @import "tailwindcss";
 
 @theme {
-  --color-mi-orange: #ff6900;
-  --color-mi-orange-light: #ff8a3d;
+  --color-mi-orange: #d2692f;
+  --color-mi-orange-light: #d2692f;
+  --color-white: #e9e9ec;
+  --color-sky-400: #5f98c2;
+  --color-sky-500: #3f7fae;
   --color-mi-dark: #0a0a0f;
   --color-mi-dark-2: #14141c;
   --color-mi-dark-3: #1c1c28;
-  --color-mi-gray: #b0b0bf;
+  --color-mi-gray: #a4a4ae;
   --color-mi-purple: #7c3aed;
   --color-mi-cyan: #06b6d4;
 
@@ -54,15 +57,15 @@
   }
   body {
     margin: 0;
-    background: #0a0a0f;
-    color: #fff;
+    background: #0f0f13;
+    color: #e9e9ec;
     font-family: var(--font-display);
     -webkit-font-smoothing: antialiased;
     overflow-x: clip;
     width: 100%;
   }
   #root, main { overflow-x: clip; }
-  ::selection { background: #ff6900; color: #fff; }
+  ::selection { background: #d2692f; color: #fff; }
 }
 
 @layer utilities {
@@ -119,8 +122,8 @@ html.light {
   --color-mi-dark-2: #f6f7f9;
   --color-mi-dark-3: #eceef2;
   --color-mi-gray: #3f4a5c;
-  --color-mi-orange: #f26300;
-  --color-mi-orange-light: #f26300;
+  --color-mi-orange: #c45f26;
+  --color-mi-orange-light: #c45f26;
 }
 html.light body { background: #ffffff; color: #1f2937; }
 

@@ -1,5 +1,4 @@
 import { m } from "../lib/motion";
-import { FaTelegramPlane } from "react-icons/fa";
 import DeviceSelector from "./DeviceSelector";
 
 const TELEGRAM_URL = "https://t.me/XiaomiBootloaderUnlockService";
@@ -23,11 +22,8 @@ export default function Hero() {
             className="group mx-auto mb-6 flex w-full max-w-xl items-center justify-between gap-3 py-2"
           >
             <span className="flex items-center gap-3">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-sky-500">
-                <FaTelegramPlane className="text-white text-lg" />
-              </span>
               <span className="text-left">
-                <span className="block font-bold leading-tight text-[#1a73e8] underline underline-offset-4">Reviews in Telegram</span>
+                <span className="block font-bold leading-tight text-[#7fb0d8] underline underline-offset-4">Reviews in Telegram</span>
                 <span className="mt-1 block text-xs text-mi-gray">700+ members · Tap to open</span>
               </span>
             </span>

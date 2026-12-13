@@ -74,7 +74,7 @@ export default function FAQ() {
                     <div className="pb-5 text-base text-mi-gray leading-relaxed">
                       {f.a.split("Mi Unlock Tool").map((part, n) => (
                         <span key={n}>
-                          {n > 0 && (<a className="text-[#4ea1ff] underline underline-offset-4" href="https://en.miui.com/unlock/download_en.html" target="_blank" rel="noopener noreferrer">Mi Unlock Tool</a>)}
+                          {n > 0 && (<a className="text-[#7fb0d8] underline underline-offset-4" href="https://en.miui.com/unlock/download_en.html" target="_blank" rel="noopener noreferrer">Mi Unlock Tool</a>)}
                           {part}
                         </span>
                       ))}
