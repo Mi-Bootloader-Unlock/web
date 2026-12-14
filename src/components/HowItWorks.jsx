@@ -40,9 +40,8 @@ export default function HowItWorks() {
         </m.div>
 
         <ol className="mt-10 max-w-2xl mx-auto border-t border-white/10">
-          {steps.map((s, i) => (
+          {steps.map((s) => (
             <li key={s.n} className="flex gap-4 border-b border-white/10 py-5">
-              <span className="w-6 shrink-0 text-lg font-bold text-mi-orange">{i + 1}.</span>
               <div>
                 <h3 className="text-lg font-bold text-white">{s.title}</h3>
                 <p className="mt-1 text-sm text-mi-gray leading-relaxed">{s.desc}</p>
