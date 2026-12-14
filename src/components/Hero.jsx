@@ -1,5 +1,6 @@
 import { m } from "../lib/motion";
 import DeviceSelector from "./DeviceSelector";
+import BuyAccount from "./BuyAccount";
 
 const TELEGRAM_URL = "https://t.me/XiaomiBootloaderUnlockService";
 
@@ -36,6 +37,7 @@ export default function Hero() {
 
         <div className="mt-10">
           <DeviceSelector />
+          <BuyAccount />
         </div>
       </div>
     </section>
