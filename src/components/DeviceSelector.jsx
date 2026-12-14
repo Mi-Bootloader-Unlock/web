@@ -164,7 +164,7 @@ export default function DeviceSelector() {
           />
           <span>
             Only the account: Permission Granted Xiaomi Account, $12
-            <span className="block text-sm text-mi-gray">No assistance. I only need the account.</span>
+            <span className="block text-sm text-mi-gray">No, I only need the Permission Granted Xiaomi Account.</span>
           </span>
         </label>
       </div>
