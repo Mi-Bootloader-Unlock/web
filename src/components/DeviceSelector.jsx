@@ -163,10 +163,7 @@ export default function DeviceSelector() {
             className="mt-1 h-4 w-4 accent-orange-500"
           />
           <span className="flex flex-1 items-start justify-between gap-6">
-            <span>
-              Only the account: Permission Granted Xiaomi Account
-              <span className="block text-sm text-mi-gray">No, I only need the Permission Granted Xiaomi Account.</span>
-            </span>
+            <span>No, I just need the Permission Granted Xiaomi Account</span>
             <span className="font-semibold text-white">$12</span>
           </span>
         </label>
