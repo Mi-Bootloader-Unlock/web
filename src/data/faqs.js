@@ -21,7 +21,7 @@ export const faqs = [
   },
   {
     q: "How safe is the 3-day method?",
-    a: "It is Xiaomi's official unlock process, done with Xiaomi's own Mi Unlock Tool, so it is the standard, officially supported way to unlock. Unlocking still erases your data, may affect your warranty, and some apps that check device integrity may stop working. Back up your data first.",
+    a: "It is Xiaomi's official unlock process, done with Xiaomi's own Mi Unlock Tool, so it is the standard, officially supported way to unlock. Unlocking still erases your data, may affect your warranty, and some apps that check device integrity may stop working. In my experience, no device has been bricked using the official method, even when an attempt failed, because Xiaomi's own safety checks are part of the process. Back up your data first.",
   },
   {
     q: "How fast is the delivery?",
