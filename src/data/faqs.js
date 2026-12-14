@@ -20,6 +20,10 @@ export const faqs = [
     a: "The official method is Xiaomi's normal unlock process. I cannot control Xiaomi's rules, so I cannot promise how Xiaomi will treat any account or device.",
   },
   {
+    q: "How safe is the 3-day method?",
+    a: "It is Xiaomi's official unlock process, done with Xiaomi's own Mi Unlock Tool, so it is the standard, officially supported way to unlock. Unlocking still erases your data, may affect your warranty, and some apps that check device integrity may stop working. Back up your data first.",
+  },
+  {
     q: "How fast is the delivery?",
     a: "It depends on the service and your model. Message me on Telegram or Email and I will tell you the expected time before you pay.",
   },
