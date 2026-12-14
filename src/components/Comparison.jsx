@@ -70,8 +70,14 @@ export default function Comparison() {
           <ul className="list-disc pl-5 space-y-2 text-base sm:text-lg text-mi-gray leading-relaxed">
             <li>If I do not unlock your device at the agreed time, you get a refund within 48 hours.</li>
             <li>If the account I provide does not work on a supported device, I give you another account or a refund within 48 hours.</li>
+            <li>If I cannot unlock your device for any reason on my side, refunding you is fully my responsibility.</li>
+            <li>If there is no problem on my side after you pay, I cannot return your money.</li>
+            <li>If you unlock your device yourself, in any way, after you pay, I do not give a refund.</li>
             <li>No refund after a successful unlock.</li>
           </ul>
+          <p className="mt-4 text-base sm:text-lg text-mi-gray leading-relaxed">
+            Please understand this before you pay.
+          </p>
         </div>
       </div>
     </section>

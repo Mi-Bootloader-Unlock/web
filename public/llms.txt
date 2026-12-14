@@ -10,7 +10,7 @@
 ## Good to know
 - Unlocking erases the phone's data, so back up first. Not every phone can be unlocked.
 - Support depends on the model and region. Ask before you pay.
-- After payment, the customer and I agree on an unlock time. If I do not unlock at the agreed time, or the account I provide does not work on a supported device, refunds are made within 48 hours. No refund after a successful unlock.
+- After payment, the customer and I agree on an unlock time. If I cannot unlock for any reason on my side, or I miss the agreed time, I refund within 48 hours. If there is no problem on my side, or the customer unlocks the device themselves after paying, there is no refund.
 - Not affiliated with Xiaomi Corp.
 
 ## Pages
