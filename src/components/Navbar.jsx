@@ -12,8 +12,10 @@ const links = [
 ];
 
 export default function Navbar() {
-  const [light, setLight] = useState(() =>
-    document.documentElement.classList.contains("light")
+  const [light, setLight] = useState(
+    () =>
+      typeof document !== "undefined" &&
+      document.documentElement.classList.contains("light")
   );
 
   const [scrolled, setScrolled] = useState(false);
