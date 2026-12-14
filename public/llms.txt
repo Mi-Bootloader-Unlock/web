@@ -1,0 +1,22 @@
+# MiUnlock (mibootloaderunlock.com)
+
+> I unlock the bootloader on Xiaomi, Redmi and Poco phones, and also do custom ROM and root. I work on my own and support customers directly on Telegram.
+
+## Services
+- Bootloader unlock: instant unlock (around 15 minutes) or the official 3-day Xiaomi method. Price $25, China models $50. https://mibootloaderunlock.com/services/bootloader-unlock/
+- Custom ROM: $20. https://mibootloaderunlock.com/services/custom-rom/
+- Root: $12. https://mibootloaderunlock.com/services/root/
+
+## Good to know
+- Unlocking erases the phone's data, so back up first. Not every phone can be unlocked.
+- Support depends on the model and region. Ask before you pay.
+- Refunds are made within 48 hours if the account I provide does not work on a supported device. No refund after a successful unlock.
+- Not affiliated with Xiaomi Corp.
+
+## Pages
+- Phone models: https://mibootloaderunlock.com/supported-models/
+- Refund policy: https://mibootloaderunlock.com/refund-policy/
+- About and contact: https://mibootloaderunlock.com/about/
+
+## Contact
+- Telegram group: https://t.me/XiaomiBootloaderUnlockService
