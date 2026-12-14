@@ -66,7 +66,7 @@ export default function DeviceSelector() {
   const [mode, setMode] = useState("service");
 
   const accountMessage =
-    "Hello, I want to buy a Permission Granted Xiaomi Account ($12). I only need the account, no assistance. Please share the details.";
+    "Hello, I want to buy a Permission Granted Account ($12). I only need the account, no assistance. Please share the details.";
 
   const sendAccountTelegram = () => {
     window.open(
@@ -79,7 +79,7 @@ export default function DeviceSelector() {
   const sendAccountEmail = () => {
     window.location.href =
       "mailto:" + EMAIL +
-      "?subject=" + encodeURIComponent("Buy Permission Granted Xiaomi Account") +
+      "?subject=" + encodeURIComponent("Buy Permission Granted Account") +
       "&body=" + encodeURIComponent(accountMessage);
   };
 
@@ -172,7 +172,7 @@ export default function DeviceSelector() {
       {mode === "account" && (
         <div className="mt-6">
           <div className="flex items-baseline justify-between gap-3">
-            <span className="text-white">Permission Granted Xiaomi Account</span>
+            <span className="text-white">Permission Granted Account</span>
             <span className="font-semibold text-white">$12</span>
           </div>
           <p className="mt-1 text-sm text-mi-gray">
