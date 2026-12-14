@@ -197,7 +197,7 @@ export default function Testimonials() {
             Real Customer Reviews
           </h2>
           <p className="mt-4 text-mi-gray text-base sm:text-lg">
-            Screenshots from completed orders.
+            Screenshots from completed orders. You can verify any image with Google Image Search.
           </p>
         </div>
 
