@@ -194,7 +194,7 @@ export default function Testimonials() {
             Customer Proof
           </span>
           <h2 className="mt-4 text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight">
-            Real unlocks, real customers
+            Real Customer Reviews
           </h2>
           <p className="mt-4 text-mi-gray text-base sm:text-lg">
             Screenshots from completed orders.
