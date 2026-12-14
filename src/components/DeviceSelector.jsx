@@ -150,7 +150,7 @@ export default function DeviceSelector() {
             className="mt-1 h-4 w-4 accent-orange-500"
           />
           <span>
-            Service: I do it for you
+            I need professional help
             <span className="block text-sm text-mi-gray">Bootloader Unlock, Custom ROM or Root on your phone.</span>
           </span>
         </label>
