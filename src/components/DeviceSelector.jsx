@@ -207,7 +207,7 @@ export default function DeviceSelector() {
       </p>
 
       <label className="mt-5 block text-sm font-medium text-white" htmlFor="model-select">
-        1. Your Xiaomi model
+        Your Xiaomi model
       </label>
       <select
         id="model-select"
@@ -247,7 +247,7 @@ export default function DeviceSelector() {
       )}
 
       <label className="mt-5 block text-sm font-medium text-white" htmlFor="region-select">
-        2. Your region
+        Your region
       </label>
       <select
         id="region-select"
@@ -263,7 +263,7 @@ export default function DeviceSelector() {
         ))}
       </select>
 
-      <div className="mt-5 text-sm font-medium text-white">3. Services you need <span className="text-mi-gray">(Price fixed, no negotiation)</span></div>
+      <div className="mt-5 text-sm font-medium text-white">Services you need <span className="text-mi-gray">(Price fixed, no negotiation)</span></div>
       <div className="mt-2 space-y-2">
         {SERVICES.map((name) => (
           <label
@@ -284,7 +284,7 @@ export default function DeviceSelector() {
         ))}
       </div>
 
-      <div className="mt-5 text-sm font-medium text-white">4. Send me your request</div>
+      <div className="mt-5 text-sm font-medium text-white">Send me your request</div>
       <div className="mt-2 grid gap-3 sm:grid-cols-2">
         <button
           type="button"
