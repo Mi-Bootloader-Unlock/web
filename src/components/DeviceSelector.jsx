@@ -63,6 +63,25 @@ export default function DeviceSelector() {
   const [query, setQuery] = useState("");
   const [chosen, setChosen] = useState([]);
   const [region, setRegion] = useState("");
+  const [mode, setMode] = useState("service");
+
+  const accountMessage =
+    "Hello, I want to buy a Permission Granted Account ($12). I only need the account, no assistance. Please share the details.";
+
+  const sendAccountTelegram = () => {
+    window.open(
+      "https://t.me/" + TELEGRAM_USER + "?text=" + encodeURIComponent(accountMessage),
+      "_blank",
+      "noopener,noreferrer"
+    );
+  };
+
+  const sendAccountEmail = () => {
+    window.location.href =
+      "mailto:" + EMAIL +
+      "?subject=" + encodeURIComponent("Buy Permission Granted Account") +
+      "&body=" + encodeURIComponent(accountMessage);
+  };
 
   const finalModel = model === "other" ? otherModel.trim() : model || query.trim();
   const ready = finalModel !== "" && region !== "" && chosen.length > 0;
@@ -119,7 +138,70 @@ export default function DeviceSelector() {
 
   return (
     <div id="order" className="mx-auto max-w-xl scroll-mt-4 text-left">
-      <h2 className="text-2xl font-bold">Select your device</h2>
+      <h2 className="text-2xl font-bold">What do you need?</h2>
+
+      <div className="mt-3 space-y-2">
+        <label className="flex cursor-pointer items-start gap-3 py-1 text-white">
+          <input
+            type="radio"
+            name="order-mode"
+            checked={mode === "service"}
+            onChange={() => setMode("service")}
+            className="mt-1 h-4 w-4 accent-orange-500"
+          />
+          <span>
+            Service: I do it for you
+            <span className="block text-sm text-mi-gray">Bootloader Unlock, Custom ROM or Root on your phone.</span>
+          </span>
+        </label>
+        <label className="flex cursor-pointer items-start gap-3 py-1 text-white">
+          <input
+            type="radio"
+            name="order-mode"
+            checked={mode === "account"}
+            onChange={() => setMode("account")}
+            className="mt-1 h-4 w-4 accent-orange-500"
+          />
+          <span>
+            Only the account: Permission Granted Account, $12
+            <span className="block text-sm text-mi-gray">No assistance. I only need the account.</span>
+          </span>
+        </label>
+      </div>
+
+      {mode === "account" && (
+        <div className="mt-6">
+          <div className="flex items-baseline justify-between gap-3">
+            <span className="text-white">Permission Granted Account</span>
+            <span className="font-semibold text-white">$12</span>
+          </div>
+          <p className="mt-1 text-sm text-mi-gray">
+            Account only, no guidance and no assistance. Price fixed, no negotiation.
+          </p>
+          <div className="mt-5 grid gap-3 sm:grid-cols-2">
+            <button
+              type="button"
+              onClick={sendAccountTelegram}
+              className={buttonBase + " bg-sky-500"}
+            >
+              <FaTelegramPlane />
+              Buy on Telegram
+            </button>
+            <button
+              type="button"
+              onClick={sendAccountEmail}
+              className={buttonBase + " bg-mi-orange"}
+            >
+              <FaEnvelope />
+              Buy by Email
+            </button>
+          </div>
+        </div>
+      )}
+
+      {mode === "service" && (
+      <div className="mt-6">
+      <h3 className="text-lg font-bold">Select your device</h3>
       <p className="mt-1 text-sm text-mi-gray">
         Choose your model, region and the service you need, then send it to me.
       </p>
@@ -223,6 +305,8 @@ export default function DeviceSelector() {
           Email
         </button>
       </div>
+      </div>
+      )}
     </div>
   );
 }
