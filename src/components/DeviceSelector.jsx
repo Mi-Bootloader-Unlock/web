@@ -87,7 +87,7 @@ export default function DeviceSelector() {
   const ready = finalModel !== "" && region !== "" && chosen.length > 0;
   const isChina = region === "China" || MODELS["China models"].includes(finalModel);
   const prices = {
-    "Bootloader Unlock": isChina ? "$33" : "$22",
+    "Bootloader Unlock": isChina ? "$33" : region === "India" ? "$12" : "$22",
     "Custom ROM": "$16",
     "Root": "$12",
   };
