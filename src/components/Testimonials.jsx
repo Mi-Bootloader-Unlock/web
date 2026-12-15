@@ -5,7 +5,7 @@ const reviews = [
     photos: ["/reviews/f6-chat.jpg", "/reviews/f6-phone.jpg"],
   },
   {
-    title: "Poco X7 Pro — Unlocked in 3 days using the official Xiaomi 3-day method",
+    title: "Poco X7 Pro — Unlock done",
     photos: ["/reviews/x7pro-chat.jpg"],
   },
   {
@@ -19,7 +19,7 @@ const reviews = [
     ],
   },
   {
-    title: "Redmi 10C — Unlocked in 3 days using the official Xiaomi 3-day method",
+    title: "Redmi 10C — Unlock done",
     photos: [
       "/reviews/redmi10c-1.jpg",
       "/reviews/redmi10c-2.jpg",
@@ -29,7 +29,7 @@ const reviews = [
     ],
   },
   {
-    title: "Poco M8 5G — Unlocked in 3 days using the official Xiaomi method",
+    title: "Poco M8 5G — Unlock done",
     photos: ["/reviews/m8-chat.jpg"],
   },
 ];

@@ -23,7 +23,7 @@ export default function Footer() {
               </span>
             </a>
             <p className="mt-4 text-sm text-mi-gray max-w-md leading-relaxed">
-              Instant bootloader unlock and the official 3-day Xiaomi method, including supported Chinese variants. Back up your data first.
+              Instant bootloader unlock, including supported Chinese variants. Back up your data first.
             </p>
             <div className="mt-5 flex gap-3">
               {socials.map(({ Icon, href, label }) => (

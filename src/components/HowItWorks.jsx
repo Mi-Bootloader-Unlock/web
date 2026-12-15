@@ -8,18 +8,18 @@ const steps = [
   },
   {
     n: "02",
-    title: "Get your Mi account",
-    desc: "I give you a Mi account. With the official method the first unlock takes 3 days. Xiaomi sets this wait and nobody can skip it.",
+    title: "Pay and agree a time",
+    desc: "After you pay, we agree on an unlock time. I unlock your device at that time. Instant unlock usually takes 15 to 25 minutes.",
   },
   {
     n: "03",
-    title: "Run the unlock tool",
-    desc: "Sign in to Mi Unlock on your PC with that account, connect your phone in fastboot mode and click Unlock.",
+    title: "Get unlocked",
+    desc: "I unlock your bootloader instantly at the agreed time. Keep your phone charged and your data backed up.",
   },
   {
     n: "04",
-    title: "Sign out",
-    desc: "Log out of the Mi account on your phone. After that you can install a ROM, root or recovery.",
+    title: "Install ROM or root",
+    desc: "After the unlock you can install a custom ROM, root or recovery.",
   },
 ];
 

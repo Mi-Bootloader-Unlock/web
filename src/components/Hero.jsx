@@ -29,7 +29,7 @@ export default function Hero() {
           </m.a>
 
           <p className="mt-2 text-left text-base sm:text-lg text-mi-gray max-w-xl mx-auto leading-relaxed">
-            I unlock the bootloader on Xiaomi, Redmi and Poco phones, including supported China models. You can choose instant unlock or the official 3-day Xiaomi method. I also do root and custom ROM. Choose your phone below and send me your request.
+            I unlock the bootloader on Xiaomi, Redmi and Poco phones, including supported China models. I do instant bootloader unlock for Global and India ROM, usually in 15 to 25 minutes. I also do root and custom ROM. Choose your phone below and send me your request.
           </p>
         </m.div>
 

@@ -4,9 +4,8 @@ export default function About() {
       <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 text-mi-gray">
         <h2 className="text-2xl font-bold text-white">Xiaomi, Redmi and Poco bootloader unlock</h2>
         <p className="mt-4">
-          MiUnlock helps you unlock the bootloader on Xiaomi, Redmi and Poco phones. You can choose
-          instant unlock or the official method with Xiaomi's <a className="text-[#7fb0d8] underline underline-offset-4" href="https://en.miui.com/unlock/download_en.html" target="_blank" rel="noopener noreferrer">Mi Unlock Tool</a>. The official method
-          has a 3-day wait on the first unlock.
+          MiUnlock helps you unlock the bootloader on Xiaomi, Redmi and Poco phones. I do instant
+          unlock for Global and India ROM, usually in 15 to 25 minutes.
         </p>
 
         <h3 className="mt-8 text-lg font-bold text-white">MIUI and HyperOS phones</h3>

@@ -42,11 +42,9 @@ export default function Comparison() {
           hidden={active !== "before"}
         >
           <p className="text-base sm:text-lg text-mi-gray leading-relaxed">
-            Instant unlock is fast, but it costs more, and every time you relock your phone you have
-            to pay again to unlock it. The official 3-day method is different: you pay once for the
-            Mi account, and you can use that same account unlimited times to relock and unlock your
-            phone. You also get full access to the account: change its password and email, and it is
-            yours to keep.
+            Instant unlock usually takes 15 to 25 minutes. Each unlock is paid separately, so if you
+            relock your phone and want it unlocked again, the unlock is paid again. Unlocking erases
+            your data, so back up your phone first.
           </p>
         </div>
 
@@ -58,8 +56,7 @@ export default function Comparison() {
         >
           <h3 className="text-xl font-bold mb-3">Unlock time</h3>
           <p className="text-base sm:text-lg text-mi-gray leading-relaxed">
-            Instant unlock usually takes 15 to 25 minutes. The official method takes 3 days for the
-            first unlock.
+            Instant unlock usually takes 15 to 25 minutes.
           </p>
           <p className="mt-3 text-base sm:text-lg text-mi-gray leading-relaxed">
             After you pay, we agree on an unlock time. I unlock your device at that time.
@@ -69,8 +66,7 @@ export default function Comparison() {
           <ul className="list-disc pl-5 space-y-2 text-base sm:text-lg text-mi-gray leading-relaxed">
             <li>I do not unlock your device at the agreed time.</li>
             <li>I cannot unlock your device.</li>
-            <li>The account I give you does not work on a supported device, and I cannot replace it.</li>
-          </ul>
+                      </ul>
           <p className="mt-3 text-base sm:text-lg text-mi-gray leading-relaxed">
             In these cases I send your refund within 48 hours.
           </p>
