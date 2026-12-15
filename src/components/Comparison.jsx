@@ -58,25 +58,31 @@ export default function Comparison() {
         >
           <h3 className="text-xl font-bold mb-3">Unlock time</h3>
           <p className="text-base sm:text-lg text-mi-gray leading-relaxed">
-            Instant unlock usually takes 15 to 25 minutes. With the official method, the first
-            unlock takes 3 days.
+            Instant unlock usually takes 15 to 25 minutes. The official method takes 3 days for the
+            first unlock.
           </p>
           <p className="mt-3 text-base sm:text-lg text-mi-gray leading-relaxed">
-            After you pay, you and I agree on an unlock time together. I unlock your device at that
-            agreed time.
+            After you pay, we agree on an unlock time. I unlock your device at that time.
           </p>
 
-          <h3 className="text-xl font-bold mt-6 mb-3">Refunds</h3>
+          <h3 className="text-xl font-bold mt-6 mb-3">When I refund you</h3>
           <ul className="list-disc pl-5 space-y-2 text-base sm:text-lg text-mi-gray leading-relaxed">
-            <li>If I do not unlock your device at the agreed time, you get a refund within 48 hours.</li>
-            <li>If the account I provide does not work on a supported device, I give you another account or a refund within 48 hours.</li>
-            <li>If I cannot unlock your device for any reason on my side, refunding you is fully my responsibility.</li>
-            <li>If there is no problem on my side after you pay, I cannot return your money.</li>
-            <li>If you unlock your device yourself, in any way, after you pay, I do not give a refund.</li>
-            <li>No refund after a successful unlock.</li>
+            <li>I do not unlock your device at the agreed time.</li>
+            <li>I cannot unlock your device.</li>
+            <li>The account I give you does not work on a supported device, and I cannot replace it.</li>
+          </ul>
+          <p className="mt-3 text-base sm:text-lg text-mi-gray leading-relaxed">
+            In these cases I send your refund within 48 hours.
+          </p>
+
+          <h3 className="text-xl font-bold mt-6 mb-3">When I do not refund</h3>
+          <ul className="list-disc pl-5 space-y-2 text-base sm:text-lg text-mi-gray leading-relaxed">
+            <li>The problem is not on my side.</li>
+            <li>You unlock the device yourself, by any method, after you pay.</li>
+            <li>The unlock was successful.</li>
           </ul>
           <p className="mt-4 text-base sm:text-lg text-mi-gray leading-relaxed">
-            Please understand this before you pay.
+            Read this before you pay. Ask me if anything is not clear.
           </p>
         </div>
       </div>
