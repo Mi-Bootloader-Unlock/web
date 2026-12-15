@@ -4,7 +4,7 @@
 
 ## Services
 - Bootloader unlock: instant unlock (around 15 minutes) or the official 3-day Xiaomi method. Price $22, China models $50. https://mibootloaderunlock.com/services/bootloader-unlock/
-- Custom ROM: $20. https://mibootloaderunlock.com/services/custom-rom/
+- Custom ROM: $16. https://mibootloaderunlock.com/services/custom-rom/
 - Root: $12. https://mibootloaderunlock.com/services/root/
 
 ## Good to know
