@@ -57,11 +57,11 @@ export default function Navbar() {
 
   return (
     <m.header
-      className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${scrolled ? "py-2" : "py-4"}`}
+      className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${scrolled ? "py-1" : "py-2"}`}
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div
-          className={`flex items-center justify-between rounded-2xl px-4 sm:px-6 py-3 transition-all duration-300 ${
+          className={`flex items-center justify-between rounded-2xl px-4 sm:px-6 py-2 transition-all duration-300 ${
             scrolled || open ? "glass-strong" : "bg-transparent"
           }`}
         >
@@ -121,12 +121,12 @@ export default function Navbar() {
           </div>
         </div>
 
-        <div className="md:hidden mt-2 flex items-center justify-center gap-2">
+        <div className="md:hidden mt-2 grid grid-cols-3 overflow-hidden rounded-xl border border-white/10 bg-mi-dark-2">
           {pageTabs.map((l) => (
             <a
               key={l.href}
               href={l.href}
-              className="px-3 py-1.5 rounded-full border border-white/15 text-sm font-medium text-mi-gray hover:text-white hover:bg-white/5 transition"
+              className="border-r border-white/10 py-2.5 text-center text-sm font-semibold text-mi-gray transition last:border-r-0 hover:bg-white/5 hover:text-mi-orange"
             >
               {l.label}
             </a>
