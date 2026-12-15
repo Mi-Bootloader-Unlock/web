@@ -121,12 +121,12 @@ export default function Navbar() {
           </div>
         </div>
 
-        <div className="md:hidden mt-2 grid grid-cols-3 overflow-hidden rounded-xl border border-white/10 bg-mi-dark-2">
+        <div className="md:hidden mt-1 flex items-center justify-between border-b border-white/10 px-1 pb-2">
           {pageTabs.map((l) => (
             <a
               key={l.href}
               href={l.href}
-              className="border-r border-white/10 py-2.5 text-center text-sm font-semibold text-mi-gray transition last:border-r-0 hover:bg-white/5 hover:text-mi-orange"
+              className="rounded-full px-4 py-2 text-base font-medium text-mi-gray transition hover:bg-mi-dark-3 hover:text-white active:bg-mi-dark-3 active:text-white"
             >
               {l.label}
             </a>
