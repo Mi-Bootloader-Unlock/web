@@ -5,6 +5,12 @@ import { FaSun, FaMoon } from "react-icons/fa";
 import Logo from "./Logo";
 import { WHATSAPP_URL } from "../data/contact";
 
+const pageTabs = [
+  { label: "Services", href: "/services/bootloader-unlock/" },
+  { label: "Refund Policy", href: "/refund-policy/" },
+  { label: "About", href: "/about/" },
+];
+
 const links = [
   { label: "How it works", href: "#how" },
   { label: "Features", href: "#features" },
@@ -69,6 +75,15 @@ export default function Navbar() {
           </div>
 
           <nav className="hidden md:flex items-center gap-1">
+            {pageTabs.map((l) => (
+              <a
+                key={l.href}
+                href={l.href}
+                className="px-4 py-2 text-sm font-medium text-mi-gray hover:text-white transition rounded-lg hover:bg-white/5"
+              >
+                {l.label}
+              </a>
+            ))}
             {links.map((l) => (
               <a
                 key={l.href}
@@ -104,6 +119,18 @@ export default function Navbar() {
               {open ? <HiX size={24} /> : <HiMenu size={24} />}
             </button>
           </div>
+        </div>
+
+        <div className="md:hidden mt-2 flex items-center justify-center gap-2">
+          {pageTabs.map((l) => (
+            <a
+              key={l.href}
+              href={l.href}
+              className="px-3 py-1.5 rounded-full border border-white/15 text-sm font-medium text-mi-gray hover:text-white hover:bg-white/5 transition"
+            >
+              {l.label}
+            </a>
+          ))}
         </div>
 
         <AnimatePresence>
