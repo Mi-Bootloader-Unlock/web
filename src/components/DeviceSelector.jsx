@@ -190,7 +190,7 @@ export default function DeviceSelector() {
             <button
               type="button"
               onClick={sendAccountEmail}
-              className={buttonBase + " bg-mi-orange"}
+              className={buttonBase + " btn-grad !text-[#04140b]"}
             >
               <FaEnvelope />
               Buy by Email
@@ -299,7 +299,7 @@ export default function DeviceSelector() {
           type="button"
           onClick={sendEmail}
           disabled={!ready}
-          className={buttonBase + " bg-mi-orange " + (ready ? enabled : disabled)}
+          className={buttonBase + " btn-grad !text-[#04140b] " + (ready ? enabled : disabled)}
         >
           <FaEnvelope />
           Email
