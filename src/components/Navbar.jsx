@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { FaSun, FaMoon, FaCheck } from "react-icons/fa";
 import Logo from "./Logo";
 import { WHATSAPP_URL } from "../data/contact";
+import { LANGS, getLang, setLang } from "../i18n";
 
 const tabs = [
   { label: "Services", href: "/services/bootloader-unlock/" },
@@ -28,6 +29,13 @@ export default function Navbar() {
       document.documentElement.classList.contains("light")
   );
   const [menu, setMenu] = useState(false);
+  const [lang, setLangState] = useState("en");
+  useEffect(() => {
+    const sync = () => setLangState(getLang());
+    window.addEventListener("langchange", sync);
+    try { const l = localStorage.getItem("lang"); if (l) setLangState(l); } catch { /* storage blocked */ }
+    return () => window.removeEventListener("langchange", sync);
+  }, []);
   const box = useRef(null);
 
   useEffect(() => {
@@ -79,14 +87,23 @@ export default function Navbar() {
                 className="lang-pill flex items-center gap-1.5 rounded-full px-3 min-[380px]:px-3.5 sm:px-4 py-2 sm:py-2.5 text-sm sm:text-base font-semibold"
               >
                 <Globe />
-                <span>EN</span>
+                <span>{lang.toUpperCase()}</span>
               </button>
               {menu && (
                 <div role="menu" className="lang-menu absolute right-0 mt-2 w-52 rounded-2xl p-2 text-base">
                   <div className="px-3 pt-1 pb-2 text-sm text-mi-gray">Language</div>
-                  <div role="menuitem" className="flex items-center justify-between rounded-xl px-3 py-2.5 bg-white/5 font-semibold">
-                    English <FaCheck className="text-mi-orange" aria-hidden="true" />
-                  </div>
+                  {LANGS.map((l) => (
+                    <button
+                      key={l.code}
+                      type="button"
+                      role="menuitem"
+                      onClick={() => { setLang(l.code); setMenu(false); }}
+                      className={"flex w-full items-center justify-between rounded-xl px-3 py-2 text-left hover:bg-white/5 " + (lang === l.code ? "bg-white/5 font-semibold" : "")}
+                    >
+                      {l.name}
+                      {lang === l.code && <FaCheck className="text-mi-orange" aria-hidden="true" />}
+                    </button>
+                  ))}
                   <div className="px-3 pt-3 pb-2 text-sm text-mi-gray">Theme</div>
                   <button
                     type="button"
