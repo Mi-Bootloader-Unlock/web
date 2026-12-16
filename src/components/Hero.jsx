@@ -3,7 +3,7 @@ import DeviceSelector from "./DeviceSelector";
 const TELEGRAM_URL = "https://t.me/XiaomiBootloaderUnlockService";
 
 const trust = [
-  "400+ devices unlocked",
+  "450+ devices unlocked",
   "48-hour refund",
   "Instant unlock, 15 to 25 minutes",
 ];
@@ -44,7 +44,7 @@ export default function Hero() {
         </a>
 
         <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-1 text-mi-gray">
-          <span><b className="text-white">450+</b> devices unlocked</span>
+          <span><b className="text-white">700+</b> Telegram members</span>
           <span aria-hidden="true">•</span>
           <span><b className="text-white">15 min</b> average unlock time</span>
         </div>
