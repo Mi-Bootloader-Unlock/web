@@ -3,7 +3,7 @@ import DeviceSelector from "./DeviceSelector";
 const TELEGRAM_URL = "https://t.me/XiaomiBootloaderUnlockService";
 
 const trust = [
-  "700+ Telegram members",
+  "400+ devices unlocked",
   "48-hour refund",
   "Instant unlock, 15 to 25 minutes",
 ];
