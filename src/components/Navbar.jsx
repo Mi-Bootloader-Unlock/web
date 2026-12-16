@@ -113,9 +113,9 @@ export default function Navbar() {
         </div>
 
         <div className="lg:hidden -mx-4 sm:mx-0 overflow-x-auto scrollbar-hide">
-          <div className="flex items-center gap-2 px-4 sm:px-0 pb-3 w-max">
+          <div className="flex items-center gap-1.5 px-4 sm:px-0 pb-2 w-max">
             {tabs.map((l) => (
-              <a key={l.href} href={l.href} className="tab-chip whitespace-nowrap rounded-full px-4 py-2 text-base font-medium">
+              <a key={l.href} href={l.href} className="tab-chip whitespace-nowrap rounded-full px-3 py-1 text-sm font-medium">
                 {l.label}
               </a>
             ))}

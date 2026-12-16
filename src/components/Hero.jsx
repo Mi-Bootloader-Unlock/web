@@ -10,10 +10,10 @@ const trust = [
 
 export default function Hero() {
   return (
-    <section className="relative pt-40 sm:pt-40 lg:pt-44 pb-12 sm:pb-20 overflow-hidden">
+    <section className="relative pt-36 sm:pt-36 lg:pt-40 pb-12 sm:pb-20 overflow-hidden">
       <div className="relative mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-        <div className="inline-flex items-center gap-3 rounded-full border border-emerald-400/30 bg-emerald-400/5 px-5 py-2.5 font-mono text-sm tracking-widest text-mi-orange uppercase">
-          <span className="h-3 w-3 rounded-full bg-mi-orange" aria-hidden="true" />
+        <div className="inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-400/5 px-3 py-1 font-mono text-xs tracking-wider text-mi-orange uppercase">
+          <span className="h-2 w-2 rounded-full bg-mi-orange" aria-hidden="true" />
           Xiaomi · Redmi · Poco
         </div>
 
