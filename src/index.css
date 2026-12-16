@@ -187,8 +187,8 @@ h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.02em; }
 .eyebrow::before { content: ""; width: 3rem; height: 2px; background: #5ee38a; }
 .chip { border: 1px solid #1f2b35; background: #0e151c; }
 .check-dot { display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; border-radius: 999px; background: #5ee38a; color: #04140b; }
-.chip .check-dot { width: 0.8rem; height: 0.8rem; }
-.chip .check-dot svg { width: 0.4rem; height: 0.4rem; }
+.chip .check-dot { width: 0.65rem; height: 0.65rem; }
+.chip .check-dot svg { width: 0.32rem; height: 0.32rem; }
 .card-new { background: linear-gradient(180deg, #0f161d 0%, #0c1218 100%); border: 1px solid #1d2933; border-radius: 1.9rem; }
 .stat-cell { border-color: #1d2933; }
 .step-num { display: flex; align-items: center; justify-content: center; width: 4rem; height: 4rem; border-radius: 999px; border: 2px solid #1f5a34; background: #0c2415; color: #86f07c; font-size: 1.6rem; font-weight: 700; }
