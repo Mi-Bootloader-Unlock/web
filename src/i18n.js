@@ -265,7 +265,7 @@ function detectLang() {
   for (const raw of list) {
     let c = String(raw || "").toLowerCase().split("-")[0];
     if (c === "in") c = "id";
-    if (c === "en") return "en";
+    if (c === "en" || c === "hi") return "en"; // India sees English; Hindi stays in the menu
     if (LANGS.some((l) => l.code === c)) return c;
   }
   return "en";
