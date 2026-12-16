@@ -175,7 +175,7 @@ body {
   background-repeat: no-repeat, repeat, repeat;
 }
 h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.02em; }
-.hero-title { font-size: clamp(2.4rem, 11vw, 4rem); line-height: 1.05; font-weight: 700; text-wrap: balance; }
+.hero-title { font-size: clamp(1.6rem, 7.2vw, 3.25rem); line-height: 1.05; font-weight: 700; text-wrap: balance; }
 .section-title { font-size: clamp(2rem, 9vw, 3rem); line-height: 1.1; font-weight: 700; }
 .grad-text { background: linear-gradient(90deg, #86f07c 0%, #2fd6a3 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .text-gradient-orange { color: #5ee38a; }
