@@ -29,7 +29,7 @@ export default function Hero() {
           {trust.map((t) => (
             <li key={t} className="chip flex items-center gap-1.5 rounded-full px-2.5 py-1.5">
               <span className="check-dot" aria-hidden="true"><FaCheck size={10} /></span>
-              <span className="font-semibold">{t}</span>
+              <span className="font-medium">{t}</span>
             </li>
           ))}
         </ul>

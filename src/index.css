@@ -188,7 +188,7 @@ h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.03em; }
 .chip { border: 1px solid #1f2b35; background: #0e151c; }
 .check-dot { display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; border-radius: 999px; background: #5ee38a; color: #04140b; }
 .chip .check-dot { width: 1.1rem; height: 1.1rem; background: #8fe57d; }
-main li.chip { font-size: 0.8rem; line-height: 1.25; }
+main li.chip { font-size: 1rem; line-height: 1.25; }
 .chip .check-dot svg { width: 0.6rem; height: 0.6rem; }
 .card-new { background: linear-gradient(180deg, #0f161d 0%, #0c1218 100%); border: 1px solid #1d2933; border-radius: 1.9rem; }
 .stat-cell { border-color: #1d2933; }
