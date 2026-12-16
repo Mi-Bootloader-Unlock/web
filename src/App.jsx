@@ -23,7 +23,7 @@ const Skeleton = ({ h = "h-96" }) => (
 export default function App() {
   return (
     <LazyMotion features={domAnimation} strict>
-      <div className="min-h-screen w-full overflow-x-clip bg-mi-dark text-white antialiased selection:bg-mi-orange">
+      <div className="min-h-screen w-full overflow-x-clip bg-mi-dark pb-28 text-white antialiased selection:bg-mi-orange">
         <Navbar />
         <main>
           <Hero />

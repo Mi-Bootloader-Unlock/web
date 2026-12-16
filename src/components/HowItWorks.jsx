@@ -1,4 +1,3 @@
-import { m } from "../lib/motion";
 
 const steps = [
   {
@@ -25,26 +24,24 @@ const steps = [
 
 export default function HowItWorks() {
   return (
-    <section id="how" className="relative py-20 sm:py-28 overflow-hidden">
+    <section id="how" className="relative py-16 sm:py-24 overflow-hidden">
+      <div className="relative mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+        <div className="eyebrow">How it works</div>
+        <h2 className="section-title mt-6">
+          Start unlocking <span className="grad-text">in four steps</span>
+        </h2>
+        <p className="mt-4 text-mi-gray">Please follow these steps in order.</p>
 
-      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <m.div
-          className=" max-w-2xl mx-auto"
-        >
-          <h2 className="text-2xl font-bold">
-            How it works
-          </h2>
-          <p className="mt-4 text-mi-gray text-base sm:text-lg">
-            Please follow these steps in order.
-          </p>
-        </m.div>
-
-        <ol className="mt-10 max-w-2xl mx-auto border-t border-white/10">
-          {steps.map((s) => (
-            <li key={s.n} className="flex gap-4 border-b border-white/10 py-5">
-              <div>
-                <h3 className="text-lg font-bold text-white">{s.title}</h3>
-                <p className="mt-1 text-sm text-mi-gray leading-relaxed">{s.desc}</p>
+        <ol className="mt-12">
+          {steps.map((s, i) => (
+            <li key={s.n} className="flex gap-5">
+              <div className="flex flex-col items-center">
+                <div className="step-num">{i + 1}</div>
+                {i < steps.length - 1 && <div className="step-line" />}
+              </div>
+              <div className="pb-10">
+                <h3 className="text-xl font-bold text-white">{s.title}</h3>
+                <p className="mt-2 text-mi-gray leading-relaxed">{s.desc}</p>
               </div>
             </li>
           ))}

@@ -1,20 +1,20 @@
 @import "tailwindcss";
 
 @theme {
-  --color-mi-orange: #d2692f;
-  --color-mi-orange-light: #d2692f;
+  --color-mi-orange: #5ee38a;
+  --color-mi-orange-light: #5ee38a;
   --color-white: #e8eaed;
   --color-sky-400: #5f98c2;
   --color-sky-500: #3f7fae;
-  --color-mi-dark: #202124;
-  --color-mi-dark-2: #303134;
-  --color-mi-dark-3: #3c4043;
-  --color-mi-gray: #9aa0a6;
+  --color-mi-dark: #070b0f;
+  --color-mi-dark-2: #0e141b;
+  --color-mi-dark-3: #1b2630;
+  --color-mi-gray: #a3adb8;
   --color-mi-purple: #7c3aed;
   --color-mi-cyan: #06b6d4;
 
-  --font-display: "Inter Variable", "Segoe UI", system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-display: "Space Grotesk Variable", "Inter Variable", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
 
   --animate-blob: blob 7s infinite;
   --animate-float: float 6s ease-in-out infinite;
@@ -57,7 +57,7 @@
   }
   body {
     margin: 0;
-    background: #202124;
+    background: #070b0f;
     color: #e8eaed;
     font-family: var(--font-display);
     -webkit-font-smoothing: antialiased;
@@ -162,3 +162,56 @@ main p, main li, main p.text-sm, footer p, footer li, footer a, footer div.text-
 main p, main li, main p.text-sm, footer p, footer li, footer a, footer div.text-xs, footer div.text-sm { font-weight: 400; }
 
 main p, main li, main p.text-sm, footer p, footer li, footer a, footer div.text-xs, footer div.text-sm { font-size: 1.125rem; }
+
+
+/* ===== Dark neon look (green gradient, pills, rounded cards) ===== */
+body {
+  background-color: #070b0f;
+  background-image:
+    radial-gradient(70% 380px at 50% 0%, rgba(70, 230, 140, 0.14), transparent 70%),
+    linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+  background-size: auto, 46px 46px, 46px 46px;
+  background-repeat: no-repeat, repeat, repeat;
+}
+h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.02em; }
+.hero-title { font-size: clamp(2.4rem, 11vw, 4rem); line-height: 1.05; font-weight: 700; text-wrap: balance; }
+.section-title { font-size: clamp(2rem, 9vw, 3rem); line-height: 1.1; font-weight: 700; }
+.grad-text { background: linear-gradient(90deg, #86f07c 0%, #2fd6a3 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.text-gradient-orange { color: #5ee38a; }
+.btn-grad { display: inline-flex; align-items: center; justify-content: center; background: linear-gradient(90deg, #86f07c 0%, #2fd6a3 100%); color: #04140b; font-weight: 700; border-radius: 999px; box-shadow: 0 10px 34px rgba(60, 220, 140, 0.28); }
+.btn-grad:hover { filter: brightness(1.06); }
+.outline-btn { border: 1px solid #263340; background: rgba(255,255,255,0.02); color: #eef3f6; }
+.outline-btn:hover { background: rgba(255,255,255,0.06); }
+.eyebrow { display: flex; align-items: center; gap: 1rem; font-family: var(--font-mono); font-size: 1.1rem; letter-spacing: 0.22em; text-transform: uppercase; color: #7ef08a; }
+.eyebrow::before { content: ""; width: 3rem; height: 2px; background: #5ee38a; }
+.chip { border: 1px solid #1f2b35; background: #0e151c; }
+.check-dot { display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; border-radius: 999px; background: #5ee38a; color: #04140b; }
+.chip .check-dot { width: 1.75rem; height: 1.75rem; }
+.card-new { background: linear-gradient(180deg, #0f161d 0%, #0c1218 100%); border: 1px solid #1d2933; border-radius: 1.9rem; }
+.stat-cell { border-color: #1d2933; }
+.step-num { display: flex; align-items: center; justify-content: center; width: 4rem; height: 4rem; border-radius: 999px; border: 2px solid #1f5a34; background: #0c2415; color: #86f07c; font-size: 1.6rem; font-weight: 700; }
+.step-line { width: 2px; flex: 1; min-height: 2rem; background: linear-gradient(#1f5a34, transparent); margin-top: 0.4rem; }
+.nav-bar { background: rgba(7, 11, 15, 0.92); backdrop-filter: blur(10px); border-bottom: 1px solid #14202a; }
+.lang-pill { border: 1px solid #1f2b35; background: #0e151c; color: #eef3f6; }
+.lang-menu { background: #0e151c; border: 1px solid #1f2b35; box-shadow: 0 18px 40px rgba(0,0,0,0.5); z-index: 60; }
+.tab-chip { border: 1px solid #1f2b35; background: #0e151c; color: #a3adb8; }
+.tab-chip:hover { color: #fff; background: #16212b; }
+.sticky-bar { background: rgba(7, 11, 15, 0.96); border-top: 1px solid #1c3a2a; backdrop-filter: blur(10px); }
+.glass, .glass-strong { background: #0e151c; border: 1px solid #1d2933; border-radius: 1.4rem; }
+.text-gradient-shine { background: none; color: #5ee38a; animation: none; }
+.grid-bg { background-image: none; }
+/* white text on the green accent would be unreadable: use dark text on it */
+.bg-mi-orange, [class*="bg-gradient-to"] { color: #04140b !important; }
+
+/* Day theme keeps working */
+html.light body { background-color: #f4f8f6; background-image: radial-gradient(70% 380px at 50% 0%, rgba(40, 180, 110, 0.12), transparent 70%); }
+html.light { --color-mi-orange: #0e8f4f; --color-mi-orange-light: #0e8f4f; }
+html.light .nav-bar { background: rgba(255,255,255,0.94); border-bottom-color: #dfe8e3; }
+html.light .card-new, html.light .glass, html.light .glass-strong { background: #ffffff; border-color: #dfe8e3; }
+html.light .chip, html.light .lang-pill, html.light .lang-menu, html.light .tab-chip { background: #ffffff; border-color: #dfe8e3; color: #05070a; }
+html.light .outline-btn { border-color: #cfd9d3; color: #05070a; background: #fff; }
+html.light .sticky-bar { background: rgba(255,255,255,0.97); border-top-color: #cfe5d8; }
+html.light .stat-cell { border-color: #dfe8e3; }
+html.light .step-num { background: #e3f6ea; border-color: #8fd5ab; color: #0e6f3c; }
+html.light .grad-text { background: linear-gradient(90deg, #14a35c, #0e8f7a); -webkit-background-clip: text; background-clip: text; color: transparent; }

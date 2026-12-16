@@ -49,7 +49,7 @@ function Dots({ count, pos, onDot }) {
         const style = {
           width: size,
           height: size,
-          backgroundColor: `rgb(${mix(110, 255)}, ${mix(110, 105)}, ${mix(118, 0)})`,
+          backgroundColor: `rgb(${mix(110, 94)}, ${mix(110, 227)}, ${mix(118, 138)})`,
         };
         return onDot ? (
           <button key={i} type="button" onClick={() => onDot(i)} aria-label={`Photo ${i + 1}`} className="rounded-full p-0" style={style} />

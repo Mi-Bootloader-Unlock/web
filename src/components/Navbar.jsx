@@ -1,21 +1,25 @@
-import { useEffect, useState } from "react";
-import { m, AnimatePresence } from "../lib/motion";
-import { HiMenu, HiX } from "react-icons/hi";
-import { FaSun, FaMoon } from "react-icons/fa";
+import { useEffect, useRef, useState } from "react";
+import { FaSun, FaMoon, FaCheck } from "react-icons/fa";
 import Logo from "./Logo";
 import { WHATSAPP_URL } from "../data/contact";
 
-const pageTabs = [
+const tabs = [
   { label: "Services", href: "/services/bootloader-unlock/" },
   { label: "Refund Policy", href: "/refund-policy/" },
   { label: "About", href: "/about/" },
-];
-
-const links = [
   { label: "How it works", href: "#how" },
   { label: "Features", href: "#features" },
   { label: "FAQ", href: "#faq" },
 ];
+
+function Globe() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="9" />
+      <path d="M3 12h18M12 3c2.6 2.6 3.9 5.6 3.9 9S14.6 18.4 12 21M12 3c-2.6 2.6-3.9 5.6-3.9 9S9.4 18.4 12 21" />
+    </svg>
+  );
+}
 
 export default function Navbar() {
   const [light, setLight] = useState(
@@ -23,15 +27,17 @@ export default function Navbar() {
       typeof document !== "undefined" &&
       document.documentElement.classList.contains("light")
   );
-
-  const [scrolled, setScrolled] = useState(false);
-  const [open, setOpen] = useState(false);
+  const [menu, setMenu] = useState(false);
+  const box = useRef(null);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener("scroll", onScroll);
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+    if (!menu) return;
+    const close = (e) => {
+      if (box.current && !box.current.contains(e.target)) setMenu(false);
+    };
+    document.addEventListener("pointerdown", close);
+    return () => document.removeEventListener("pointerdown", close);
+  }, [menu]);
 
   const toggleTheme = () => {
     const next = !light;
@@ -44,126 +50,78 @@ export default function Navbar() {
     setLight(next);
   };
 
-  const themeButton = (
-    <button
-      type="button"
-      onClick={toggleTheme}
-      className="p-2 rounded-lg text-white hover:bg-white/10"
-      aria-label={light ? "Switch to night mode" : "Switch to day mode"}
-    >
-      {light ? <FaMoon size={20} /> : <FaSun size={20} />}
-    </button>
-  );
-
   return (
-    <m.header
-      className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${scrolled ? "py-1" : "py-2"}`}
-    >
+    <header className="fixed top-0 inset-x-0 z-50 nav-bar">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div
-          className={`flex items-center justify-between rounded-2xl px-4 sm:px-6 py-2 transition-all duration-300 ${
-            scrolled || open ? "glass-strong" : "bg-transparent"
-          }`}
-        >
-          <div className="flex items-center gap-2">
-          <a href="#" className="flex items-center gap-2 group">
-            <Logo />
-            <span className="text-xl font-bold tracking-tight">
+        <div className="flex items-center justify-between gap-3 py-3">
+          <a href="#" className="flex items-center gap-2.5 min-w-0">
+            <Logo className="w-11 h-11 max-[380px]:w-10 max-[380px]:h-10 sm:w-12 sm:h-12" />
+            <span className="text-2xl max-[380px]:text-xl sm:text-3xl font-bold tracking-tight">
               Mi<span className="text-mi-orange">Unlock</span>
             </span>
           </a>
-          </div>
 
-          <nav className="hidden md:flex items-center gap-1">
-            {pageTabs.map((l) => (
-              <a
-                key={l.href}
-                href={l.href}
-                className="px-4 py-2 text-sm font-medium text-mi-gray hover:text-white transition rounded-lg hover:bg-white/5"
-              >
-                {l.label}
-              </a>
-            ))}
-            {links.map((l) => (
-              <a
-                key={l.href}
-                href={l.href}
-                className="px-4 py-2 text-sm font-medium text-mi-gray hover:text-white transition rounded-lg hover:bg-white/5"
-              >
+          <nav className="hidden lg:flex items-center gap-1">
+            {tabs.map((l) => (
+              <a key={l.href} href={l.href} className="px-4 py-2 text-base font-medium text-mi-gray hover:text-white transition rounded-full hover:bg-white/5">
                 {l.label}
               </a>
             ))}
           </nav>
 
-          <div className="hidden md:flex items-center gap-3">
-            {themeButton}
+          <div className="flex items-center gap-2 sm:gap-3">
+            <div className="relative" ref={box}>
+              <button
+                type="button"
+                onClick={() => setMenu((v) => !v)}
+                aria-haspopup="menu"
+                aria-expanded={menu}
+                className="lang-pill flex items-center gap-1.5 rounded-full px-2.5 sm:px-4 py-1.5 sm:py-2.5 text-sm sm:text-base font-semibold"
+              >
+                <Globe />
+                <span>EN</span>
+              </button>
+              {menu && (
+                <div role="menu" className="lang-menu absolute right-0 mt-2 w-52 rounded-2xl p-2 text-base">
+                  <div className="px-3 pt-1 pb-2 text-sm text-mi-gray">Language</div>
+                  <div role="menuitem" className="flex items-center justify-between rounded-xl px-3 py-2.5 bg-white/5 font-semibold">
+                    English <FaCheck className="text-mi-orange" aria-hidden="true" />
+                  </div>
+                  <div className="px-3 pt-3 pb-2 text-sm text-mi-gray">Theme</div>
+                  <button
+                    type="button"
+                    role="menuitem"
+                    onClick={toggleTheme}
+                    className="flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left hover:bg-white/5"
+                  >
+                    {light ? "Day mode" : "Night mode"}
+                    {light ? <FaSun aria-hidden="true" /> : <FaMoon aria-hidden="true" />}
+                  </button>
+                </div>
+              )}
+            </div>
+
             <a
               href={WHATSAPP_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="relative group px-5 py-2.5 rounded-xl bg-mi-orange text-white font-semibold text-sm"
+              className="btn-grad whitespace-nowrap px-3 sm:px-7 py-1.5 sm:py-2.5 text-sm sm:text-base"
             >
-              <span className="relative z-10">Unlock Now</span>
+              Unlock Now
             </a>
-          </div>
-
-          <div className="flex items-center gap-1 md:hidden">
-            {themeButton}
-            <button
-              type="button"
-              onClick={() => setOpen((v) => !v)}
-              className="p-2 rounded-lg text-white hover:bg-white/10"
-              aria-label="Toggle menu"
-              aria-expanded={open}
-            >
-              {open ? <HiX size={24} /> : <HiMenu size={24} />}
-            </button>
           </div>
         </div>
 
-        <div className="md:hidden mt-1 flex items-center justify-between border-b border-white/10 px-1 pb-2">
-          {pageTabs.map((l) => (
-            <a
-              key={l.href}
-              href={l.href}
-              className="rounded-full px-4 py-2 text-base font-medium text-mi-gray transition hover:bg-mi-dark-3 hover:text-white active:bg-mi-dark-3 active:text-white"
-            >
-              {l.label}
-            </a>
-          ))}
-        </div>
-
-        <AnimatePresence>
-          {open && (
-            <m.div
-              initial={{ opacity: 0, y: -10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              className="md:hidden mt-2 rounded-2xl border border-white/10 bg-mi-dark-2 p-4 space-y-1"
-            >
-              {links.map((l) => (
-                <a
-                  key={l.href}
-                  href={l.href}
-                  onClick={() => setOpen(false)}
-                  className="block px-4 py-3 rounded-lg text-mi-gray hover:text-white hover:bg-white/5 transition"
-                >
-                  {l.label}
-                </a>
-              ))}
-              <a
-                href={WHATSAPP_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => setOpen(false)}
-                className="block text-center mt-2 px-5 py-3 rounded-xl bg-mi-orange text-white font-semibold"
-              >
-                Unlock Now
+        <div className="lg:hidden -mx-4 sm:mx-0 overflow-x-auto scrollbar-hide">
+          <div className="flex items-center gap-2 px-4 sm:px-0 pb-3 w-max">
+            {tabs.map((l) => (
+              <a key={l.href} href={l.href} className="tab-chip whitespace-nowrap rounded-full px-4 py-2 text-base font-medium">
+                {l.label}
               </a>
-            </m.div>
-          )}
-        </AnimatePresence>
+            ))}
+          </div>
+        </div>
       </div>
-    </m.header>
+    </header>
   );
 }

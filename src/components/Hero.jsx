@@ -1,37 +1,53 @@
-import { m } from "../lib/motion";
+import { FaCheck } from "react-icons/fa";
 import DeviceSelector from "./DeviceSelector";
 const TELEGRAM_URL = "https://t.me/XiaomiBootloaderUnlockService";
 
+const trust = [
+  "700+ Telegram members",
+  "48-hour refund",
+  "Instant unlock, 15 to 25 minutes",
+];
+
 export default function Hero() {
   return (
-    <section className="relative pt-32 sm:pt-36 lg:pt-44 pb-16 sm:pb-24 overflow-hidden">
-
+    <section className="relative pt-40 sm:pt-40 lg:pt-44 pb-12 sm:pb-20 overflow-hidden">
       <div className="relative mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-        <m.div
-          className="text-center"
+        <div className="inline-flex items-center gap-3 rounded-full border border-emerald-400/30 bg-emerald-400/5 px-5 py-2.5 font-mono text-sm tracking-widest text-mi-orange uppercase">
+          <span className="h-3 w-3 rounded-full bg-mi-orange" aria-hidden="true" />
+          Xiaomi · Redmi · Poco
+        </div>
+
+        <h1 className="hero-title mt-8">
+          Xiaomi Bootloader Unlock, <span className="grad-text">Custom ROM &amp; Root Service</span>
+        </h1>
+
+        <p className="mt-6 text-mi-gray max-w-2xl leading-relaxed">
+          I unlock the bootloader on Xiaomi, Redmi and Poco phones, including supported China models. I do instant bootloader unlock for Global and India ROM, usually in 15 to 25 minutes. I also do root and custom ROM. Choose your phone below and send me your request.
+        </p>
+
+        <ul className="mt-7 flex flex-wrap gap-3">
+          {trust.map((t) => (
+            <li key={t} className="chip flex items-center gap-3 rounded-full px-4 py-2.5">
+              <span className="check-dot" aria-hidden="true"><FaCheck size={12} /></span>
+              <span className="font-semibold">{t}</span>
+            </li>
+          ))}
+        </ul>
+
+        <a
+          href={TELEGRAM_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="outline-btn mt-8 flex w-full items-center justify-center rounded-full px-6 py-5 text-lg font-bold"
         >
-          <h1 className="mx-auto mb-4 max-w-xl text-left text-2xl sm:text-3xl font-bold leading-snug">
-            Xiaomi Bootloader Unlock, <span className="text-gradient-orange">Custom ROM &amp; Root Service</span>
-          </h1>
+          Reviews in Telegram
+        </a>
 
-          <m.a
-            href={TELEGRAM_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group mx-auto mb-6 flex w-full max-w-xl items-center justify-between gap-3 py-2"
-          >
-            <span className="flex items-center gap-3">
-              <span className="text-left">
-                <span className="block font-bold leading-tight text-[#7fb0d8] underline underline-offset-4">Reviews in Telegram</span>
-                <span className="mt-1 block text-xs text-mi-gray">700+ members · Tap to open</span>
-              </span>
-            </span>
-          </m.a>
-
-          <p className="mt-2 text-left text-base sm:text-lg text-mi-gray max-w-xl mx-auto leading-relaxed">
-            I unlock the bootloader on Xiaomi, Redmi and Poco phones, including supported China models. I do instant bootloader unlock for Global and India ROM, usually in 15 to 25 minutes. I also do root and custom ROM. Choose your phone below and send me your request.
-          </p>
-        </m.div>
+        <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-1 text-mi-gray">
+          <span><b className="text-white">450+</b> devices unlocked</span>
+          <span aria-hidden="true">•</span>
+          <span><b className="text-white">15 min</b> average unlock time</span>
+        </div>
 
         <div className="mt-10">
           <DeviceSelector />

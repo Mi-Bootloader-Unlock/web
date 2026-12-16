@@ -147,7 +147,7 @@ export default function DeviceSelector() {
             name="order-mode"
             checked={mode === "service"}
             onChange={() => setMode("service")}
-            className="mt-1 h-4 w-4 accent-orange-500"
+            className="mt-1 h-4 w-4 accent-emerald-400"
           />
           <span>
             I need professional help
@@ -160,7 +160,7 @@ export default function DeviceSelector() {
             name="order-mode"
             checked={mode === "account"}
             onChange={() => setMode("account")}
-            className="mt-1 h-4 w-4 accent-orange-500"
+            className="mt-1 h-4 w-4 accent-emerald-400"
           />
           <span className="flex flex-1 items-start justify-between gap-6">
             <span>No, I just need the Permission Granted Xiaomi Account</span>
@@ -274,7 +274,7 @@ export default function DeviceSelector() {
               type="checkbox"
               checked={chosen.includes(name)}
               onChange={() => toggleService(name)}
-              className="h-4 w-4 accent-orange-500"
+              className="h-4 w-4 accent-emerald-400"
             />
             <span className="flex flex-1 items-center justify-between gap-3">
               {name}

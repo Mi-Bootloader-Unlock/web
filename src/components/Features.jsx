@@ -1,42 +1,33 @@
-import { m } from "../lib/motion";
-import {
-  FaBolt, FaHeadset, FaWallet,
-  FaMobileAlt, FaSyncAlt, FaShieldAlt,
-} from "react-icons/fa";
+import { FaCheck } from "react-icons/fa";
 
 const features = [
-  { icon: FaBolt, title: "Instant unlock", desc: "I unlock your bootloader instantly, usually in 15 to 25 minutes." },
-    { icon: FaShieldAlt, title: "Back up first", desc: "Unlocking erases your data and carries some risk, so back up your phone before you start." },
-  { icon: FaWallet, title: "Price", desc: "Bootloader unlock starts at $12 (India ROM $12, Global ROM $22). The price is shown above before you message me." },
-  { icon: FaMobileAlt, title: "Check your model", desc: "Not every phone can be unlocked. Ask me before you pay." },
-  { icon: FaHeadset, title: "Live Support, 6:30 AM – 8:30 PM CET", desc: "If you get stuck, message me on Telegram. I reply from 6:30 AM to 8:30 PM Central European Time." },
-  { icon: FaSyncAlt, title: "Unlock again", desc: "If your phone gets relocked, message me and I can unlock it again. Each unlock is paid separately." },
+  { title: "Instant unlock", desc: "I unlock your bootloader instantly, usually in 15 to 25 minutes." },
+  { title: "Back up first", desc: "Unlocking erases your data and carries some risk, so back up your phone before you start." },
+  { title: "Price", desc: "Bootloader unlock starts at $12 (India ROM $12, Global ROM $22). The price is shown above before you message me." },
+  { title: "Check your model", desc: "Not every phone can be unlocked. Ask me before you pay." },
+  { title: "Live Support, 6:30 AM – 8:30 PM CET", desc: "If you get stuck, message me on Telegram. I reply from 6:30 AM to 8:30 PM Central European Time." },
+  { title: "Unlock again", desc: "If your phone gets relocked, message me and I can unlock it again. Each unlock is paid separately." },
 ];
 
 export default function Features() {
   return (
-    <section id="features" className="relative py-20 sm:py-28 overflow-hidden">
+    <section id="features" className="relative py-16 sm:py-24 overflow-hidden">
       <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-        <m.div
-          className=""
-        >
-          <h2 className="text-2xl font-bold">
-            Know before you pay
-          </h2>
-          <p className="mt-4 text-mi-gray text-base sm:text-lg">
-            Please read this before you pay.
-          </p>
-        </m.div>
+        <div className="eyebrow">Know before you pay</div>
+        <h2 className="section-title mt-6">
+          Read this <span className="grad-text">before you pay</span>
+        </h2>
+        <p className="mt-4 text-mi-gray">Please read this before you pay.</p>
 
-        <div className="mt-10 space-y-8">
-          {features.map((f, i) => (
-            <m.div
-              key={f.title}
-              className=""
-            >
-              <h3 className="font-bold text-lg text-white mb-1">{f.title}</h3>
-              <p className="text-mi-gray leading-relaxed">{f.desc}</p>
-            </m.div>
+        <div className="card-new mt-10 p-6 sm:p-9 space-y-9">
+          {features.map((f) => (
+            <div key={f.title} className="flex gap-5">
+              <span className="check-dot shrink-0 mt-1" aria-hidden="true"><FaCheck size={14} /></span>
+              <div>
+                <h3 className="font-bold text-xl text-white">{f.title}</h3>
+                <p className="mt-2 text-mi-gray leading-relaxed">{f.desc}</p>
+              </div>
+            </div>
           ))}
         </div>
       </div>

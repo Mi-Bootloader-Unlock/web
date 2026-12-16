@@ -1,22 +1,22 @@
-import { m } from "../lib/motion";
-import { FaTelegramPlane } from "react-icons/fa";
 import { WHATSAPP_URL } from "../data/contact";
 
 export default function FloatingWhatsapp() {
   return (
-    <m.a
-      href={WHATSAPP_URL}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label="Chat on Telegram"
-      className="fixed bottom-5 right-5 sm:bottom-6 sm:right-6 z-40 group"
-    >
-      <span className="relative flex items-center justify-center w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-sky-500 shadow-md text-white">
-        <FaTelegramPlane className="text-2xl sm:text-3xl" />
-      </span>
-      <span className="absolute right-full top-1/2 -translate-y-1/2 mr-3 px-3 py-1.5 rounded-lg glass-strong text-xs font-semibold whitespace-nowrap opacity-0 group-hover:opacity-100 transition pointer-events-none hidden sm:block">
-        Chat with me
-      </span>
-    </m.a>
+    <div className="sticky-bar fixed bottom-0 inset-x-0 z-40">
+      <div className="mx-auto flex max-w-3xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
+        <div className="min-w-0">
+          <div className="text-xl font-bold leading-tight">MiUnlock</div>
+          <div className="text-mi-gray leading-tight">Message me on Telegram</div>
+        </div>
+        <a
+          href={WHATSAPP_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="btn-grad shrink-0 px-8 py-3.5 text-lg"
+        >
+          Unlock Now
+        </a>
+      </div>
+    </div>
   );
 }
