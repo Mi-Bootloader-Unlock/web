@@ -248,17 +248,34 @@ export function getLang() {
   return lang;
 }
 
-export function setLang(next) {
+export function setLang(next, remember = true) {
   lang = LANGS.some((l) => l.code === next) ? next : "en";
-  try { localStorage.setItem("lang", lang); } catch { /* storage blocked */ }
+  if (remember) {
+    try { localStorage.setItem("lang", lang); } catch { /* storage blocked */ }
+  }
   document.documentElement.lang = lang;
   walk(document.body);
   window.dispatchEvent(new Event("langchange"));
 }
 
+// Pick the visitor's own language from their browser settings
+// (a visitor from Russia gets Russian, from Brazil gets Portuguese, and so on).
+function detectLang() {
+  const list = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language]) || [];
+  for (const raw of list) {
+    let c = String(raw || "").toLowerCase().split("-")[0];
+    if (c === "in") c = "id";
+    if (c === "en") return "en";
+    if (LANGS.some((l) => l.code === c)) return c;
+  }
+  return "en";
+}
+
 export function initI18n() {
-  let saved = "en";
-  try { saved = localStorage.getItem("lang") || "en"; } catch { /* storage blocked */ }
+  let saved = null;
+  try { saved = localStorage.getItem("lang"); } catch { /* storage blocked */ }
+  const chosenByUser = !!saved;
+  if (!saved) saved = detectLang();
   const start = () => {
     new MutationObserver((muts) => {
       if (lang === "en") return;
@@ -271,7 +288,7 @@ export function initI18n() {
       childList: true, subtree: true, characterData: true,
       attributes: true, attributeFilter: ATTRS,
     });
-    if (saved !== "en") setLang(saved);
+    if (saved !== "en") setLang(saved, chosenByUser);
     else lang = "en";
   };
   // wait until the page has finished loading so hydration is not disturbed
