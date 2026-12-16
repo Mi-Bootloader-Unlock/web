@@ -13,7 +13,7 @@
   --color-mi-purple: #7c3aed;
   --color-mi-cyan: #06b6d4;
 
-  --font-display: "Space Grotesk Variable", "Inter Variable", system-ui, sans-serif;
+  --font-display: "Plus Jakarta Sans Variable", "Inter Variable", system-ui, sans-serif;
   --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
 
   --animate-blob: blob 7s infinite;
@@ -174,12 +174,12 @@ body {
   background-size: auto, 46px 46px, 46px 46px;
   background-repeat: no-repeat, repeat, repeat;
 }
-h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.02em; }
-.hero-title { font-size: clamp(1.8rem, 8.2vw, 3.5rem); line-height: 1.05; font-weight: 700; text-wrap: balance; }
+h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.03em; }
+.hero-title { font-size: clamp(1.8rem, 8.2vw, 3.5rem); line-height: 1.12; font-weight: 800; letter-spacing: -0.04em; text-wrap: balance; }
 .section-title { font-size: clamp(2rem, 9vw, 3rem); line-height: 1.1; font-weight: 700; }
-.grad-text { background: linear-gradient(90deg, #86f07c 0%, #2fd6a3 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.grad-text { background: linear-gradient(90deg, #7eec6f 0%, #2ed5a7 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .text-gradient-orange { color: #5ee38a; }
-.btn-grad { display: inline-flex; align-items: center; justify-content: center; background: linear-gradient(90deg, #86f07c 0%, #2fd6a3 100%); color: #04140b; font-weight: 700; border-radius: 999px; box-shadow: 0 10px 34px rgba(60, 220, 140, 0.28); }
+.btn-grad { display: inline-flex; align-items: center; justify-content: center; background: linear-gradient(90deg, #7eec6f 0%, #2ed5a7 100%); color: #04140b; font-weight: 700; border-radius: 999px; box-shadow: 0 10px 34px rgba(60, 220, 140, 0.28); }
 .btn-grad:hover { filter: brightness(1.06); }
 .outline-btn { border: 1px solid #263340; background: rgba(255,255,255,0.02); color: #eef3f6; }
 .outline-btn:hover { background: rgba(255,255,255,0.06); }
@@ -187,8 +187,8 @@ h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.02em; }
 .eyebrow::before { content: ""; width: 3rem; height: 2px; background: #5ee38a; }
 .chip { border: 1px solid #1f2b35; background: #0e151c; }
 .check-dot { display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; border-radius: 999px; background: #5ee38a; color: #04140b; }
-.chip .check-dot { width: 0.65rem; height: 0.65rem; }
-.chip .check-dot svg { width: 0.32rem; height: 0.32rem; }
+.chip .check-dot { width: 1.05rem; height: 1.05rem; }
+.chip .check-dot svg { width: 0.55rem; height: 0.55rem; }
 .card-new { background: linear-gradient(180deg, #0f161d 0%, #0c1218 100%); border: 1px solid #1d2933; border-radius: 1.9rem; }
 .stat-cell { border-color: #1d2933; }
 .step-num { display: flex; align-items: center; justify-content: center; width: 4rem; height: 4rem; border-radius: 999px; border: 2px solid #1f5a34; background: #0c2415; color: #86f07c; font-size: 1.6rem; font-weight: 700; }

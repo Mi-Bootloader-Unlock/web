@@ -54,9 +54,9 @@ export default function Navbar() {
     <header className="fixed top-0 inset-x-0 z-50 nav-bar">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between gap-3 py-3">
-          <a href="#" className="flex items-center gap-2.5 min-w-0">
-            <Logo className="w-11 h-11 max-[380px]:w-10 max-[380px]:h-10 sm:w-12 sm:h-12" />
-            <span className="text-2xl max-[380px]:text-xl sm:text-3xl font-bold tracking-tight">
+          <a href="#" className="flex items-center gap-2 min-w-0 shrink-0">
+            <Logo className="w-9 h-9 sm:w-12 sm:h-12" />
+            <span className="text-lg min-[380px]:text-xl sm:text-3xl font-extrabold tracking-tight">
               Mi<span className="text-mi-orange">Unlock</span>
             </span>
           </a>
@@ -76,7 +76,7 @@ export default function Navbar() {
                 onClick={() => setMenu((v) => !v)}
                 aria-haspopup="menu"
                 aria-expanded={menu}
-                className="lang-pill flex items-center gap-1.5 rounded-full px-2.5 sm:px-4 py-1.5 sm:py-2.5 text-sm sm:text-base font-semibold"
+                className="lang-pill flex items-center gap-1.5 rounded-full px-3 min-[380px]:px-3.5 sm:px-4 py-2 sm:py-2.5 text-sm sm:text-base font-semibold"
               >
                 <Globe />
                 <span>EN</span>
@@ -105,7 +105,7 @@ export default function Navbar() {
               href={WHATSAPP_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-grad whitespace-nowrap px-3 sm:px-7 py-1.5 sm:py-2.5 text-sm sm:text-base"
+              className="btn-grad whitespace-nowrap px-3.5 min-[380px]:px-5 sm:px-7 py-2 sm:py-2.5 text-sm sm:text-base"
             >
               Unlock Now
             </a>
