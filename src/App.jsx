@@ -8,6 +8,7 @@ import StatsBar from "./components/StatsBar";
 import CookieBanner from "./components/CookieBanner";
 
 // Below-the-fold — load on demand
+const VideoDemo = lazy(() => import("./components/VideoDemo"));
 const HowItWorks = lazy(() => import("./components/HowItWorks"));
 const Features = lazy(() => import("./components/Features"));
 const Testimonials = lazy(() => import("./components/Testimonials"));
@@ -29,6 +30,7 @@ export default function App() {
           <Comparison />
           <StatsBar />
           <Suspense fallback={<Skeleton />}>
+            <VideoDemo />
             <Testimonials />
             <HowItWorks />
             <Features />
