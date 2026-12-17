@@ -16,20 +16,20 @@
   };
   try {
     if (localStorage.getItem("cookie-consent") === "accepted") window.loadAnalytics();
-  } catch (e) { document.documentElement.classList.add("light"); }
+  } catch (e) { /* storage blocked */ }
 </script>
     <meta charset="UTF-8" />
     <script>
       try {
-        if (localStorage.getItem("theme") !== "dark") document.documentElement.classList.add("light");
-      } catch (e) { document.documentElement.classList.add("light"); }
+        if (localStorage.getItem("theme") === "light") document.documentElement.classList.add("light");
+      } catch (e) { /* dark by default */ }
     </script>
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/favicon-96.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#202124" />
+    <meta name="theme-color" content="#09090c" />
     <meta name="description" content="Xiaomi, Redmi and Poco bootloader unlock (instant unlock), custom ROM and root service." />
     <link rel="canonical" href="https://mibootloaderunlock.com/" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
@@ -48,21 +48,9 @@
     <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://mibootloaderunlock.com/#org", "name": "MiUnlock", "url": "https://mibootloaderunlock.com/", "logo": "https://mibootloaderunlock.com/favicon-96.png", "description": "Xiaomi, Redmi and Poco bootloader unlock (instant unlock), custom ROM and root service.", "sameAs": ["https://t.me/XiaomiBootloaderUnlockService"]}, {"@type": "WebSite", "@id": "https://mibootloaderunlock.com/#website", "url": "https://mibootloaderunlock.com/", "name": "MiUnlock", "publisher": {"@id": "https://mibootloaderunlock.com/#org"}, "inLanguage": "en"}]}</script>
 
     <!-- Resource hints -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="dns-prefetch" href="https://wa.me" />
     <link rel="dns-prefetch" href="https://t.me" />
 
-    <!-- Fonts: only weights actually used + display swap to avoid FOIT -->
-    <link
-      rel="preload"
-      as="style"
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400&display=swap"
-    />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400&display=swap"
-    />
 
     <title>Xiaomi Bootloader Unlock, Custom ROM &amp; Root Service | MiUnlock</title>
   </head>
