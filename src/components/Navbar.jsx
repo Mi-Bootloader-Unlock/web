@@ -22,11 +22,10 @@ function Globe() {
 }
 
 export default function Navbar() {
-  const [light, setLight] = useState(
-    () =>
-      typeof document !== "undefined" &&
-      document.documentElement.classList.contains("light")
-  );
+  const [light, setLight] = useState(true);
+  useEffect(() => {
+    setLight(document.documentElement.classList.contains("light"));
+  }, []);
   const [menu, setMenu] = useState(false);
   const [lang, setLangState] = useState("en");
   useEffect(() => {
@@ -77,6 +76,14 @@ export default function Navbar() {
           </nav>
 
           <div className="flex items-center gap-2 sm:gap-3">
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label={light ? "Switch to night mode" : "Switch to day mode"}
+              className="lang-pill flex items-center justify-center rounded-full p-2.5 sm:p-3"
+            >
+              {light ? <FaMoon aria-hidden="true" /> : <FaSun aria-hidden="true" />}
+            </button>
             <div className="relative" ref={box}>
               <button
                 type="button"
@@ -103,16 +110,6 @@ export default function Navbar() {
                       {lang === l.code && <FaCheck className="text-mi-orange" aria-hidden="true" />}
                     </button>
                   ))}
-                  <div className="px-3 pt-3 pb-2 text-sm text-mi-gray">Theme</div>
-                  <button
-                    type="button"
-                    role="menuitem"
-                    onClick={toggleTheme}
-                    className="flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left hover:bg-white/5"
-                  >
-                    {light ? "Day mode" : "Night mode"}
-                    {light ? <FaSun aria-hidden="true" /> : <FaMoon aria-hidden="true" />}
-                  </button>
                 </div>
               )}
             </div>
