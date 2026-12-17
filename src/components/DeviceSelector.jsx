@@ -1,7 +1,6 @@
-import { useState } from "react";
-import { FaTelegramPlane, FaEnvelope } from "react-icons/fa";
+import { useState, useEffect, useRef } from "react";
+import { FaTelegramPlane } from "react-icons/fa";
 
-const EMAIL = "nathchandratap595@gmail.com";
 const TELEGRAM_USER = "Papi1232";
 
 const SERVICES = ["Bootloader Unlock", "Custom ROM", "Root"];
@@ -46,6 +45,14 @@ const MODELS = {
     "Xiaomi Civi 5 Pro", "Xiaomi Civi 4 Pro", "Xiaomi Civi 3", "Xiaomi Civi 2",
     "Xiaomi Mix Flip", "Xiaomi Mix Fold 4", "Xiaomi Mix Fold 3",
   ],
+  "Xiaomi Pad": [
+    "Xiaomi Pad 8 Pro", "Xiaomi Pad 8",
+    "Xiaomi Pad 7 Ultra", "Xiaomi Pad 7 Pro", "Xiaomi Pad 7",
+    "Xiaomi Pad 6S Pro", "Xiaomi Pad 6 Max", "Xiaomi Pad 6 Pro", "Xiaomi Pad 6",
+    "Xiaomi Pad 5 Pro", "Xiaomi Pad 5",
+    "Redmi Pad 2 Pro", "Redmi Pad 2", "Redmi Pad Pro", "Redmi Pad SE", "Redmi Pad",
+    "Poco Pad X1", "Poco Pad M1", "Poco Pad",
+  ],
   "Poco": [
     "Poco F9 Ultra", "Poco F9 Pro", "Poco F8 Ultra", "Poco F8 Pro",
     "Poco F7 Pro", "Poco F7", "Poco F6 Pro", "Poco F6", "Poco F5 Pro", "Poco F5", "Poco F4", "Poco F3",
@@ -64,6 +71,40 @@ export default function DeviceSelector() {
   const [chosen, setChosen] = useState([]);
   const [region, setRegion] = useState("");
   const [mode, setMode] = useState("service");
+  const [open, setOpen] = useState(false);
+  const boxRef = useRef(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const onDown = (e) => {
+      if (boxRef.current && !boxRef.current.contains(e.target)) setOpen(false);
+    };
+    const onKey = (e) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    document.addEventListener("mousedown", onDown);
+    document.addEventListener("touchstart", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onDown);
+      document.removeEventListener("touchstart", onDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
+  const pickModel = (name) => {
+    setModel(name);
+    setQuery("");
+    setOpen(false);
+  };
+
+  const pickOther = () => {
+    const typed = query.trim();
+    setModel("other");
+    setOtherModel(typed);
+    setQuery("");
+    setOpen(false);
+  };
 
   const accountMessage =
     "Hello, I want to buy a Permission Granted Account ($12). I only need the account, no assistance. Please share the details.";
@@ -76,14 +117,7 @@ export default function DeviceSelector() {
     );
   };
 
-  const sendAccountEmail = () => {
-    window.location.href =
-      "mailto:" + EMAIL +
-      "?subject=" + encodeURIComponent("Buy Permission Granted Account") +
-      "&body=" + encodeURIComponent(accountMessage);
-  };
-
-  const finalModel = model === "other" ? otherModel.trim() : model || query.trim();
+  const finalModel = model === "other" ? otherModel.trim() : model;
   const ready = finalModel !== "" && region !== "" && chosen.length > 0;
   const isChina = region === "China" || MODELS["China models"].includes(finalModel);
   const prices = {
@@ -96,7 +130,7 @@ export default function DeviceSelector() {
   const groups = Object.keys(MODELS)
     .map((group) => [
       group,
-      MODELS[group].filter((name) => name.toLowerCase().includes(q) || name === model),
+      MODELS[group].filter((name) => name.toLowerCase().includes(q)),
     ])
     .filter((entry) => entry[1].length > 0);
 
@@ -120,15 +154,6 @@ export default function DeviceSelector() {
       "_blank",
       "noopener,noreferrer"
     );
-  };
-
-  const sendEmail = () => {
-    if (!ready) return;
-    const subject = "Service request: " + finalModel;
-    window.location.href =
-      "mailto:" + EMAIL +
-      "?subject=" + encodeURIComponent(subject) +
-      "&body=" + encodeURIComponent(message);
   };
 
   const buttonBase =
@@ -178,7 +203,7 @@ export default function DeviceSelector() {
           <p className="mt-1 text-sm text-mi-gray">
             Account only, no guidance and no assistance. Price fixed, no negotiation.
           </p>
-          <div className="mt-5 grid gap-3 sm:grid-cols-2">
+          <div className="mt-5">
             <button
               type="button"
               onClick={sendAccountTelegram}
@@ -186,14 +211,6 @@ export default function DeviceSelector() {
             >
               <FaTelegramPlane />
               Buy on Telegram
-            </button>
-            <button
-              type="button"
-              onClick={sendAccountEmail}
-              className={buttonBase + " btn-grad !text-[#04140b]"}
-            >
-              <FaEnvelope />
-              Buy by Email
             </button>
           </div>
         </div>
@@ -209,32 +226,69 @@ export default function DeviceSelector() {
       <label className="mt-5 block text-sm font-medium text-white" htmlFor="model-select">
         Your Xiaomi model
       </label>
-      <select
-        id="model-select"
-        value={model}
-        onChange={(e) => setModel(e.target.value)}
-        className="mt-2 w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-white"
-      >
-        <option value="" className="text-black">Select a model</option>
-        {groups.map((entry) => (
-          <optgroup key={entry[0]} label={entry[0]} className="text-black">
-            {entry[1].map((name) => (
-              <option key={name} value={name} className="text-black">
-                {name}
-              </option>
-            ))}
-          </optgroup>
-        ))}
-        <option value="other" className="text-black">Other (type your model)</option>
-      </select>
-      <input
-        id="model-search"
-        type="text"
-        value={query}
-        onChange={(e) => setQuery(e.target.value)}
-        placeholder="Type your model manually"
-        className="mt-3 w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-white placeholder:text-mi-gray"
-      />
+      <div className="relative mt-2" ref={boxRef}>
+        <button
+          type="button"
+          id="model-select"
+          aria-haspopup="listbox"
+          aria-expanded={open}
+          onClick={() => setOpen((o) => !o)}
+          className="flex w-full items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-left text-white"
+        >
+          <span className={model ? "" : "text-mi-gray"}>
+            {model === "other" ? "Other (type your model)" : model || "Select a model"}
+          </span>
+          <span aria-hidden="true" className="text-mi-gray">&#9662;</span>
+        </button>
+
+        {open && (
+          <div className="absolute left-0 right-0 z-20 mt-2 rounded-xl border border-white/10 bg-mi-dark-2 p-2 shadow-xl">
+            <input
+              id="model-search"
+              type="text"
+              autoFocus
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Search your model"
+              className="w-full rounded-lg border border-white/10 bg-white/5 px-3 py-2.5 text-white placeholder:text-mi-gray"
+            />
+            <div className="mt-2 max-h-64 overflow-y-auto" role="listbox">
+              {groups.map((entry) => (
+                <div key={entry[0]}>
+                  <div className="px-3 pb-1 pt-2 text-xs uppercase tracking-wide text-mi-gray">
+                    {entry[0]}
+                  </div>
+                  {entry[1].map((name) => (
+                    <button
+                      key={name}
+                      type="button"
+                      role="option"
+                      aria-selected={model === name}
+                      onClick={() => pickModel(name)}
+                      className={
+                        "block w-full rounded-lg px-3 py-2 text-left text-white hover:bg-white/10 " +
+                        (model === name ? "bg-white/10" : "")
+                      }
+                    >
+                      {name}
+                    </button>
+                  ))}
+                </div>
+              ))}
+              {groups.length === 0 && (
+                <div className="px-3 py-2 text-sm text-mi-gray">No model found.</div>
+              )}
+              <button
+                type="button"
+                onClick={pickOther}
+                className="mt-1 block w-full rounded-lg px-3 py-2 text-left text-white hover:bg-white/10"
+              >
+                {q ? "My model is not listed: use \u201C" + query.trim() + "\u201D" : "Other (type your model)"}
+              </button>
+            </div>
+          </div>
+        )}
+      </div>
 
       {model === "other" && (
         <input
@@ -285,7 +339,7 @@ export default function DeviceSelector() {
       </div>
 
       <div className="mt-5 text-sm font-medium text-white">Send me your request</div>
-      <div className="mt-2 grid gap-3 sm:grid-cols-2">
+      <div className="mt-2">
         <button
           type="button"
           onClick={sendTelegram}
@@ -294,15 +348,6 @@ export default function DeviceSelector() {
         >
           <FaTelegramPlane />
           Telegram
-        </button>
-        <button
-          type="button"
-          onClick={sendEmail}
-          disabled={!ready}
-          className={buttonBase + " btn-grad !text-[#04140b] " + (ready ? enabled : disabled)}
-        >
-          <FaEnvelope />
-          Email
         </button>
       </div>
       </div>
