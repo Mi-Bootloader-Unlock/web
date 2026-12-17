@@ -14,7 +14,6 @@ const Testimonials = lazy(() => import("./components/Testimonials"));
 const FAQ = lazy(() => import("./components/FAQ"));
 const CTA = lazy(() => import("./components/CTA"));
 const Footer = lazy(() => import("./components/Footer"));
-const FloatingWhatsapp = lazy(() => import("./components/FloatingWhatsapp"));
 
 const Skeleton = ({ h = "h-96" }) => (
   <div className={`${h} w-full`} aria-hidden="true" />
@@ -23,7 +22,7 @@ const Skeleton = ({ h = "h-96" }) => (
 export default function App() {
   return (
     <LazyMotion features={domAnimation} strict>
-      <div className="min-h-screen w-full overflow-x-clip bg-mi-dark pb-28 text-white antialiased selection:bg-mi-orange">
+      <div className="min-h-screen w-full overflow-x-clip bg-mi-dark text-white antialiased selection:bg-mi-orange">
         <Navbar />
         <main>
           <Hero />
@@ -42,9 +41,6 @@ export default function App() {
           <Footer />
         </Suspense>
         <CookieBanner />
-        <Suspense fallback={null}>
-          <FloatingWhatsapp />
-        </Suspense>
       </div>
     </LazyMotion>
   );

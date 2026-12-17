@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { FaSun, FaMoon, FaCheck } from "react-icons/fa";
 import Logo from "./Logo";
-import { WHATSAPP_URL } from "../data/contact";
 import { LANGS, getLang, setLang } from "../i18n";
 
 const tabs = [
@@ -117,15 +116,6 @@ export default function Navbar() {
                 </div>
               )}
             </div>
-
-            <a
-              href={WHATSAPP_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-grad whitespace-nowrap px-3.5 min-[380px]:px-5 sm:px-7 py-2 sm:py-2.5 text-sm sm:text-base"
-            >
-              Unlock Now
-            </a>
           </div>
         </div>
 
