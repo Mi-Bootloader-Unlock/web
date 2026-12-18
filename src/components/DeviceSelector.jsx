@@ -147,7 +147,6 @@ export default function DeviceSelector() {
   };
 
   const finalModel = model === "other" ? otherModel.trim() : model;
-  const ready = finalModel !== "" && region !== "" && chosen.length > 0;
   const isChina = region === "China" || MODELS["China models"].includes(finalModel);
   const prices = {
     "Bootloader Unlock": isChina ? "$33" : region === "India" ? "$12" : "$22",
@@ -165,9 +164,9 @@ export default function DeviceSelector() {
 
   const message =
     "Hello, I need help with my Xiaomi phone.\n" +
-    "Model: " + finalModel + "\n" +
-    "Region: " + region + "\n" +
-    "Services: " + chosen.join(", ") + "\n" +
+    (finalModel ? "Model: " + finalModel + "\n" : "") +
+    (region ? "Region: " + region + "\n" : "") +
+    (chosen.length ? "Services: " + chosen.join(", ") + "\n" : "") +
     "Please share the details.";
 
   const toggleService = (name) => {
@@ -177,7 +176,6 @@ export default function DeviceSelector() {
   };
 
   const sendTelegram = () => {
-    if (!ready) return;
     window.open(
       "https://t.me/" + TELEGRAM_USER + "?text=" + encodeURIComponent(message),
       "_blank",
@@ -187,8 +185,6 @@ export default function DeviceSelector() {
 
   const buttonBase =
     "flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3.5 font-semibold text-white transition";
-  const enabled = "";
-  const disabled = "opacity-75 cursor-not-allowed";
 
   return (
     <div id="order" className="mx-auto max-w-xl scroll-mt-4 text-left">
@@ -372,8 +368,7 @@ export default function DeviceSelector() {
         <button
           type="button"
           onClick={sendTelegram}
-          disabled={!ready}
-          className={buttonBase + " bg-emerald-500 !text-[#04140b] " + (ready ? enabled : disabled)}
+          className={buttonBase + " bg-emerald-500 !text-[#04140b]"}
         >
           <FaTelegramPlane />
           Unlock Now
