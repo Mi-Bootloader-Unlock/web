@@ -162,8 +162,11 @@ export default function DeviceSelector() {
     ])
     .filter((entry) => entry[1].length > 0);
 
-  const message =
-    "Hello, I need help with my Xiaomi phone.\n" +
+  const nothingChosen = !finalModel && !region && chosen.length === 0;
+
+  const message = nothingChosen
+    ? "Hello, I want to unlock my Xiaomi phone. Please share the details and price."
+    : "Hello, I need help with my Xiaomi phone.\n" +
     (finalModel ? "Model: " + finalModel + "\n" : "") +
     (region ? "Region: " + region + "\n" : "") +
     (chosen.length ? "Services: " + chosen.join(", ") + "\n" : "") +
