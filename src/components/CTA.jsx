@@ -3,9 +3,9 @@ import { WHATSAPP_URL, TELEGRAM_URL, TELEGRAM_HANDLE } from "../data/contact";
 
 export default function CTA() {
   return (
-    <section id="contact" className="band band-alt">
+    <section id="contact" className="py-16 sm:py-20">
       <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-        <h2 className="section-title">Want to order or ask something?</h2>
+        <h2 className="text-2xl font-bold">Want to order or ask something?</h2>
         <p className="mt-3 text-mi-gray text-base sm:text-lg">
           Message me on Telegram with your phone model and region. I reply from 6:30 AM to 8:30 PM
           Central European Time.
@@ -16,7 +16,7 @@ export default function CTA() {
             href={WHATSAPP_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn-pill"
+            className="flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg bg-mi-orange text-white font-semibold"
           >
             <FaTelegram /> Chat on Telegram
           </a>
@@ -24,9 +24,9 @@ export default function CTA() {
             href={TELEGRAM_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="outline-btn inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full px-6 font-bold"
+            className="flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg border border-white/20 text-white font-semibold"
           >
-            <FaTelegram className="text-mi-orange" /> Join Telegram Group
+            <FaTelegram className="text-sky-400" /> Join Telegram Group
           </a>
         </div>
 

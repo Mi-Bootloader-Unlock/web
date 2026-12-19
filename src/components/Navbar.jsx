@@ -60,16 +60,16 @@ export default function Navbar() {
     <header className="fixed top-0 inset-x-0 z-50 nav-bar">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between gap-3 py-3">
-          <a href="#" className="flex items-center gap-2.5 sm:gap-3 min-w-0 shrink-0">
-            <Logo className="w-11 h-11 sm:w-14 sm:h-14" />
-            <span className="text-lg min-[380px]:text-xl sm:text-2xl font-extrabold tracking-tight">
+          <a href="#" className="flex items-center gap-2 min-w-0 shrink-0">
+            <Logo className="w-9 h-9 sm:w-12 sm:h-12" />
+            <span className="text-lg min-[380px]:text-xl sm:text-3xl font-extrabold tracking-tight">
               Mi<span className="text-mi-orange">Unlock</span>
             </span>
           </a>
 
           <nav className="hidden lg:flex items-center gap-1">
             {tabs.map((l) => (
-              <a key={l.href} href={l.href} className="px-3.5 py-2 text-[15px] font-semibold text-mi-gray hover:text-white transition rounded-xl hover:bg-white/5">
+              <a key={l.href} href={l.href} className="px-4 py-2 text-base font-medium text-mi-gray hover:text-white transition rounded-full hover:bg-white/5">
                 {l.label}
               </a>
             ))}

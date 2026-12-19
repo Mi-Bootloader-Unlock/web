@@ -1,7 +1,6 @@
 import About from "./components/About";
 import Comparison from "./components/Comparison";
-import { lazy, Suspense, useEffect } from "react";
-import { startIconDots } from "./iconDots";
+import { lazy, Suspense } from "react";
 import { LazyMotion, domAnimation } from "./lib/motion";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
@@ -22,16 +21,14 @@ const Skeleton = ({ h = "h-96" }) => (
 );
 
 export default function App() {
-  // small icons break into dots and re-form by themselves (browser only)
-  useEffect(() => startIconDots(), []);
   return (
     <LazyMotion features={domAnimation} strict>
       <div className="min-h-screen w-full overflow-x-clip bg-mi-dark text-white antialiased selection:bg-mi-orange">
         <Navbar />
         <main>
           <Hero />
-          <StatsBar />
           <Comparison />
+          <StatsBar />
           <Suspense fallback={<Skeleton />}>
             <VideoDemo />
             <Testimonials />

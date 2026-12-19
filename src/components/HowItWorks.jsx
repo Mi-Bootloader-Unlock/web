@@ -1,5 +1,3 @@
-import { useRef, useState } from "react";
-import Stage3D from "./Stage3D";
 
 const steps = [
   {
@@ -25,49 +23,29 @@ const steps = [
 ];
 
 export default function HowItWorks() {
-  const [act, setAct] = useState(0);
-  const ctl = useRef(null);
-  const pickStep = (i) => {
-    setAct(i);
-    ctl.current?.set(i);
-  };
-
   return (
-    <section id="how" className="relative band band-alt overflow-hidden">
-      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <section id="how" className="relative py-16 sm:py-24 overflow-hidden">
+      <div className="relative mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
         <div className="eyebrow">How it works</div>
-        <h2 className="section-title mt-4">
+        <h2 className="section-title mt-6">
           Start unlocking <span className="grad-text">in four steps</span>
         </h2>
         <p className="mt-4 text-mi-gray">Please follow these steps in order.</p>
 
-        <div className="mt-8 grid items-center gap-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
-          <Stage3D
-            scene="stack"
-            opts={{ labels: steps.map((s) => s.title), onStep: setAct }}
-            onReady={(c) => { ctl.current = c; }}
-            label="A 3D stack with one layer for each step"
-            className="h-[min(520px,100vw)]"
-          />
-          <ol className="grid gap-2.5">
-            {steps.map((s, i) => (
-              <li key={s.n}>
-                <button
-                  type="button"
-                  className="step-btn"
-                  aria-pressed={act === i}
-                  onClick={() => pickStep(i)}
-                  onMouseEnter={() => pickStep(i)}
-                  onFocus={() => pickStep(i)}
-                >
-                  <span className="n">{i + 1}</span>
-                  <b className="text-lg text-white">{s.title}</b>
-                  <span className="text-mi-gray">{s.desc}</span>
-                </button>
-              </li>
-            ))}
-          </ol>
-        </div>
+        <ol className="mt-12">
+          {steps.map((s, i) => (
+            <li key={s.n} className="flex gap-5">
+              <div className="flex flex-col items-center">
+                <div className="step-num">{i + 1}</div>
+                {i < steps.length - 1 && <div className="step-line" />}
+              </div>
+              <div className="pb-10">
+                <h3 className="text-xl font-bold text-white">{s.title}</h3>
+                <p className="mt-2 text-mi-gray leading-relaxed">{s.desc}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   );
