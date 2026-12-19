@@ -11,18 +11,18 @@ const features = [
 
 export default function Features() {
   return (
-    <section id="features" className="relative py-16 sm:py-24 overflow-hidden">
-      <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+    <section id="features" className="relative band overflow-hidden">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="eyebrow">Know before you pay</div>
-        <h2 className="section-title mt-6">
+        <h2 className="section-title mt-4">
           Read this <span className="grad-text">before you pay</span>
         </h2>
         <p className="mt-4 text-mi-gray">Please read this before you pay.</p>
 
-        <div className="card-new mt-10 p-6 sm:p-9 space-y-9">
+        <div className="mt-10 grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
           {features.map((f) => (
-            <div key={f.title} className="flex gap-5">
-              <span className="check-dot shrink-0 mt-1" aria-hidden="true"><FaCheck size={14} /></span>
+            <div key={f.title} className="card-new flex gap-4 p-6">
+              <span className="check-dot shrink-0 mt-0.5 !w-8 !h-8" aria-hidden="true"><FaCheck size={12} /></span>
               <div>
                 <h3 className="font-bold text-xl text-white">{f.title}</h3>
                 <p className="mt-2 text-mi-gray leading-relaxed">{f.desc}</p>

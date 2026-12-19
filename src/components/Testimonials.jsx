@@ -35,6 +35,7 @@ const reviews = [
 ];
 
 import { useEffect, useRef, useState } from "react";
+import PhoneShowcase, { RollText } from "./PhoneShowcase";
 
 const toPhoto = (p) => (typeof p === "string" ? { src: p, label: null } : p);
 
@@ -123,88 +124,95 @@ function Viewer({ review, index, onClose, onChange }) {
   );
 }
 
-function Slider({ review, onOpen }) {
+// One review card: its screenshots change with the same dot effect as the big phone.
+// Tap the picture to open it full size; arrows, dots or a swipe change the photo.
+function ReviewCard({ review, order, onOpen }) {
   const photos = review.photos.map(toPhoto);
-  const [pos, setPos] = useState(0);
-  const active = Math.round(pos);
-  const trackRef = useRef(null);
-
-  const goTo = (i) => {
-    const el = trackRef.current;
-    if (el) el.scrollTo({ left: i * el.clientWidth, behavior: "smooth" });
-  };
+  const [active, setActive] = useState(0);
+  const fx = useRef(null);
+  const n = photos.length;
 
   return (
     <div>
-      <div
-        ref={trackRef}
-        onScroll={(e) => {
-          const el = e.currentTarget;
-          setPos(el.scrollLeft / el.clientWidth);
-        }}
-        className="flex overflow-x-auto snap-x snap-mandatory rounded-lg [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-      >
-        {photos.map((p, i) => (
-          <div key={p.src} className="w-full shrink-0 snap-center">
-            <button
-              type="button"
-              onClick={() => onOpen(i)}
-              className="relative block w-full"
-              aria-label={`Open full screenshot ${i + 1}: ${review.title}`}
-            >
-              <img
-                src={p.src}
-                alt={review.title}
-                loading="lazy"
-                draggable="false"
-                onLoad={(e) => {
-                  const im = e.currentTarget;
-                  if (im.naturalHeight / im.naturalWidth > 2.2) im.dataset.long = "1";
-                }}
-                className="w-full aspect-[4/5] object-contain data-[long]:object-cover data-[long]:object-top"
-              />
-            </button>
-            {p.label && <span className="block mt-1.5 text-xs text-mi-gray text-center">{p.label}</span>}
-          </div>
-        ))}
-      </div>
+      <PhoneShowcase
+        ref={fx}
+        variant="card"
+        shots={photos.map((p) => p.src)}
+        onChange={(i) => setActive(i)}
+        onTap={(i) => onOpen(i)}
+        autoMs={6200}
+        firstDelay={order * 900}
+        label={`Open full screenshot: ${review.title}`}
+      />
+      {photos[active].label && <span className="block mt-2 text-xs text-mi-gray text-center">{photos[active].label}</span>}
 
-      {photos.length > 1 && (
+      {n > 1 && (
         <div className="mt-3 flex items-center justify-center gap-3">
-          <button type="button" onClick={() => goTo(Math.max(0, active - 1))} disabled={active === 0} aria-label="Previous photo" className="px-2 text-white text-lg disabled:opacity-25">‹</button>
-          <Dots count={photos.length} pos={pos} onDot={goTo} />
-          <button type="button" onClick={() => goTo(Math.min(photos.length - 1, active + 1))} disabled={active === photos.length - 1} aria-label="Next photo" className="px-2 text-white text-lg disabled:opacity-25">›</button>
+          <button type="button" onClick={() => fx.current?.go(-1)} aria-label="Previous photo" className="px-2 text-white text-lg">‹</button>
+          <Dots count={n} pos={active} onDot={(i) => fx.current?.to(i)} />
+          <button type="button" onClick={() => fx.current?.go(1)} aria-label="Next photo" className="px-2 text-white text-lg">›</button>
         </div>
       )}
-      {photos.length > 1 && (
-        <span className="block mt-1 text-center text-xs text-mi-gray">{active + 1} of {photos.length}</span>
+      {n > 1 && (
+        <span className="block mt-1 text-center text-xs text-mi-gray">{active + 1} of {n}</span>
       )}
     </div>
   );
 }
 
+const firstPhotos = reviews.map((r) => toPhoto(r.photos[0]).src);
+
 export default function Testimonials() {
   const [open, setOpen] = useState(null); // { r: reviewIndex, i: photoIndex }
+  const [front, setFront] = useState(0);
+  const [dir, setDir] = useState(1);
+  const car = useRef(null);
 
   return (
-    <section id="reviews" className="relative py-20 sm:py-28">
+    <section id="reviews" className="relative band band-alt">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-2xl mx-auto">
-          <span className="inline-block px-3 py-1 rounded-full bg-mi-orange/10 text-mi-orange text-xs font-semibold tracking-wider uppercase">
-            Customer Proof
-          </span>
-          <h2 className="mt-4 text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight">
-            Real Customer Reviews
-          </h2>
-          <p className="mt-4 text-mi-gray text-base sm:text-lg">
-            Screenshots from completed orders. You can verify any image with Google Image Search.
-          </p>
+        <div className="shw-grid">
+          <div className="shw-head">
+            <span className="eyebrow">Customer Proof</span>
+            <h2 className="section-title mt-4">Real Customer Reviews</h2>
+            <p className="mt-4 text-mi-gray">
+              Screenshots from completed orders. You can verify any image with Google Image Search.
+            </p>
+          </div>
+
+          <PhoneShowcase
+            ref={car}
+            shots={firstPhotos}
+            index={0}
+            onChange={(i, d) => { setFront(i); setDir(d); }}
+            label="A phone that shows customer review screenshots one after another. Tap it for the next one."
+          />
+
+          <div className="shw-cap" aria-live="polite">
+            <RollText text={reviews[front].title} dir={dir} className="shw-title" />
+            <div className="shw-dots" role="group" aria-label="Reviews">
+              {reviews.map((r, i) => (
+                <button key={r.title} type="button" aria-label={r.title} aria-current={i === front} onClick={() => car.current?.to(i)} />
+              ))}
+            </div>
+            <div className="mt-6 flex flex-wrap items-center gap-3">
+              <button type="button" className="round-btn" aria-label="Previous review" onClick={() => car.current?.go(-1)}>
+                <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
+              </button>
+              <button type="button" className="round-btn" aria-label="Next review" onClick={() => car.current?.go(1)}>
+                <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
+              </button>
+              <button type="button" className="outline-btn" onClick={() => setOpen({ r: front, i: 0 })}>
+                Open full screenshot
+              </button>
+            </div>
+          </div>
         </div>
 
-        <div className="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-14">
+        <div className="mt-16 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {reviews.map((r, ri) => (
-            <figure key={r.title}>
-              <Slider review={r} onOpen={(i) => setOpen({ r: ri, i })} />
+            <figure key={r.title} className="card-new p-4 sm:p-5">
+              <ReviewCard review={r} order={ri} onOpen={(i) => setOpen({ r: ri, i })} />
               <figcaption className="mt-4 text-sm sm:text-base font-semibold text-white">
                 {r.title}
                 {r.subtitle && <span className="block mt-1 text-sm font-normal text-mi-gray">{r.subtitle}</span>}

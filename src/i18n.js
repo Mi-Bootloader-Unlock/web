@@ -167,6 +167,17 @@ const D = {
   "Message me on Telegram": ["Escríbeme por Telegram", "Напишите мне в Telegram", "Fale comigo no Telegram", "Écrivez-moi sur Telegram", "Kirim pesan di Telegram", "मुझे Telegram पर मैसेज करें"],
   "Type your model manually": ["Escribe tu modelo manualmente", "Введите модель вручную", "Digite seu modelo manualmente", "Saisissez votre modèle manuellement", "Ketik model Anda secara manual", "अपना मॉडल खुद लिखें"],
   "Type your phone model": ["Escribe el modelo de tu teléfono", "Введите модель телефона", "Digite o modelo do seu celular", "Saisissez le modèle de votre téléphone", "Ketik model ponsel Anda", "अपने फ़ोन का मॉडल लिखें"],
+  // Labels added with the 3D redesign
+  "Bootloader locked": ["Bootloader bloqueado", "Загрузчик заблокирован", "Bootloader bloqueado", "Bootloader verrouillé", "Bootloader terkunci", "बूटलोडर लॉक है"],
+  "Connecting": ["Conectando", "Подключение", "Conectando", "Connexion", "Menghubungkan", "कनेक्ट हो रहा है"],
+  "Unlocking": ["Desbloqueando", "Разблокировка", "Desbloqueando", "Déblocage", "Membuka kunci", "अनलॉक हो रहा है"],
+  "Unlocked": ["Desbloqueado", "Разблокирован", "Desbloqueado", "Débloqué", "Terbuka", "अनलॉक हो गया"],
+  "Unlock stages": ["Etapas del desbloqueo", "Этапы разблокировки", "Etapas do desbloqueio", "Étapes du déblocage", "Tahap buka kunci", "अनलॉक के चरण"],
+  "Drag the phone to spin it. Tap it to run the unlock.": ["Arrastra el teléfono para girarlo. Tócalo para ver el desbloqueo.", "Потяните телефон, чтобы повернуть. Нажмите, чтобы запустить разблокировку.", "Arraste o celular para girá-lo. Toque para ver o desbloqueio.", "Faites glisser le téléphone pour le tourner. Touchez-le pour lancer le déblocage.", "Seret ponsel untuk memutarnya. Ketuk untuk menjalankan buka kunci.", "फ़ोन को घुमाने के लिए खींचें। अनलॉक चलाने के लिए टैप करें।"],
+  "Hover or drag any object.": ["Pasa el cursor o arrastra cualquier objeto.", "Наведите курсор или потяните любой объект.", "Passe o cursor ou arraste qualquer objeto.", "Survolez ou faites glisser un objet.", "Arahkan kursor atau seret objek mana pun.", "किसी भी ऑब्जेक्ट पर कर्सर रखें या उसे खींचें।"],
+  "Open full screenshot": ["Abrir captura completa", "Открыть скриншот полностью", "Abrir captura completa", "Ouvrir la capture complète", "Buka tangkapan layar penuh", "पूरा स्क्रीनशॉट खोलें"],
+  "Previous review": ["Reseña anterior", "Предыдущий отзыв", "Avaliação anterior", "Avis précédent", "Ulasan sebelumnya", "पिछला रिव्यू"],
+  "Next review": ["Siguiente reseña", "Следующий отзыв", "Próxima avaliação", "Avis suivant", "Ulasan berikutnya", "अगला रिव्यू"],
 };
 
 const IDX = { es: 0, ru: 1, pt: 2, fr: 3, id: 4, hi: 5 };
@@ -242,6 +253,11 @@ function flush() {
 function queue(n) {
   pending.add(n);
   if (!queued) { queued = true; requestAnimationFrame(flush); }
+}
+
+// The English text, or its translation in the current language.
+export function translate(s) {
+  return tr(s) || s;
 }
 
 export function getLang() {

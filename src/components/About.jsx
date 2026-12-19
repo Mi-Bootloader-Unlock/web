@@ -1,8 +1,8 @@
 export default function About() {
   return (
-    <section id="about-service" className="py-16">
+    <section id="about-service" className="band">
       <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 text-mi-gray">
-        <h2 className="text-2xl font-bold text-white">Xiaomi, Redmi and Poco bootloader unlock</h2>
+        <h2 className="section-title text-white">Xiaomi, Redmi and Poco bootloader unlock</h2>
         <p className="mt-4">
           MiUnlock helps you unlock the bootloader on Xiaomi, Redmi and Poco phones. I do instant
           unlock for Global and India ROM, usually in 15 to 25 minutes.

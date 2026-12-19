@@ -9,11 +9,14 @@ export default function Comparison() {
   const [active, setActive] = useState("before");
 
   return (
-    <section id="read-before-order" className="relative py-16 sm:py-24">
-      <div className="relative mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-        <h2 className="text-3xl sm:text-4xl font-extrabold mb-6">Read before order</h2>
+    <section id="read-before-order" className="relative band">
+      <div className="relative mx-auto grid max-w-7xl gap-8 px-4 sm:px-6 lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)] lg:px-8">
+        <div>
+        <h2 className="section-title">Read before order</h2>
+        </div>
+        <div className="card-new p-6 sm:p-9">
 
-        <div role="tablist" aria-label="Order information" className="flex gap-2 border-b border-white/10 mb-6">
+        <div role="tablist" aria-label="Order information" className="mb-6 flex gap-2">
           {tabs.map((t) => (
             <button
               key={t.id}
@@ -23,10 +26,10 @@ export default function Comparison() {
               aria-selected={active === t.id}
               aria-controls={`panel-${t.id}`}
               onClick={() => setActive(t.id)}
-              className={`px-4 py-3 text-sm sm:text-base font-semibold -mb-px border-b-2 transition ${
+              className={`min-h-[42px] rounded-full border px-4 text-sm sm:text-base font-semibold transition ${
                 active === t.id
-                  ? "border-mi-orange text-white"
-                  : "border-transparent text-mi-gray hover:text-white"
+                  ? "border-white bg-white !text-[#09090c]"
+                  : "border-[#25252e] text-mi-gray hover:text-white"
               }`}
             >
               {t.label}
@@ -80,6 +83,7 @@ export default function Comparison() {
           <p className="mt-4 text-base sm:text-lg text-mi-gray leading-relaxed">
             Read this before you pay. Ask me if anything is not clear.
           </p>
+        </div>
         </div>
       </div>
     </section>
