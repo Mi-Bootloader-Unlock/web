@@ -574,3 +574,23 @@ footer{position:relative;overflow:hidden;padding:clamp(80px,9vw,128px) 0 28px;ba
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}
 }
+/* Xiaomi 18 Pro Max look: flat red frame, thin bezel, back with camera plateau and back screen */
+.tilt{position:relative}
+.phone{aspect-ratio:77.6/163.4;padding:calc(var(--pw) * .013);border-radius:calc(var(--pw) * .135);background:linear-gradient(90deg,#4a0d14 0%,#a3202d 7%,#d24a55 12%,#8e1a26 22%,#7a1520 78%,#c8404c 88%,#9b1e2a 93%,#420a11 100%);box-shadow:inset 0 0 0 1px rgb(255 170 170/.35),0 60px 100px -36px rgb(0 0 0/.95),0 30px 80px -40px rgb(255 60 70/.45)}
+.scr{border-radius:calc(var(--pw) * .122);box-shadow:0 0 0 calc(var(--pw) * .006) #020203}
+.sbt{position:absolute;right:calc(var(--pw) * -.012);top:22%;width:calc(var(--pw) * .012);height:13%;border-radius:0 3px 3px 0;background:linear-gradient(90deg,#7a1520,#c8404c);box-shadow:0 calc(var(--pw) * .26) 0 0 #a3202d}
+.bk{position:absolute;z-index:0;top:5%;left:-64%;width:calc(var(--pw) * .84);aspect-ratio:77.6/163.4;border-radius:calc(var(--pw) * .125);padding:calc(var(--pw) * .012);background:linear-gradient(90deg,#3d0a10,#b52a36 10%,#7a1520 30%,#6a121c 85%,#30070c);rotate:-9deg;box-shadow:0 50px 90px -30px rgb(0 0 0/.9);transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .9s var(--e)}
+.bki{container-type:inline-size;position:relative;height:100%;border-radius:calc(var(--pw) * .113);background:radial-gradient(120% 70% at 30% 10%,#c0333f,transparent 60%),linear-gradient(165deg,#9c1f2b,#6b111a 55%,#4d0b12);overflow:hidden}
+.bki .pl{position:absolute;top:4.5cqw;left:4.5cqw;right:4.5cqw;height:36cqw;border-radius:11cqw;background:linear-gradient(160deg,#2a2a2e,#0b0b0d 60%,#1b1b1f);box-shadow:inset 0 0 0 .6cqw rgb(255 255 255/.12),0 1.5cqw 3cqw rgb(0 0 0/.5)}
+.bki .ln{position:absolute;width:17cqw;height:17cqw;border-radius:50%;background:radial-gradient(circle at 38% 34%,#3b4a7a 0 8%,#0c1220 22%,#000 52%,#1c1c20 56%,#050507 64%);box-shadow:0 0 0 1.4cqw #2c2c31,0 0 0 1.8cqw rgb(255 255 255/.15)}
+.bki .l1{left:7cqw;top:3cqw}.bki .l2{left:7cqw;top:20cqw;width:0;height:0;box-shadow:none}
+.bki .pl .l1{top:9.5cqw}
+.bki .pl .l2{left:28cqw;top:9.5cqw;width:17cqw;height:17cqw;box-shadow:0 0 0 1.4cqw #2c2c31,0 0 0 1.8cqw rgb(255 255 255/.15)}
+.bki .rs{position:absolute;right:4cqw;top:4cqw;bottom:4cqw;width:39cqw;border-radius:8cqw;background:radial-gradient(90% 70% at 70% 20%,#f3c47a,#d0703a 40%,#1d3b35 100%);display:grid;place-content:center;text-align:center;color:#fff}
+.bki .rt{font-family:Antonio,var(--f);font-weight:200;font-size:13cqw;line-height:1}
+.bki .rs span{font-size:4cqw;opacity:.85;margin-top:1cqw}
+.bki .l3{left:9.5cqw;top:45cqw;width:13cqw;height:13cqw}
+.bki .fl{position:absolute;left:28cqw;top:49cqw;width:5cqw;height:5cqw;border-radius:50%;background:radial-gradient(#fff6e0,#d9c49a 60%,#8a7a5a)}
+.bki .lg{position:absolute;bottom:14cqw;left:0;right:0;text-align:center;font-size:6cqw;letter-spacing:.08em;color:rgb(255 220 220/.55)}
+.phone{z-index:1}
+@media (max-width:900px){.bk{left:-24%;top:8%;width:calc(var(--pw) * .72)}}

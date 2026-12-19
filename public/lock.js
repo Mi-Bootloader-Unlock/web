@@ -56,7 +56,7 @@ sync();
 const pt = $('pt'), pc = $('pc'), pd = $('pd');
 const time = () => {
   const d = new Date(), h = d.getHours(), m = String(d.getMinutes()).padStart(2, '0');
-  pt.textContent = h + ':' + m; pc.textContent = String(h).padStart(2, '0') + '\n' + m;
+  pt.textContent = h + ':' + m; { const r = document.getElementById('rbt'); if (r) r.textContent = h + ':' + m; } pc.textContent = String(h).padStart(2, '0') + '\n' + m;
   pd.textContent = d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
 };
 time(); setInterval(time, 15000);
