@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host",
-    "build": "vite build && node scripts/prerender.mjs && node scripts/model-pages.mjs",
+    "build": "vite build && node scripts/prerender.mjs && node scripts/model-pages.mjs && node scripts/new-home.mjs",
     "lint": "eslint .",
     "preview": "vite preview --host"
   },
